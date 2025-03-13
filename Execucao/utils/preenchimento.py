@@ -574,7 +574,7 @@ def clicar_salvar_avancar(driver):
         while attempts < max_attempts:
             try:
                 # Tente encontrar o botão 'Salvar e Avançar'
-                botao_salvar_avancar = WebDriverWait(driver, 2).until(
+                botao_salvar_avancar = WebDriverWait(driver, 30).until(
                     EC.element_to_be_clickable(
                         (By.ID, "MainContent_btnSalvarAvancar")))
                 botao_salvar_avancar.click()
@@ -593,7 +593,7 @@ def clicar_salvar_avancar(driver):
 
         # Se não encontrar o botão 'Salvar e Avançar', tente clicar no botão 'Salvar'
         try:
-            botao_salvar = WebDriverWait(driver, 2).until(
+            botao_salvar = WebDriverWait(driver, 30).until(
                 EC.element_to_be_clickable((By.ID, "MainContent_btnSalvar")))
             botao_salvar.click()
             print("Clique no botão 'Salvar' realizado com sucesso.")
@@ -608,7 +608,7 @@ def clicar_salvar_avancar(driver):
 @handle_exceptions
 def clicar_salvar_cliente(driver):
     try:
-        botao_salvar = WebDriverWait(driver, 2).until(
+        botao_salvar = WebDriverWait(driver, 30).until(
             EC.element_to_be_clickable((By.ID, "MainContent_btnSalvarNovo")))
         botao_salvar.click()
         print("Clique no botão 'Salvar' realizado com sucesso.")

@@ -1,6 +1,6 @@
 from selenium.webdriver.common.by import By
 from Execucao.novo_cliente import limpar_e_separar_endereco
-from Execucao.services.espera_gif import espera_gif_carregamento
+from Execucao.services.espera_gif import espera_elemento_selecionavel, espera_gif_carregamento
 from Execucao.services.tratar_alerta import tratar_alerta
 from Execucao.utils.preenchimento import preencher_campo_fantasia_2, preencher_campo_razao_2, preencher_cidade_2, preencher_endereco_2, preencher_uf_2
 from selenium.common.exceptions import NoSuchElementException
