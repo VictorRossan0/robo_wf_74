@@ -28,7 +28,6 @@ current_directory = os.path.dirname(__file__)
 # Caminho para o arquivo
 caminho_arquivo = 'C:/Users/Hitss/Downloads/cir_wf.xlsx'
 
-
 # Aguarda até que o arquivo Excel esteja disponível
 while not os.path.exists(caminho_arquivo):  # Enquanto o arquivo não existir
     print("Aguardando o arquivo estar disponível...")  # Imprime mensagem de espera
@@ -37,6 +36,14 @@ while not os.path.exists(caminho_arquivo):  # Enquanto o arquivo não existir
 # Carrega o arquivo Excel e ativa a planilha
 workbook = openpyxl.load_workbook(caminho_arquivo)  # Carrega o arquivo Excel
 sheet = workbook.active  # Define a planilha ativa
+
+# Limpeza dos dados: Itera sobre todas as células e garante que os valores não sejam None e sejam strings
+for row in sheet.iter_rows():
+    for cell in row:
+        if cell.value is None:
+            cell.value = ""  # Substitui None por uma string vazia
+        else:
+            cell.value = str(cell.value)  # Garante que o valor seja uma string
 
 # Define listas de regionais
 RCO = [  # Lista de regionais para a categoria RCO
