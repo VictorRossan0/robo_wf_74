@@ -161,11 +161,11 @@ def selecionar_opcao_radio_por_label_no_td(driver, td_xpath, label_text):
 
 # Refatorando as funções originais para usar as funções auxiliares
 @handle_exceptions
-def preencher_campo_cir(driver, cir):
+def preencher_campo_cir(driver, cod_cir):
     preencher_campo(
         driver,
         "/html/body/form/div[3]/div[5]/div[2]/table/tbody/tr[2]/td/div/div/table/tbody/tr[2]/td[2]/input",
-        cir)
+        cod_cir)
 
 
 @handle_exceptions

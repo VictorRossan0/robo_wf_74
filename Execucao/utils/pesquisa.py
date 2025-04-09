@@ -2,7 +2,7 @@ import time
 from selenium.webdriver.support.ui import Select
 from Execucao.services.espera_gif import espera_elemento_selecionavel, espera_gif_carregamento
 
-def preencher_pesquisa(driver, cir):
+def preencher_pesquisa(driver, cod_cir):
     # Preenchimento dos campos para pesquisa
     elemento_pesquisar = espera_elemento_selecionavel(
         '//*[@id="MainContent_ddlCampoPesquisa_0"]', driver)
@@ -24,7 +24,7 @@ def preencher_pesquisa(driver, cir):
 
     # Enviar informações para o campo de entrada
     elemento_input.clear()
-    elemento_input.send_keys(str(cir))
+    elemento_input.send_keys(str(cod_cir))
 
     pesquisar = espera_elemento_selecionavel(
         '//*[@id="MainContent_btnPesquisarBS"]', driver)

@@ -59,6 +59,7 @@ def selecionar_logradouro(elemento_logradouro, logradouro):
         "Rod": "Rodovia",
         "TV": "Travessa",
         "PC": "Praça",
+        "PÇA": "Praça",
         "QNP": "Quadra",
     }
 

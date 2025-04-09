@@ -1,34 +1,28 @@
-# Listas de regionais
-RCO = [
-    'Acre', 'Amazonas', 'Roraima', 'Rondônia', 'Pará', 'Amapá', 'Maranhão',
-    'Mato Grosso', 'Goiás', 'Distrito Federal', 'Mato Grosso do Sul',
-    'Tocantins', 'Norte', 'Centro Oeste'
-]
-RRS = ['Rio Grande do Sul']
-RBS = ['Bahia', 'Sergipe']
-RNE = [
-    'Piauí', 'Ceara', 'Rio Grande do Norte', 'Paraíba', 'Pernambuco',
-    'Alagoas', 'Nordeste'
-]
-RPS = ['Paraná', 'Santa Catarina']
-RMG = ['Minas Gerais']
-RRE = ['Espírito Santo', 'Rio de Janeiro']
+# Criando um dicionário onde a chave é o estado e o valor é a regional correspondente
+regional_por_estado = {
+    'Acre': 'RCO', 'Amazonas': 'RCO', 'Roraima': 'RCO', 'Rondônia': 'RCO',
+    'Pará': 'RCO', 'Amapá': 'RCO', 'Maranhão': 'RCO', 'Mato Grosso': 'RCO',
+    'Goiás': 'RCO', 'Distrito Federal': 'RCO', 'Mato Grosso do Sul': 'RCO',
+    'Tocantins': 'RCO', 'Norte': 'RCO', 'Centro Oeste': 'RCO',
 
-# Função para determinar a regional de um estado
+    'Rio Grande do Sul': 'RRS',
+
+    'Bahia': 'RBS', 'Sergipe': 'RBS',
+
+    'Piauí': 'RNE', 'Ceará': 'RNE', 'Rio Grande do Norte': 'RNE', 'Paraíba': 'RNE',
+    'Pernambuco': 'RNE', 'Alagoas': 'RNE', 'Nordeste': 'RNE',
+
+    'Paraná': 'RPS', 'Santa Catarina': 'RPS',
+
+    'Minas Gerais': 'RMG',
+
+    'Rio De Janeiro E Espírito Santo': 'RRE',
+
+    'São Paulo Metro': 'RSC',
+    'São Paulo Interior': 'RSI'
+}
+
 def obter_regional(estado):
-    if estado in RCO:
-        return "RCO"
-    elif estado in RRS:
-        return "RRS"
-    elif estado in RBS:
-        return "RBS"
-    elif estado in RNE:
-        return "RNE"
-    elif estado in RPS:
-        return "RPS"
-    elif estado in RMG:
-        return "RMG"
-    elif estado in RRE:
-        return "RRE"
-    else:
-        return "Regional desconhecida"
+    estado = estado.strip().title()  # Remove espaços extras e padroniza maiúsculas/minúsculas
+    print(estado)
+    return regional_por_estado.get(estado, "Desconhecida")  # Retorna a regional ou "Desconhecida" se não existir

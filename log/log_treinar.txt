@@ -267,3 +267,4 @@ Epoch 10/10
 69/69 [==============================] - 2s 25ms/step - loss: 0.0275 - accuracy: 0.9921 - val_loss: 0.0492 - val_accuracy: 0.9899
 Erro ao treinar modelo 
 Erro ao treinar modelo 
+Erro ao treinar modelo 
