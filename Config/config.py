@@ -46,7 +46,7 @@ def obter_dados():
                    velocidade, oe, modalidade, razao, cliente, cnpj, 
                    cc, cnl, contato, endereco, created_at 
             FROM relatorios74
-            WHERE obs IS NULL OR obs = 'Faltando dado'
+            WHERE obs IS NULL OR obs = 'Faltando dado' OR obs = 'Alerta não previsto'
         """
         cursor.execute(query)
         dados = cursor.fetchall()
