@@ -71,11 +71,11 @@ def preencher_captcha_e_enviar(driver, login, senha):
             element_botao_login.click()
             print("Tentativa de login enviada mesmo sem captcha.")
 
-    except NoSuchElementException:
-        print(f"Elemento não encontrado")
-    except WebDriverException:
-        print(f"Erro no WebDriver")
-    except Exception:
-        print(f"Erro inesperado")
+    except NoSuchElementException as e:
+        print(f"Elemento não encontrado: {e}")
+    except WebDriverException as e:
+        print(f"Erro no WebDriver: {e}")
+    except Exception as e:
+        print(f"Erro inesperado: {e}")
 
     return driver
