@@ -87,7 +87,7 @@ def fazer_consulta(driver):
         #     continue  # Continua para a próxima linha da planilha
 
         # Ignora caso o serviço não seja adequado
-        if servico not in ['INTERNET', 'VIPLINE'] and not any(x in servico.lower() for x in ['banda larga', 'sdwan terceiro', 'infosat-prime']):
+        if servico not in ['INTERNET', 'VIPLINE'] and not any(x in servico.lower() for x in ['banda larga', 'sdwan terceiro', 'infosat-prime', 'ipsat']):
             novaobs = "Não necessita de WF - Não é Internet, Banda Larga, Sdwan, ou Vipline"
             atualizar_observacao(id, novaobs)  # Salva no banco de dados
             continue  # Continua para a próxima linha da planilha
