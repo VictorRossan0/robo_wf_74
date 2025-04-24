@@ -8,7 +8,7 @@ from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.common.exceptions import TimeoutException, NoSuchElementException, WebDriverException
 
-edge_driver_path = 'C:/xampp/htdocs/new_robo_wf/Drivers/msedgedriver.exe'
+edge_driver_path = 'C:/Users/Hitss/robo_wf_74/Drivers/msedgedriver.exe'
 
 def iniciar_driver(edge_driver_path):
     driver = webdriver.Edge(edge_driver_path)

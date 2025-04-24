@@ -7,7 +7,7 @@ regional_por_estado = {
 
     'Rio Grande do Sul': 'RRS',
 
-    'Bahia': 'RBS', 'Sergipe': 'RBS',
+    'Bahia E Sergipe': 'RBS',
 
     'Piauí': 'RNE', 'Ceará': 'RNE', 'Rio Grande do Norte': 'RNE', 'Paraíba': 'RNE',
     'Pernambuco': 'RNE', 'Alagoas': 'RNE', 'Nordeste': 'RNE',
