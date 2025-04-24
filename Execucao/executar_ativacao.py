@@ -240,8 +240,26 @@ def abrir_pre_ativacao(
                 print('Preenchendo campo Ponta')
                 preencher_ponta(driver, ponta)  # Preenche o campo Ponta
 
-                espera_gif_carregamento(
-                    driver)  # Aguarda o carregamento do GIF de espera
+                # Lida com o alerta, se aparecer
+                try:
+                    # Aguarda o alerta
+                    WebDriverWait(driver, 10).until(EC.alert_is_present())
+                    
+                    # Alterna para o alerta
+                    alert = driver.switch_to.alert
+
+                    # Opcional: Captura e imprime o texto do alerta para log
+                    alert_text = alert.text
+                    print(f"Alerta detectado: {alert_text}")
+
+                    # Aceita o alerta
+                    alert.accept()
+                    print("Alerta fechado com sucesso.")
+                except Exception as e:
+                    print(f"Nenhum alerta detectado ou erro ao lidar com o alerta: {e}")
+
+                # Aguarda o carregamento do GIF de espera
+                espera_gif_carregamento(driver)
 
                 # Tratar Dados do Cliente criados antes mesmo de abrir uma nova ficha
                 dados_cliente(driver, razao, cliente, endereco, uf, cidade)
