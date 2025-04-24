@@ -1,6 +1,11 @@
 import os
 import mysql.connector
 from dotenv import load_dotenv
+import logging
+import mysql.connector
+
+# Configuração do logger
+logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s")
 
 # Carrega variáveis de ambiente do arquivo .env
 load_dotenv()
@@ -29,32 +34,52 @@ def conectar_bd():
         print(f"Erro ao conectar ao banco de dados: {err}")
         return None, None
 
-def obter_dados():
+def obter_dados(obs_filtros=None):
     """
     Obtém os dados da tabela relatorios74 do banco de dados.
-    Retorna os registros encontrados ou uma lista vazia.
-    """
-    conexao, cursor = conectar_bd()
-    if not conexao or not cursor:
-        print("Erro ao conectar ao banco de dados.")
-        return []
     
+    Parâmetros:
+    - obs_filtros (list): Lista de valores para filtrar o campo 'obs'. 
+                        Exemplo: ['Faltando dado', 'Alerta não previsto'].
+                        Se None, utiliza os valores padrão.
+
+    Retorna:
+    - Uma lista de registros encontrados ou uma lista vazia em caso de erro.
+    """
+    obs_filtros = obs_filtros or ['Faltando dado', 'Alerta não previsto']
+    
+    conexao, cursor = None, None
     try:
-        query = """
+        # Conecta ao banco de dados
+        conexao, cursor = conectar_bd()
+        if not conexao or not cursor:
+            logging.error("Erro ao conectar ao banco de dados.")
+            return []
+        
+        # Cria a query SQL
+        query = f"""
             SELECT id, cod_cir_ponta, regional, cm, tecnologia, servico, 
-                   designacao, obs, solid, 
-                   velocidade, oe, modalidade, razao, cliente, cnpj, 
-                   cc, cnl, contato, endereco, created_at 
+                designacao, obs, solid, 
+                velocidade, oe, modalidade, razao, cliente, cnpj, 
+                cc, cnl, contato, endereco, created_at 
             FROM relatorios74
-            WHERE obs IS NULL OR obs = 'Faltando dado' OR obs = 'Alerta não previsto'
+            WHERE obs IS NULL OR obs IN ({', '.join(['%s'] * len(obs_filtros))})
         """
-        cursor.execute(query)
+        
+        # Executa a query
+        cursor.execute(query, obs_filtros)
         dados = cursor.fetchall()
+        logging.info(f"{len(dados)} registros encontrados.")
         return dados
+
     except mysql.connector.Error as err:
-        print(f"Erro ao obter dados do banco: {err}")
+        logging.error(f"Erro de banco de dados: {err}")
+        return []
+    except Exception as err:
+        logging.exception(f"Erro inesperado: {err}")
         return []
     finally:
+        # Fecha recursos
         if cursor:
             cursor.close()
         if conexao:
