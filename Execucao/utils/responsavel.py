@@ -21,7 +21,7 @@ def selecionar_responsavel(driver, xpath, responsavel):
 
     try:
         # Espera até que o campo de entrada esteja clicável
-        campo_input = WebDriverWait(driver, 30).until(
+        campo_input = WebDriverWait(driver, 20).until(
             EC.element_to_be_clickable((By.XPATH, xpath))
         )
 

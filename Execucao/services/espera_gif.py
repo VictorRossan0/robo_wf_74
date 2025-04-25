@@ -3,13 +3,13 @@ from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.common.by import By
 
 def espera_gif_carregamento(driver):
-    WebDriverWait(driver, 30).until_not(
+    WebDriverWait(driver, 20).until_not(
         EC.presence_of_element_located(
             (By.XPATH, '//*[@id="loaderBackGround2"]')))
     print("Gif de carregamento concluído")
 
 def espera_elemento_selecionavel(xpath, driver):
-    elemento = WebDriverWait(driver, 30).until(
+    elemento = WebDriverWait(driver, 20).until(
         EC.element_to_be_clickable((By.XPATH, xpath)))
     return elemento
 

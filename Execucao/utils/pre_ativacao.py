@@ -77,7 +77,7 @@ def abrir_pre_ativacao(driver, aberturaNovoProjeto, cursor, conexao, id, cir, po
     # Validação se está aberto ou não
     try:
         # Aguarda a presença do elemento que indica o status do projeto
-        status_element = WebDriverWait(driver, 30).until(
+        status_element = WebDriverWait(driver, 20).until(
             EC.presence_of_element_located((By.XPATH, '//*[@id="MainContent_pnlCampos"]/span[2]'))
         )
         
@@ -85,7 +85,7 @@ def abrir_pre_ativacao(driver, aberturaNovoProjeto, cursor, conexao, id, cir, po
         print("Status do projeto:", validacaoPreAtivacao)
         
         # Aguarda a presença do elemento que contém dados do projeto
-        dados_element = WebDriverWait(driver, 30).until(
+        dados_element = WebDriverWait(driver, 20).until(
             EC.presence_of_element_located((By.XPATH, '//*[@id="MainContent_pnlCampos"]/span[1]'))
         )
         
@@ -115,28 +115,28 @@ def abrir_pre_ativacao(driver, aberturaNovoProjeto, cursor, conexao, id, cir, po
             print("Replicar a ficha, pois o status é diferente de 'aberto' ou 'agendamento'.")
 
             # Esperar pelo botão de replicar
-            botao_replicar = WebDriverWait(driver, 30).until(
+            botao_replicar = WebDriverWait(driver, 20).until(
                 EC.presence_of_element_located((By.XPATH, "//*[@id='MainContent_imgReplicar']"))
             )
             botao_replicar.click()  # Clica no botão de replicar
             print("Botão de replicar clicado.")
 
             # Aguardar até que o novo item replicado apareça
-            botao_replicar_atributes = WebDriverWait(driver, 30).until(
+            botao_replicar_atributes = WebDriverWait(driver, 20).until(
                 EC.presence_of_element_located((By.XPATH, "//*[@id='MainContent_chkReplicarDados']"))
             )
             botao_replicar_atributes.click()  # Clica no botão de replicar atributos
             print("Botão de replicar atributos clicado.")
             
             # Esperar até que o botão "OK" de replicar item esteja visível e clicável
-            botao_ok_replicar_item = WebDriverWait(driver, 30).until(
+            botao_ok_replicar_item = WebDriverWait(driver, 20).until(
                 EC.element_to_be_clickable((By.XPATH, "//*[@id='MainContent_btnOKReplicarItem']"))
             )
             botao_ok_replicar_item.click()  # Clica no botão "OK" de replicar item
             print("Botão 'OK' de Replicar Item clicado.")
 
             # Esperar até que o botão "OK" esteja visível e clicável
-            botao_ok = WebDriverWait(driver, 30).until(
+            botao_ok = WebDriverWait(driver, 20).until(
                 EC.element_to_be_clickable((By.XPATH, "//span[text()='OK']/parent::button"))
             )
             botao_ok.click()  # Clica no botão "OK"
@@ -144,7 +144,7 @@ def abrir_pre_ativacao(driver, aberturaNovoProjeto, cursor, conexao, id, cir, po
 
             # Entrando na ativação replicada
             print('Começo de entrada da ativação nova')
-            botao_executar_mux = WebDriverWait(driver, 30).until(
+            botao_executar_mux = WebDriverWait(driver, 20).until(
                 EC.element_to_be_clickable((By.XPATH, "//a[contains(text(), 'Executar Mux e Ativar Serviço')]"))
             )
             actions = ActionChains(driver)

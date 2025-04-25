@@ -38,34 +38,34 @@ def extrair_cidades_para_json(driver, uf, nome_uf):
         print("Click em Cliente")
         
         # Aguarda o carregamento da página de consulta
-        WebDriverWait(driver, 30).until(
+        WebDriverWait(driver, 20).until(
             EC.presence_of_element_located((By.XPATH, '//*[@id="Form1"]'))
         )
         print("Página de consulta carregada com sucesso")
         
         # Aguarda o dropdown de regional
-        WebDriverWait(driver, 30).until(
+        WebDriverWait(driver, 20).until(
             EC.presence_of_element_located((By.ID, 'MainContent_ddlBuscaUF'))
         )
 
         print("Dropdown carregado com sucesso")
         
         # Aguarda pela opção "Selecione" ser carregada
-        WebDriverWait(driver, 30).until(
+        WebDriverWait(driver, 20).until(
             EC.presence_of_element_located((By.XPATH, "//option[@value='0' and text()='Selecione']"))
         )
         
         print("Opção 'Selecione' carregado com sucesso")
         
         # Clique na área visível do Select2
-        select2_container = WebDriverWait(driver, 30).until(
+        select2_container = WebDriverWait(driver, 20).until(
             EC.element_to_be_clickable((By.ID, 'select2-MainContent_ddlBuscaUF-container'))
         )
         select2_container.click()
         print("Clique na área do Select2 para UF")
 
         # Aguarda as opções do Select2 serem carregadas
-        WebDriverWait(driver, 30).until(
+        WebDriverWait(driver, 20).until(
             EC.presence_of_element_located((By.XPATH, f"//li[text()='{nome_uf}']"))
         )
 
@@ -75,7 +75,7 @@ def extrair_cidades_para_json(driver, uf, nome_uf):
         print(f"Selecionado {nome_uf}")
 
         # Espera até que o dropdown de cidades seja atualizado
-        WebDriverWait(driver, 30).until(
+        WebDriverWait(driver, 20).until(
             EC.presence_of_element_located((By.XPATH, "//select[@id='MainContent_ddlBuscaCidade']"))
         )
         

@@ -11,12 +11,12 @@ load_dotenv()
 
 def configurar_opcoes_edge():
     options = webdriver.EdgeOptions()
-    options.add_argument('--headless')
+    # options.add_argument('--headless')
     options.add_argument('--disable-gpu')  # Desativa aceleração de hardware
     options.add_argument('--disable-dev-shm-usage')  # Reduz uso de memória compartilhada
     options.add_argument('--no-sandbox')  # Evita restrições de sandbox
     options.add_argument('--disable-extensions')  # Desativa extensões do navegador
-    # options.add_argument('--start-maximized')
+    options.add_argument('--start-maximized')
     return options
 
 def iniciar_driver():

@@ -116,7 +116,7 @@ def fazer_consulta(driver):
             print("Click em Consulta")  # Informa que o clique foi realizado
 
             # Aguarda o carregamento da página de consulta
-            WebDriverWait(driver, 30).until(  # Espera até 30 segundos
+            WebDriverWait(driver, 20).until(  # Espera até 30 segundos
                 EC.presence_of_element_located((By.XPATH, '//*[@id="Form1"]'))  # Verifica se o formulário está presente
             )
             print("Página de consulta carregada com sucesso")  # Informa que a página foi carregada

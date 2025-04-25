@@ -119,7 +119,7 @@ def abrir_pre_ativacao(
     # Validação se está aberto ou não
     try:
         # Aguarda a presença do elemento que indica o status do projeto
-        status_element = WebDriverWait(driver, 30).until(
+        status_element = WebDriverWait(driver, 20).until(
             EC.presence_of_element_located(
                 (By.XPATH, '//*[@id="MainContent_pnlCampos"]/span[2]')))
 
@@ -127,7 +127,7 @@ def abrir_pre_ativacao(
         print("Status do projeto:", validacaoPreAtivacao)
 
         # Aguarda a presença do elemento que contém dados do projeto
-        dados_element = WebDriverWait(driver, 30).until(
+        dados_element = WebDriverWait(driver, 20).until(
             EC.presence_of_element_located(
                 (By.XPATH, '//*[@id="MainContent_pnlCampos"]/span[1]')))
 
@@ -158,14 +158,14 @@ def abrir_pre_ativacao(
             )
 
             # Esperar pelo botão de replicar
-            botao_replicar = WebDriverWait(driver, 30).until(
+            botao_replicar = WebDriverWait(driver, 20).until(
                 EC.presence_of_element_located(
                     (By.XPATH, "//*[@id='MainContent_imgReplicar']")))
             botao_replicar.click()  # Clica no botão de replicar
             print("Botão de replicar clicado.")
 
             # Aguardar até que o novo item replicado apareça
-            botao_replicar_atributes = WebDriverWait(driver, 30).until(
+            botao_replicar_atributes = WebDriverWait(driver, 20).until(
                 EC.presence_of_element_located(
                     (By.XPATH, "//*[@id='MainContent_chkReplicarDados']")))
             botao_replicar_atributes.click(
@@ -173,7 +173,7 @@ def abrir_pre_ativacao(
             print("Botão de replicar atributos clicado.")
 
             # Esperar até que o botão "OK" de replicar item esteja visível e clicável
-            botao_ok_replicar_item = WebDriverWait(driver, 30).until(
+            botao_ok_replicar_item = WebDriverWait(driver, 20).until(
                 EC.element_to_be_clickable(
                     (By.XPATH, "//*[@id='MainContent_btnOKReplicarItem']")))
             botao_ok_replicar_item.click(
@@ -189,7 +189,7 @@ def abrir_pre_ativacao(
 
             # Entrando na ativação replicada
             print('Começo de entrada da ativação nova')
-            botao_executar_mux = WebDriverWait(driver, 30).until(
+            botao_executar_mux = WebDriverWait(driver, 20).until(
                 EC.element_to_be_clickable((
                     By.XPATH,
                     "//a[contains(text(), 'Executar Mux e Ativar Serviço')]")))
@@ -243,23 +243,54 @@ def abrir_pre_ativacao(
                 # Aguarda o carregamento do GIF de espera
                 espera_gif_carregamento(driver)
 
-                # Lida com o alerta, se aparecer
+                # Lida com o alerta e pop-up
                 try:
+                    # Aguarda o elemento identificado pelo XPATH (script ou outro)
+                    script_element = WebDriverWait(driver, 30).until(
+                        EC.presence_of_element_located((By.XPATH, '//*[@id="Form1"]/script[11]'))
+                    )
+
+                    # Opcional: Captura e imprime o texto do script para log
+                    script_text = script_element.get_attribute("innerHTML")
+                    print(f"Script detectado: {script_text}")
+
                     # Aguarda o alerta
-                    WebDriverWait(driver, 30).until(EC.alert_is_present())
-                    
+                    WebDriverWait(driver, 10).until(EC.alert_is_present())
+
                     # Alterna para o alerta
                     alert = driver.switch_to.alert
 
-                    # Opcional: Captura e imprime o texto do alerta para log
+                    # Captura o texto do alerta para log
                     alert_text = alert.text
                     print(f"Alerta detectado: {alert_text}")
 
-                    # Aceita o alerta
+                    # Aceita o alerta clicando em "OK"
                     alert.accept()
-                    print("Alerta fechado com sucesso.")
+                    print("Pop-up fechado com sucesso. Clique em 'OK' realizado.")
+
                 except Exception as e:
-                    print(f"Nenhum alerta detectado ou erro ao lidar com o alerta: {e}")
+                    print(f"Erro ao lidar com o alerta ou pop-up: {e}")
+                
+                # Lida com o modal e clica no botão "OK"
+                # try:
+                #     # Aguarda o modal ser visível
+                #     modal = WebDriverWait(driver, 20).until(
+                #         EC.presence_of_element_located((By.XPATH, '/html/body/div[1]/div[3]'))
+                #     )
+
+                #     # Captura e imprime o texto do modal para log, se necessário
+                #     modal_text = modal.text
+                #     print(f"Modal detectado: {modal_text}")
+
+                #     # Localiza o botão "OK" dentro do modal
+                #     ok_button = modal.find_element(By.XPATH, './/button[span[text()="OK"]]')
+
+                #     # Clica no botão "OK"
+                #     ok_button.click()
+                #     print("Botão 'OK' do modal clicado com sucesso.")
+
+                # except Exception as e:
+                #     print(f"Erro ao lidar com o modal: {e}")
 
                 # Aguarda o carregamento do GIF de espera
                 espera_gif_carregamento(driver)
@@ -498,7 +529,7 @@ def ativacao(
         print("Mouse sobre 'Pré-Ativação'.")
 
         # Localiza a última ativação
-        lista_ativacao = WebDriverWait(driver, 30).until(EC.presence_of_all_elements_located((
+        lista_ativacao = WebDriverWait(driver, 20).until(EC.presence_of_all_elements_located((
             By.XPATH,
             "/html/body/form/div[3]/div[4]/div/table/tbody/tr/td[1]/div[1]/ul/li/ul/li[2]/ul/li/a/table/tbody/tr/td[2]/a"
         )))
@@ -546,6 +577,21 @@ def ativacao(
                 agendamento_asta, proprietario_router, unidade_negocio, ots, priorizacao)
 
         # Preenchimentos finais para ativação
+        
+        preencher_campo_cir(driver, cod_cir)
+        preencher_ponta(driver, ponta)
+        preencher_campo_solid(driver, solid)
+        preencher_priorizacao(driver)
+        preencher_designacao(driver, designacao, servico)
+        preencher_oe(driver, oe)
+        preencher_ots(driver)
+        preencher_atividade(driver,'Alteração de Acesso')
+        preencher_servico(driver, servico, modalidade)
+        preencher_acao(driver, 'Alterar')
+        preencher_tecnologia(driver, tecnologia)
+        preencher_velocidade(driver, velocidade)
+        preencher_cm(driver, cm)
+        preencher_agendamento_asta(driver, servico)
         preencher_pabx(driver, 'Cliente')
         preencher_unidade_negocio(driver, 'Empresarial')
         preencher_proprietario(driver, 'Embratel')

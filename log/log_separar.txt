@@ -1,5 +1,5 @@
-Conteúdo da pasta 'IA/letras' removido com sucesso.
-Conteúdo da pasta 'IA/identificado' removido com sucesso.
+Conteï¿½do da pasta 'IA/letras' removido com sucesso.
+Conteï¿½do da pasta 'IA/identificado' removido com sucesso.
 Pasta 'IA/letras' criada com sucesso.
 Pasta 'IA/identificado' criada com sucesso.
 Contornos1 (153, 21, 23, 24)
@@ -14,10 +14,10 @@ IA/letras/teste291letra4numero4.png
 IA/letras/teste291letra5numero5.png
 IA/identificado/teste291.png
 Contornos1 (12, 16, 24, 28)
-Contornos2 (155, 14, 43, 30)
-Contornos3 (104, 14, 30, 26)
+Contornos2 (155, 14, 43, 20)
+Contornos3 (104, 14, 20, 26)
 Contornos4 (203, 11, 34, 24)
-Contornos5 (55, 9, 30, 23)
+Contornos5 (55, 9, 20, 23)
 IA/letras/teste292letra1numero1.png
 IA/letras/teste292letra2numero2.png
 IA/letras/teste292letra3numero3.png
@@ -25,7 +25,7 @@ IA/letras/teste292letra4numero4.png
 IA/letras/teste292letra5numero5.png
 IA/identificado/teste292.png
 Contornos1 (152, 17, 36, 26)
-Contornos2 (55, 15, 31, 23)
+Contornos2 (55, 20, 31, 23)
 Contornos3 (206, 13, 27, 28)
 Contornos4 (12, 11, 21, 23)
 Contornos5 (104, 10, 27, 23)
@@ -69,7 +69,7 @@ IA/letras/teste296letra4numero4.png
 IA/letras/teste296letra5numero5.png
 IA/identificado/teste296.png
 Contornos1 (158, 23, 32, 26)
-Contornos2 (109, 21, 30, 27)
+Contornos2 (109, 21, 20, 27)
 Contornos3 (56, 19, 27, 24)
 Contornos4 (207, 11, 20, 23)
 Contornos5 (11, 10, 26, 24)
@@ -79,11 +79,11 @@ IA/letras/teste297letra3numero3.png
 IA/letras/teste297letra4numero4.png
 IA/letras/teste297letra5numero5.png
 IA/identificado/teste297.png
-Contornos1 (156, 15, 34, 27)
+Contornos1 (156, 20, 34, 27)
 Contornos2 (206, 12, 25, 23)
 Contornos3 (206, 12, 12, 7)
 Contornos4 (54, 10, 28, 29)
-Contornos5 (104, 9, 30, 24)
+Contornos5 (104, 9, 20, 24)
 Contornos6 (14, 6, 21, 23)
 IA/letras/teste298letra1numero1.png
 IA/letras/teste298letra2numero2.png
@@ -93,7 +93,7 @@ IA/letras/teste298letra5numero5.png
 IA/letras/teste298letra6numero6.png
 IA/identificado/teste298.png
 Contornos1 (12, 16, 26, 23)
-Contornos2 (103, 15, 29, 28)
+Contornos2 (103, 20, 29, 28)
 Contornos3 (55, 12, 16, 23)
 Contornos4 (154, 11, 23, 21)
 Contornos5 (209, 6, 17, 25)
@@ -105,8 +105,8 @@ IA/letras/teste299letra5numero5.png
 IA/identificado/teste299.png
 Contornos1 (11, 22, 20, 25)
 Contornos2 (58, 17, 22, 27)
-Contornos3 (205, 15, 22, 24)
-Contornos4 (154, 15, 24, 25)
+Contornos3 (205, 20, 22, 24)
+Contornos4 (154, 20, 24, 25)
 Contornos5 (107, 11, 34, 27)
 IA/letras/teste300letra1numero1.png
 IA/letras/teste300letra2numero2.png
@@ -116,8 +116,8 @@ IA/letras/teste300letra5numero5.png
 IA/identificado/teste300.png
 Contornos1 (204, 18, 23, 24)
 Contornos2 (53, 16, 35, 22)
-Contornos3 (156, 15, 30, 24)
-Contornos4 (11, 15, 28, 28)
+Contornos3 (156, 20, 20, 24)
+Contornos4 (11, 20, 28, 28)
 Contornos5 (105, 13, 36, 26)
 IA/letras/teste301letra1numero1.png
 IA/letras/teste301letra2numero2.png
@@ -125,7 +125,7 @@ IA/letras/teste301letra3numero3.png
 IA/letras/teste301letra4numero4.png
 IA/letras/teste301letra5numero5.png
 IA/identificado/teste301.png
-Contornos1 (156, 15, 25, 25)
+Contornos1 (156, 20, 25, 25)
 Contornos2 (14, 14, 28, 22)
 Contornos3 (104, 13, 29, 24)
 Contornos4 (52, 12, 29, 22)
@@ -136,7 +136,7 @@ IA/letras/teste302letra3numero3.png
 IA/letras/teste302letra4numero4.png
 IA/letras/teste302letra5numero5.png
 IA/identificado/teste302.png
-Contornos1 (106, 15, 26, 24)
+Contornos1 (106, 20, 26, 24)
 Contornos2 (204, 13, 18, 26)
 Contornos3 (153, 12, 27, 21)
 Contornos4 (55, 11, 27, 23)
@@ -169,8 +169,8 @@ IA/letras/teste305letra3numero3.png
 IA/letras/teste305letra4numero4.png
 IA/letras/teste305letra5numero5.png
 IA/identificado/teste305.png
-Contornos1 (54, 16, 30, 26)
-Contornos2 (106, 15, 31, 25)
+Contornos1 (54, 16, 20, 26)
+Contornos2 (106, 20, 31, 25)
 Contornos3 (156, 12, 23, 23)
 Contornos4 (8, 12, 23, 22)
 Contornos5 (205, 10, 31, 24)
@@ -226,8 +226,8 @@ IA/letras/teste310letra5numero5.png
 IA/identificado/teste310.png
 Contornos1 (15, 20, 19, 24)
 Contornos2 (54, 17, 23, 23)
-Contornos3 (201, 15, 30, 24)
-Contornos4 (154, 15, 29, 24)
+Contornos3 (201, 20, 20, 24)
+Contornos4 (154, 20, 29, 24)
 Contornos5 (104, 9, 28, 25)
 IA/letras/teste311letra1numero1.png
 IA/letras/teste311letra2numero2.png
@@ -235,7 +235,7 @@ IA/letras/teste311letra3numero3.png
 IA/letras/teste311letra4numero4.png
 IA/letras/teste311letra5numero5.png
 IA/identificado/teste311.png
-Contornos1 (107, 20, 30, 27)
+Contornos1 (107, 20, 20, 27)
 Contornos2 (201, 14, 32, 25)
 Contornos3 (12, 12, 23, 21)
 Contornos4 (155, 10, 34, 24)
@@ -257,7 +257,7 @@ IA/letras/teste313letra3numero3.png
 IA/letras/teste313letra4numero4.png
 IA/letras/teste313letra5numero5.png
 IA/identificado/teste313.png
-Contornos1 (156, 15, 22, 22)
+Contornos1 (156, 20, 22, 22)
 Contornos2 (202, 12, 26, 25)
 Contornos3 (106, 11, 19, 24)
 Contornos4 (61, 10, 22, 24)
@@ -269,7 +269,7 @@ IA/letras/teste314letra4numero4.png
 IA/letras/teste314letra5numero5.png
 IA/identificado/teste314.png
 Contornos1 (104, 16, 19, 21)
-Contornos2 (204, 15, 31, 25)
+Contornos2 (204, 20, 31, 25)
 Contornos3 (56, 14, 23, 27)
 Contornos4 (157, 13, 28, 26)
 Contornos5 (12, 11, 23, 22)
@@ -315,8 +315,8 @@ IA/letras/teste318letra5numero5.png
 IA/letras/teste318letra6numero6.png
 IA/identificado/teste318.png
 Contornos1 (153, 16, 21, 23)
-Contornos2 (56, 15, 23, 24)
-Contornos3 (206, 14, 30, 24)
+Contornos2 (56, 20, 23, 24)
+Contornos3 (206, 14, 20, 24)
 Contornos4 (12, 13, 25, 26)
 Contornos5 (105, 12, 31, 27)
 IA/letras/teste319letra1numero1.png
@@ -327,9 +327,9 @@ IA/letras/teste319letra5numero5.png
 IA/identificado/teste319.png
 Contornos1 (205, 17, 17, 23)
 Contornos2 (56, 17, 22, 24)
-Contornos3 (157, 15, 29, 22)
+Contornos3 (157, 20, 29, 22)
 Contornos4 (12, 9, 18, 21)
-Contornos5 (106, 8, 30, 26)
+Contornos5 (106, 8, 20, 26)
 IA/letras/teste320letra1numero1.png
 IA/letras/teste320letra2numero2.png
 IA/letras/teste320letra3numero3.png
@@ -350,7 +350,7 @@ IA/identificado/teste321.png
 Contornos1 (202, 19, 20, 24)
 Contornos2 (155, 14, 25, 22)
 Contornos3 (60, 14, 25, 24)
-Contornos4 (103, 9, 30, 23)
+Contornos4 (103, 9, 20, 23)
 Contornos5 (11, 8, 25, 26)
 IA/letras/teste322letra1numero1.png
 IA/letras/teste322letra2numero2.png
@@ -360,7 +360,7 @@ IA/letras/teste322letra5numero5.png
 IA/identificado/teste322.png
 Contornos1 (12, 22, 21, 25)
 Contornos2 (159, 16, 34, 27)
-Contornos3 (204, 15, 31, 25)
+Contornos3 (204, 20, 31, 25)
 Contornos4 (105, 8, 28, 25)
 Contornos5 (58, 7, 25, 22)
 IA/letras/teste323letra1numero1.png
@@ -381,7 +381,7 @@ IA/letras/teste324letra4numero4.png
 IA/letras/teste324letra5numero5.png
 IA/identificado/teste324.png
 Contornos1 (56, 19, 25, 26)
-Contornos2 (204, 18, 30, 23)
+Contornos2 (204, 18, 20, 23)
 Contornos3 (106, 14, 31, 19)
 Contornos4 (13, 11, 28, 25)
 Contornos5 (158, 8, 19, 23)
@@ -416,7 +416,7 @@ IA/identificado/teste327.png
 Contornos1 (206, 13, 25, 24)
 Contornos2 (106, 13, 24, 23)
 Contornos3 (53, 12, 27, 23)
-Contornos4 (14, 11, 15, 21)
+Contornos4 (14, 11, 20, 21)
 Contornos5 (154, 10, 28, 21)
 IA/letras/teste328letra1numero1.png
 IA/letras/teste328letra2numero2.png
@@ -424,7 +424,7 @@ IA/letras/teste328letra3numero3.png
 IA/letras/teste328letra4numero4.png
 IA/letras/teste328letra5numero5.png
 IA/identificado/teste328.png
-Contornos1 (157, 16, 30, 21)
+Contornos1 (157, 16, 20, 21)
 Contornos2 (54, 13, 26, 19)
 Contornos3 (13, 10, 29, 25)
 Contornos4 (107, 9, 24, 24)
@@ -435,7 +435,7 @@ IA/letras/teste329letra3numero3.png
 IA/letras/teste329letra4numero4.png
 IA/letras/teste329letra5numero5.png
 IA/identificado/teste329.png
-Contornos1 (154, 15, 27, 22)
+Contornos1 (154, 20, 27, 22)
 Contornos2 (11, 12, 22, 21)
 Contornos3 (207, 10, 20, 22)
 Contornos4 (106, 10, 22, 25)
@@ -446,7 +446,7 @@ IA/letras/teste330letra3numero3.png
 IA/letras/teste330letra4numero4.png
 IA/letras/teste330letra5numero5.png
 IA/identificado/teste330.png
-Contornos1 (59, 15, 25, 25)
+Contornos1 (59, 20, 25, 25)
 Contornos2 (104, 13, 38, 33)
 Contornos3 (203, 12, 24, 19)
 Contornos4 (12, 12, 23, 19)
@@ -469,7 +469,7 @@ IA/letras/teste332letra4numero4.png
 IA/letras/teste332letra5numero5.png
 IA/identificado/teste332.png
 Contornos1 (105, 16, 32, 24)
-Contornos2 (156, 15, 24, 23)
+Contornos2 (156, 20, 24, 23)
 Contornos3 (54, 14, 24, 18)
 Contornos4 (12, 13, 14, 22)
 Contornos5 (203, 12, 23, 27)
@@ -481,7 +481,7 @@ IA/letras/teste333letra5numero5.png
 IA/identificado/teste333.png
 Contornos1 (205, 19, 22, 22)
 Contornos2 (110, 13, 26, 23)
-Contornos3 (57, 13, 30, 25)
+Contornos3 (57, 13, 20, 25)
 Contornos4 (155, 12, 25, 24)
 Contornos5 (9, 12, 21, 22)
 IA/letras/teste334letra1numero1.png
@@ -504,7 +504,7 @@ IA/identificado/teste335.png
 Contornos1 (12, 18, 23, 20)
 Contornos2 (104, 16, 27, 25)
 Contornos3 (205, 14, 17, 24)
-Contornos4 (155, 10, 30, 24)
+Contornos4 (155, 10, 20, 24)
 Contornos5 (59, 9, 18, 23)
 IA/letras/teste336letra1numero1.png
 IA/letras/teste336letra2numero2.png
@@ -513,9 +513,9 @@ IA/letras/teste336letra4numero4.png
 IA/letras/teste336letra5numero5.png
 IA/identificado/teste336.png
 Contornos1 (159, 19, 35, 23)
-Contornos2 (55, 15, 31, 26)
+Contornos2 (55, 20, 31, 26)
 Contornos3 (204, 12, 22, 24)
-Contornos4 (107, 12, 30, 24)
+Contornos4 (107, 12, 20, 24)
 Contornos5 (13, 11, 16, 22)
 IA/letras/teste337letra1numero1.png
 IA/letras/teste337letra2numero2.png
@@ -525,7 +525,7 @@ IA/letras/teste337letra5numero5.png
 IA/identificado/teste337.png
 Contornos1 (204, 20, 17, 24)
 Contornos2 (106, 20, 27, 25)
-Contornos3 (152, 15, 37, 24)
+Contornos3 (152, 20, 37, 24)
 Contornos4 (17, 11, 25, 27)
 Contornos5 (59, 6, 23, 24)
 IA/letras/teste338letra1numero1.png
@@ -538,7 +538,7 @@ Contornos1 (205, 18, 28, 25)
 Contornos2 (10, 17, 19, 21)
 Contornos3 (107, 13, 23, 25)
 Contornos4 (155, 12, 27, 25)
-Contornos5 (52, 11, 15, 24)
+Contornos5 (52, 11, 20, 24)
 IA/letras/teste339letra1numero1.png
 IA/letras/teste339letra2numero2.png
 IA/letras/teste339letra3numero3.png
@@ -547,8 +547,8 @@ IA/letras/teste339letra5numero5.png
 IA/identificado/teste339.png
 Contornos1 (104, 21, 28, 24)
 Contornos2 (11, 16, 31, 25)
-Contornos3 (204, 15, 18, 28)
-Contornos4 (157, 13, 30, 27)
+Contornos3 (204, 20, 18, 28)
+Contornos4 (157, 13, 20, 27)
 Contornos5 (54, 13, 29, 25)
 IA/letras/teste340letra1numero1.png
 IA/letras/teste340letra2numero2.png
@@ -570,7 +570,7 @@ IA/identificado/teste342.png
 Contornos1 (107, 19, 32, 26)
 Contornos2 (56, 16, 31, 24)
 Contornos3 (206, 14, 20, 26)
-Contornos4 (156, 13, 15, 21)
+Contornos4 (156, 13, 20, 21)
 Contornos5 (11, 13, 24, 22)
 IA/letras/teste343letra1numero1.png
 IA/letras/teste343letra2numero2.png
@@ -579,8 +579,8 @@ IA/letras/teste343letra4numero4.png
 IA/letras/teste343letra5numero5.png
 IA/identificado/teste343.png
 Contornos1 (13, 20, 26, 23)
-Contornos2 (104, 15, 30, 27)
-Contornos3 (57, 15, 29, 27)
+Contornos2 (104, 20, 20, 27)
+Contornos3 (57, 20, 29, 27)
 Contornos4 (204, 12, 28, 23)
 Contornos5 (153, 11, 32, 24)
 IA/letras/teste344letra1numero1.png
@@ -613,7 +613,7 @@ IA/letras/teste346letra5numero5.png
 IA/identificado/teste346.png
 Contornos1 (155, 16, 29, 26)
 Contornos2 (103, 16, 31, 24)
-Contornos3 (205, 15, 11, 31)
+Contornos3 (205, 20, 11, 31)
 Contornos4 (14, 13, 26, 24)
 Contornos5 (54, 11, 28, 20)
 IA/letras/teste347letra1numero1.png
@@ -624,7 +624,7 @@ IA/letras/teste347letra5numero5.png
 IA/identificado/teste347.png
 Contornos1 (106, 19, 28, 27)
 Contornos2 (52, 17, 31, 24)
-Contornos3 (13, 15, 29, 25)
+Contornos3 (13, 20, 29, 25)
 Contornos4 (208, 8, 18, 27)
 Contornos5 (156, 7, 22, 25)
 IA/letras/teste348letra1numero1.png
@@ -644,8 +644,8 @@ IA/letras/teste349letra3numero3.png
 IA/letras/teste349letra4numero4.png
 IA/letras/teste349letra5numero5.png
 IA/identificado/teste349.png
-Contornos1 (104, 16, 30, 28)
-Contornos2 (54, 15, 30, 26)
+Contornos1 (104, 16, 20, 28)
+Contornos2 (54, 20, 20, 26)
 Contornos3 (207, 11, 20, 21)
 Contornos4 (155, 11, 27, 20)
 Contornos5 (14, 7, 10, 23)
@@ -666,7 +666,7 @@ IA/letras/teste351letra3numero3.png
 IA/letras/teste351letra4numero4.png
 IA/letras/teste351letra5numero5.png
 IA/identificado/teste351.png
-Contornos1 (204, 15, 23, 23)
+Contornos1 (204, 20, 23, 23)
 Contornos2 (156, 14, 20, 22)
 Contornos3 (103, 11, 29, 25)
 Contornos4 (56, 10, 29, 22)
@@ -689,9 +689,9 @@ IA/letras/teste353letra4numero4.png
 IA/letras/teste353letra5numero5.png
 IA/identificado/teste353.png
 Contornos1 (151, 18, 32, 25)
-Contornos2 (55, 15, 35, 25)
+Contornos2 (55, 20, 35, 25)
 Contornos3 (204, 12, 19, 26)
-Contornos4 (109, 11, 30, 25)
+Contornos4 (109, 11, 20, 25)
 Contornos5 (9, 7, 25, 23)
 IA/letras/teste354letra1numero1.png
 IA/letras/teste354letra2numero2.png
@@ -710,7 +710,7 @@ IA/letras/teste355letra3numero3.png
 IA/letras/teste355letra4numero4.png
 IA/letras/teste355letra5numero5.png
 IA/identificado/teste355.png
-Contornos1 (107, 15, 32, 23)
+Contornos1 (107, 20, 32, 23)
 Contornos2 (13, 14, 21, 26)
 Contornos3 (204, 12, 34, 21)
 Contornos4 (161, 12, 20, 21)
@@ -722,8 +722,8 @@ IA/letras/teste356letra4numero4.png
 IA/letras/teste356letra5numero5.png
 IA/identificado/teste356.png
 Contornos1 (55, 19, 36, 24)
-Contornos2 (157, 15, 22, 29)
-Contornos3 (15, 15, 33, 29)
+Contornos2 (157, 20, 22, 29)
+Contornos3 (15, 20, 33, 29)
 Contornos4 (202, 12, 26, 22)
 Contornos5 (111, 10, 18, 23)
 IA/letras/teste357letra1numero1.png
@@ -734,7 +734,7 @@ IA/letras/teste357letra5numero5.png
 IA/identificado/teste357.png
 Contornos1 (11, 23, 21, 27)
 Contornos2 (56, 16, 24, 25)
-Contornos3 (209, 15, 27, 23)
+Contornos3 (209, 20, 27, 23)
 Contornos4 (156, 13, 26, 22)
 Contornos5 (109, 9, 21, 25)
 IA/letras/teste358letra1numero1.png
@@ -747,7 +747,7 @@ Contornos1 (155, 16, 27, 27)
 Contornos2 (10, 13, 25, 21)
 Contornos3 (204, 12, 20, 22)
 Contornos4 (109, 11, 31, 28)
-Contornos5 (54, 9, 15, 24)
+Contornos5 (54, 9, 20, 24)
 IA/letras/teste359letra1numero1.png
 IA/letras/teste359letra2numero2.png
 IA/letras/teste359letra3numero3.png
@@ -756,7 +756,7 @@ IA/letras/teste359letra5numero5.png
 IA/identificado/teste359.png
 Contornos1 (104, 17, 27, 22)
 Contornos2 (56, 17, 19, 22)
-Contornos3 (16, 15, 20, 28)
+Contornos3 (16, 20, 20, 28)
 Contornos4 (206, 11, 26, 28)
 Contornos5 (157, 9, 28, 22)
 IA/letras/teste360letra1numero1.png
@@ -765,7 +765,7 @@ IA/letras/teste360letra3numero3.png
 IA/letras/teste360letra4numero4.png
 IA/letras/teste360letra5numero5.png
 IA/identificado/teste360.png
-Contornos1 (14, 15, 26, 28)
+Contornos1 (14, 20, 26, 28)
 Contornos2 (152, 12, 31, 21)
 Contornos3 (53, 11, 28, 26)
 Contornos4 (207, 9, 21, 22)
@@ -787,7 +787,7 @@ IA/letras/teste362letra3numero3.png
 IA/letras/teste362letra4numero4.png
 IA/letras/teste362letra5numero5.png
 IA/identificado/teste362.png
-Contornos1 (107, 14, 30, 24)
+Contornos1 (107, 14, 20, 24)
 Contornos2 (203, 13, 26, 20)
 Contornos3 (55, 13, 31, 27)
 Contornos4 (155, 12, 25, 24)
@@ -798,11 +798,11 @@ IA/letras/teste363letra3numero3.png
 IA/letras/teste363letra4numero4.png
 IA/letras/teste363letra5numero5.png
 IA/identificado/teste363.png
-Contornos1 (153, 15, 26, 27)
+Contornos1 (153, 20, 26, 27)
 Contornos2 (11, 14, 31, 24)
 Contornos3 (106, 13, 27, 25)
 Contornos4 (53, 13, 35, 26)
-Contornos5 (207, 12, 30, 23)
+Contornos5 (207, 12, 20, 23)
 IA/letras/teste364letra1numero1.png
 IA/letras/teste364letra2numero2.png
 IA/letras/teste364letra3numero3.png
@@ -812,7 +812,7 @@ IA/identificado/teste364.png
 Contornos1 (55, 16, 38, 26)
 Contornos2 (103, 14, 26, 25)
 Contornos3 (204, 11, 26, 24)
-Contornos4 (13, 10, 15, 20)
+Contornos4 (13, 10, 20, 20)
 Contornos5 (156, 6, 24, 23)
 IA/letras/teste365letra1numero1.png
 IA/letras/teste365letra2numero2.png
@@ -853,7 +853,7 @@ IA/letras/teste368letra3numero3.png
 IA/letras/teste368letra4numero4.png
 IA/letras/teste368letra5numero5.png
 IA/identificado/teste368.png
-Contornos1 (158, 15, 24, 21)
+Contornos1 (158, 20, 24, 21)
 Contornos2 (51, 14, 31, 24)
 Contornos3 (11, 12, 23, 24)
 Contornos4 (206, 11, 25, 28)
@@ -866,7 +866,7 @@ IA/letras/teste369letra5numero5.png
 IA/identificado/teste369.png
 Contornos1 (9, 17, 19, 24)
 Contornos2 (155, 14, 25, 27)
-Contornos3 (109, 14, 30, 27)
+Contornos3 (109, 14, 20, 27)
 Contornos4 (52, 14, 26, 26)
 Contornos5 (205, 12, 16, 23)
 IA/letras/teste370letra1numero1.png
@@ -877,7 +877,7 @@ IA/letras/teste370letra5numero5.png
 IA/identificado/teste370.png
 Contornos1 (204, 16, 27, 24)
 Contornos2 (52, 16, 39, 28)
-Contornos3 (10, 16, 30, 29)
+Contornos3 (10, 16, 20, 29)
 Contornos4 (158, 12, 31, 25)
 Contornos5 (106, 8, 19, 22)
 IA/letras/teste371letra1numero1.png
@@ -889,7 +889,7 @@ IA/identificado/teste371.png
 Contornos1 (155, 14, 31, 28)
 Contornos2 (11, 14, 21, 22)
 Contornos3 (57, 13, 27, 27)
-Contornos4 (207, 10, 15, 22)
+Contornos4 (207, 10, 20, 22)
 Contornos5 (107, 8, 24, 21)
 IA/letras/teste372letra1numero1.png
 IA/letras/teste372letra2numero2.png
@@ -920,17 +920,17 @@ IA/letras/teste374letra4numero4.png
 IA/letras/teste374letra5numero5.png
 IA/identificado/teste374.png
 Contornos1 (204, 16, 23, 22)
-Contornos2 (160, 15, 36, 29)
+Contornos2 (160, 20, 36, 29)
 Contornos3 (104, 11, 27, 19)
 Contornos4 (57, 11, 22, 20)
-Contornos5 (14, 11, 30, 28)
+Contornos5 (14, 11, 20, 28)
 IA/letras/teste375letra1numero1.png
 IA/letras/teste375letra2numero2.png
 IA/letras/teste375letra3numero3.png
 IA/letras/teste375letra4numero4.png
 IA/letras/teste375letra5numero5.png
 IA/identificado/teste375.png
-Contornos1 (103, 15, 31, 26)
+Contornos1 (103, 20, 31, 26)
 Contornos2 (205, 12, 20, 23)
 Contornos3 (155, 11, 26, 24)
 Contornos4 (13, 11, 16, 23)
@@ -953,7 +953,7 @@ IA/letras/teste377letra4numero4.png
 IA/letras/teste377letra5numero5.png
 IA/identificado/teste377.png
 Contornos1 (158, 20, 34, 27)
-Contornos2 (13, 17, 30, 23)
+Contornos2 (13, 17, 20, 23)
 Contornos3 (108, 13, 29, 24)
 Contornos4 (56, 12, 26, 22)
 Contornos5 (202, 7, 24, 23)
@@ -975,7 +975,7 @@ IA/letras/teste379letra4numero4.png
 IA/letras/teste379letra5numero5.png
 IA/identificado/teste379.png
 Contornos1 (204, 16, 26, 22)
-Contornos2 (13, 15, 19, 22)
+Contornos2 (13, 20, 19, 22)
 Contornos3 (56, 10, 28, 21)
 Contornos4 (153, 9, 27, 23)
 Contornos5 (104, 9, 25, 23)
@@ -1011,7 +1011,7 @@ Contornos1 (54, 16, 20, 25)
 Contornos2 (156, 14, 25, 21)
 Contornos3 (10, 14, 32, 28)
 Contornos4 (110, 13, 26, 26)
-Contornos5 (204, 7, 15, 23)
+Contornos5 (204, 7, 20, 23)
 IA/letras/teste383letra1numero1.png
 IA/letras/teste383letra2numero2.png
 IA/letras/teste383letra3numero3.png
@@ -1022,7 +1022,7 @@ Contornos1 (15, 21, 25, 22)
 Contornos2 (57, 18, 20, 24)
 Contornos3 (156, 14, 23, 23)
 Contornos4 (202, 13, 21, 19)
-Contornos5 (110, 11, 30, 27)
+Contornos5 (110, 11, 20, 27)
 IA/letras/teste384letra1numero1.png
 IA/letras/teste384letra2numero2.png
 IA/letras/teste384letra3numero3.png
@@ -1031,8 +1031,8 @@ IA/letras/teste384letra5numero5.png
 IA/identificado/teste384.png
 Contornos1 (205, 17, 23, 24)
 Contornos2 (157, 16, 23, 29)
-Contornos3 (52, 16, 30, 25)
-Contornos4 (109, 15, 22, 27)
+Contornos3 (52, 16, 20, 25)
+Contornos4 (109, 20, 22, 27)
 Contornos5 (13, 12, 18, 24)
 IA/letras/teste385letra1numero1.png
 IA/letras/teste385letra2numero2.png
@@ -1052,7 +1052,7 @@ IA/letras/teste386letra4numero4.png
 IA/letras/teste386letra5numero5.png
 IA/identificado/teste386.png
 Contornos1 (53, 17, 36, 26)
-Contornos2 (12, 14, 30, 27)
+Contornos2 (12, 14, 20, 27)
 Contornos3 (203, 10, 23, 25)
 Contornos4 (104, 10, 20, 22)
 Contornos5 (159, 7, 25, 23)
@@ -1062,8 +1062,8 @@ IA/letras/teste387letra3numero3.png
 IA/letras/teste387letra4numero4.png
 IA/letras/teste387letra5numero5.png
 IA/identificado/teste387.png
-Contornos1 (206, 15, 20, 22)
-Contornos2 (106, 15, 20, 23)
+Contornos1 (206, 20, 20, 22)
+Contornos2 (106, 20, 20, 23)
 Contornos3 (60, 14, 21, 20)
 Contornos4 (13, 11, 24, 23)
 Contornos5 (157, 8, 23, 27)
@@ -1096,7 +1096,7 @@ IA/letras/teste390letra4numero4.png
 IA/letras/teste390letra5numero5.png
 IA/identificado/teste390.png
 Contornos1 (203, 16, 28, 25)
-Contornos2 (9, 15, 27, 23)
+Contornos2 (9, 20, 27, 23)
 Contornos3 (154, 14, 34, 22)
 Contornos4 (106, 12, 31, 24)
 Contornos5 (53, 11, 31, 22)
@@ -1128,8 +1128,8 @@ IA/letras/teste494letra3numero3.png
 IA/letras/teste494letra4numero4.png
 IA/letras/teste494letra5numero5.png
 IA/identificado/teste494.png
-Contornos1 (200, 15, 30, 23)
-Contornos2 (153, 15, 27, 27)
+Contornos1 (200, 20, 20, 23)
+Contornos2 (153, 20, 27, 27)
 Contornos3 (11, 14, 29, 24)
 Contornos4 (104, 13, 27, 22)
 Contornos5 (56, 8, 28, 24)
@@ -1174,7 +1174,7 @@ IA/letras/teste498letra5numero5.png
 IA/identificado/teste498.png
 Contornos1 (108, 21, 34, 28)
 Contornos2 (60, 17, 21, 23)
-Contornos3 (153, 15, 31, 25)
+Contornos3 (153, 20, 31, 25)
 Contornos4 (202, 13, 25, 27)
 Contornos5 (14, 9, 28, 27)
 IA/letras/teste499letra1numero1.png
@@ -1183,7 +1183,7 @@ IA/letras/teste499letra3numero3.png
 IA/letras/teste499letra4numero4.png
 IA/letras/teste499letra5numero5.png
 IA/identificado/teste499.png
-Contornos1 (58, 14, 32, 30)
+Contornos1 (58, 14, 32, 20)
 Contornos2 (206, 13, 22, 25)
 Contornos3 (156, 13, 21, 23)
 Contornos4 (106, 13, 33, 23)
@@ -1208,8 +1208,8 @@ IA/identificado/teste501.png
 Contornos1 (55, 18, 28, 26)
 Contornos2 (103, 17, 34, 24)
 Contornos3 (12, 17, 18, 26)
-Contornos4 (206, 15, 22, 27)
-Contornos5 (154, 15, 39, 32)
+Contornos4 (206, 20, 22, 27)
+Contornos5 (154, 20, 39, 32)
 IA/letras/teste502letra1numero1.png
 IA/letras/teste502letra2numero2.png
 IA/letras/teste502letra3numero3.png
@@ -1218,7 +1218,7 @@ IA/letras/teste502letra5numero5.png
 IA/identificado/teste502.png
 Contornos1 (54, 18, 35, 24)
 Contornos2 (104, 16, 27, 25)
-Contornos3 (11, 15, 27, 25)
+Contornos3 (11, 20, 27, 25)
 Contornos4 (159, 13, 25, 24)
 Contornos5 (205, 11, 25, 26)
 IA/letras/teste503letra1numero1.png
@@ -1231,7 +1231,7 @@ Contornos1 (106, 22, 33, 26)
 Contornos2 (204, 17, 26, 24)
 Contornos3 (54, 16, 32, 22)
 Contornos4 (153, 12, 26, 23)
-Contornos5 (12, 11, 15, 21)
+Contornos5 (12, 11, 20, 21)
 IA/letras/teste504letra1numero1.png
 IA/letras/teste504letra2numero2.png
 IA/letras/teste504letra3numero3.png
@@ -1249,7 +1249,7 @@ IA/letras/teste505letra3numero3.png
 IA/letras/teste505letra4numero4.png
 IA/letras/teste505letra5numero5.png
 IA/identificado/teste505.png
-Contornos1 (12, 15, 32, 27)
+Contornos1 (12, 20, 32, 27)
 Contornos2 (160, 14, 23, 27)
 Contornos3 (102, 13, 31, 25)
 Contornos4 (57, 13, 28, 23)
@@ -1262,7 +1262,7 @@ IA/letras/teste506letra5numero5.png
 IA/identificado/teste506.png
 Contornos1 (161, 21, 29, 26)
 Contornos2 (109, 17, 26, 26)
-Contornos3 (59, 15, 19, 26)
+Contornos3 (59, 20, 19, 26)
 Contornos4 (203, 14, 26, 21)
 Contornos5 (14, 8, 27, 27)
 IA/letras/teste507letra1numero1.png
@@ -1273,7 +1273,7 @@ IA/letras/teste507letra5numero5.png
 IA/identificado/teste507.png
 Contornos1 (157, 22, 29, 26)
 Contornos2 (103, 17, 17, 32)
-Contornos3 (206, 15, 19, 27)
+Contornos3 (206, 20, 19, 27)
 Contornos4 (55, 12, 22, 24)
 Contornos5 (16, 8, 20, 21)
 IA/letras/teste508letra1numero1.png
@@ -1338,8 +1338,8 @@ IA/letras/teste513letra4numero4.png
 IA/letras/teste513letra5numero5.png
 IA/identificado/teste513.png
 Contornos1 (105, 17, 28, 25)
-Contornos2 (202, 15, 21, 23)
-Contornos3 (12, 15, 31, 24)
+Contornos2 (202, 20, 21, 23)
+Contornos3 (12, 20, 31, 24)
 Contornos4 (157, 11, 25, 25)
 Contornos5 (54, 11, 26, 26)
 IA/letras/teste514letra1numero1.png
@@ -1359,7 +1359,7 @@ IA/letras/teste515letra3numero3.png
 IA/letras/teste515letra4numero4.png
 IA/letras/teste515letra5numero5.png
 IA/identificado/teste515.png
-Contornos1 (105, 17, 30, 23)
+Contornos1 (105, 17, 20, 23)
 Contornos2 (157, 16, 26, 25)
 Contornos3 (205, 14, 24, 24)
 Contornos4 (56, 12, 29, 25)
@@ -1382,7 +1382,7 @@ IA/letras/teste517letra4numero4.png
 IA/letras/teste517letra5numero5.png
 IA/identificado/teste517.png
 Contornos1 (14, 21, 22, 23)
-Contornos2 (56, 15, 34, 25)
+Contornos2 (56, 20, 34, 25)
 Contornos3 (206, 13, 21, 24)
 Contornos4 (106, 13, 31, 25)
 Contornos5 (159, 4, 24, 28)
@@ -1394,7 +1394,7 @@ IA/letras/teste518letra5numero5.png
 IA/identificado/teste518.png
 Contornos1 (58, 22, 25, 27)
 Contornos2 (102, 16, 35, 26)
-Contornos3 (204, 15, 22, 25)
+Contornos3 (204, 20, 22, 25)
 Contornos4 (12, 12, 23, 19)
 Contornos5 (161, 11, 26, 28)
 IA/letras/teste519letra1numero1.png
@@ -1415,8 +1415,8 @@ IA/letras/teste520letra4numero4.png
 IA/letras/teste520letra5numero5.png
 IA/identificado/teste520.png
 Contornos1 (12, 20, 27, 25)
-Contornos2 (206, 16, 30, 26)
-Contornos3 (52, 15, 32, 23)
+Contornos2 (206, 16, 20, 26)
+Contornos3 (52, 20, 32, 23)
 Contornos4 (154, 10, 37, 26)
 Contornos5 (104, 10, 21, 22)
 IA/letras/teste521letra1numero1.png
@@ -1426,10 +1426,10 @@ IA/letras/teste521letra4numero4.png
 IA/letras/teste521letra5numero5.png
 IA/identificado/teste521.png
 Contornos1 (204, 17, 31, 27)
-Contornos2 (154, 15, 25, 25)
-Contornos3 (105, 15, 33, 28)
-Contornos4 (56, 15, 32, 23)
-Contornos5 (14, 10, 30, 31)
+Contornos2 (154, 20, 25, 25)
+Contornos3 (105, 20, 33, 28)
+Contornos4 (56, 20, 32, 23)
+Contornos5 (14, 10, 20, 31)
 IA/letras/teste522letra1numero1.png
 IA/letras/teste522letra2numero2.png
 IA/letras/teste522letra3numero3.png
@@ -1438,7 +1438,7 @@ IA/letras/teste522letra5numero5.png
 IA/identificado/teste522.png
 Contornos1 (53, 16, 28, 24)
 Contornos2 (207, 14, 22, 25)
-Contornos3 (110, 14, 30, 25)
+Contornos3 (110, 14, 20, 25)
 Contornos4 (9, 14, 21, 21)
 Contornos5 (158, 11, 22, 24)
 IA/letras/teste523letra1numero1.png
@@ -1462,7 +1462,7 @@ Contornos1 (203, 19, 29, 22)
 Contornos2 (157, 17, 26, 23)
 Contornos3 (59, 17, 33, 23)
 Contornos4 (103, 12, 24, 22)
-Contornos5 (14, 10, 30, 23)
+Contornos5 (14, 10, 20, 23)
 IA/letras/teste525letra1numero1.png
 IA/letras/teste525letra2numero2.png
 IA/letras/teste525letra3numero3.png
@@ -1492,7 +1492,7 @@ IA/letras/teste527letra4numero4.png
 IA/letras/teste527letra5numero5.png
 IA/identificado/teste527.png
 Contornos1 (14, 18, 28, 26)
-Contornos2 (107, 15, 35, 31)
+Contornos2 (107, 20, 35, 31)
 Contornos3 (202, 10, 25, 26)
 Contornos4 (59, 10, 26, 23)
 Contornos5 (160, 5, 22, 26)
@@ -1583,7 +1583,7 @@ Contornos1 (205, 17, 29, 26)
 Contornos2 (154, 16, 31, 23)
 Contornos3 (54, 16, 33, 24)
 Contornos4 (105, 13, 26, 24)
-Contornos5 (11, 10, 30, 25)
+Contornos5 (11, 10, 20, 25)
 IA/letras/teste536letra1numero1.png
 IA/letras/teste536letra2numero2.png
 IA/letras/teste536letra3numero3.png
@@ -1613,7 +1613,7 @@ IA/letras/teste538letra4numero4.png
 IA/letras/teste538letra5numero5.png
 IA/identificado/teste538.png
 Contornos1 (107, 19, 33, 24)
-Contornos2 (55, 15, 27, 22)
+Contornos2 (55, 20, 27, 22)
 Contornos3 (208, 14, 31, 27)
 Contornos4 (13, 9, 24, 23)
 Contornos5 (159, 8, 28, 24)
@@ -1647,7 +1647,7 @@ IA/letras/teste541letra5numero5.png
 IA/identificado/teste541.png
 Contornos1 (202, 22, 26, 22)
 Contornos2 (106, 18, 26, 26)
-Contornos3 (13, 13, 28, 30)
+Contornos3 (13, 13, 28, 20)
 Contornos4 (156, 10, 36, 32)
 Contornos5 (53, 10, 12, 20)
 IA/letras/teste542letra1numero1.png
@@ -1658,7 +1658,7 @@ IA/letras/teste542letra5numero5.png
 IA/identificado/teste542.png
 Erro ao separar letras 
 Erro ao separar letras 
-Conteúdo da pasta 'IA/identificado' removido com sucesso.
+Conteï¿½do da pasta 'IA/identificado' removido com sucesso.
 Pasta 'IA/letras' criada com sucesso.
 Pasta 'IA/identificado' criada com sucesso.
 Contornos1 (153, 21, 32, 22)
@@ -1683,7 +1683,7 @@ IA/letras/teste10letra3numero3.png
 IA/letras/teste10letra4numero4.png
 IA/letras/teste10letra5numero5.png
 IA/identificado/teste10.png
-Contornos1 (56, 17, 30, 23)
+Contornos1 (56, 17, 20, 23)
 Contornos2 (108, 12, 25, 19)
 Contornos3 (9, 12, 25, 26)
 Contornos4 (205, 10, 23, 27)
@@ -1706,8 +1706,8 @@ IA/letras/teste12letra4numero4.png
 IA/letras/teste12letra5numero5.png
 IA/identificado/teste12.png
 Contornos1 (13, 16, 25, 26)
-Contornos2 (155, 15, 35, 26)
-Contornos3 (105, 14, 30, 27)
+Contornos2 (155, 20, 35, 26)
+Contornos3 (105, 14, 20, 27)
 Contornos4 (56, 12, 36, 25)
 Contornos5 (201, 10, 23, 20)
 IA/letras/teste13letra1numero1.png
@@ -1717,7 +1717,7 @@ IA/letras/teste13letra4numero4.png
 IA/letras/teste13letra5numero5.png
 IA/identificado/teste13.png
 Contornos2 (107, 22, 25, 26)
-Contornos3 (156, 20, 30, 26)
+Contornos3 (156, 20, 20, 26)
 Contornos4 (205, 17, 21, 23)
 Contornos5 (13, 12, 24, 24)
 Contornos6 (54, 11, 20, 21)
@@ -1728,7 +1728,7 @@ IA/letras/teste14letra4numero4.png
 IA/letras/teste14letra5numero5.png
 IA/identificado/teste14.png
 Contornos1 (157, 21, 25, 24)
-Contornos2 (13, 15, 26, 23)
+Contornos2 (13, 20, 26, 23)
 Contornos3 (57, 14, 24, 21)
 Contornos4 (104, 11, 26, 23)
 Contornos5 (206, 10, 17, 24)
@@ -1760,8 +1760,8 @@ IA/letras/teste17letra3numero3.png
 IA/letras/teste17letra4numero4.png
 IA/letras/teste17letra5numero5.png
 IA/identificado/teste17.png
-Contornos1 (205, 18, 30, 25)
-Contornos2 (106, 13, 30, 25)
+Contornos1 (205, 18, 20, 25)
+Contornos2 (106, 13, 20, 25)
 Contornos3 (57, 11, 34, 24)
 Contornos4 (18, 11, 18, 21)
 Contornos5 (156, 9, 24, 24)
@@ -1771,8 +1771,8 @@ IA/letras/teste18letra3numero3.png
 IA/letras/teste18letra4numero4.png
 IA/letras/teste18letra5numero5.png
 IA/identificado/teste18.png
-Contornos1 (202, 15, 28, 26)
-Contornos2 (14, 15, 21, 26)
+Contornos1 (202, 20, 28, 26)
+Contornos2 (14, 20, 21, 26)
 Contornos3 (153, 13, 36, 32)
 Contornos4 (104, 12, 29, 23)
 Contornos5 (56, 11, 23, 23)
@@ -1782,8 +1782,8 @@ IA/letras/teste19letra3numero3.png
 IA/letras/teste19letra4numero4.png
 IA/letras/teste19letra5numero5.png
 IA/identificado/teste19.png
-Contornos1 (206, 15, 28, 26)
-Contornos2 (51, 15, 29, 25)
+Contornos1 (206, 20, 28, 26)
+Contornos2 (51, 20, 29, 25)
 Contornos3 (12, 14, 22, 23)
 Contornos4 (154, 9, 31, 24)
 Contornos5 (106, 8, 17, 21)
@@ -1796,7 +1796,7 @@ IA/identificado/teste2.png
 Contornos1 (103, 21, 22, 25)
 Contornos2 (56, 16, 28, 25)
 Contornos3 (12, 16, 31, 26)
-Contornos4 (204, 15, 28, 27)
+Contornos4 (204, 20, 28, 27)
 Contornos5 (153, 10, 26, 20)
 IA/letras/teste20letra1numero1.png
 IA/letras/teste20letra2numero2.png
@@ -1805,7 +1805,7 @@ IA/letras/teste20letra4numero4.png
 IA/letras/teste20letra5numero5.png
 IA/identificado/teste20.png
 Contornos1 (17, 19, 17, 22)
-Contornos2 (55, 15, 34, 26)
+Contornos2 (55, 20, 34, 26)
 Contornos3 (107, 11, 28, 25)
 Contornos4 (201, 10, 21, 24)
 Contornos5 (159, 10, 23, 22)
@@ -1828,7 +1828,7 @@ IA/letras/teste22letra5numero5.png
 IA/identificado/teste22.png
 Contornos1 (12, 17, 24, 25)
 Contornos2 (54, 16, 29, 28)
-Contornos3 (158, 15, 30, 26)
+Contornos3 (158, 20, 20, 26)
 Contornos4 (105, 10, 21, 21)
 Contornos5 (206, 7, 22, 25)
 IA/letras/teste23letra1numero1.png
@@ -1840,7 +1840,7 @@ IA/identificado/teste23.png
 Contornos1 (206, 20, 19, 23)
 Contornos2 (102, 17, 28, 25)
 Contornos3 (12, 16, 25, 26)
-Contornos4 (56, 13, 30, 27)
+Contornos4 (56, 13, 20, 27)
 Contornos5 (157, 10, 24, 28)
 IA/letras/teste24letra1numero1.png
 IA/letras/teste24letra2numero2.png
@@ -1848,9 +1848,9 @@ IA/letras/teste24letra3numero3.png
 IA/letras/teste24letra4numero4.png
 IA/letras/teste24letra5numero5.png
 IA/identificado/teste24.png
-Contornos1 (108, 15, 18, 24)
+Contornos1 (108, 20, 18, 24)
 Contornos2 (15, 14, 18, 22)
-Contornos3 (206, 12, 30, 25)
+Contornos3 (206, 12, 20, 25)
 Contornos4 (158, 11, 31, 26)
 Contornos5 (56, 10, 23, 21)
 IA/letras/teste25letra1numero1.png
@@ -1863,15 +1863,15 @@ Contornos1 (157, 18, 38, 25)
 Contornos2 (7, 14, 31, 23)
 Contornos3 (203, 12, 31, 24)
 Contornos4 (52, 11, 23, 25)
-Contornos5 (106, 10, 30, 27)
+Contornos5 (106, 10, 20, 27)
 IA/letras/teste26letra1numero1.png
 IA/letras/teste26letra2numero2.png
 IA/letras/teste26letra3numero3.png
 IA/letras/teste26letra4numero4.png
 IA/letras/teste26letra5numero5.png
 IA/identificado/teste26.png
-Contornos1 (155, 15, 30, 24)
-Contornos2 (105, 15, 22, 23)
+Contornos1 (155, 20, 20, 24)
+Contornos2 (105, 20, 22, 23)
 Contornos3 (12, 12, 23, 23)
 Contornos4 (59, 11, 25, 21)
 Contornos5 (203, 6, 19, 27)
@@ -1881,7 +1881,7 @@ IA/letras/teste27letra3numero3.png
 IA/letras/teste27letra4numero4.png
 IA/letras/teste27letra5numero5.png
 IA/identificado/teste27.png
-Contornos2 (12, 15, 26, 25)
+Contornos2 (12, 20, 26, 25)
 Contornos3 (60, 14, 23, 28)
 Contornos4 (203, 13, 27, 22)
 Contornos5 (107, 13, 22, 21)
@@ -1892,7 +1892,7 @@ IA/letras/teste28letra3numero3.png
 IA/letras/teste28letra4numero4.png
 IA/letras/teste28letra5numero5.png
 IA/identificado/teste28.png
-Contornos1 (205, 15, 27, 24)
+Contornos1 (205, 20, 27, 24)
 Contornos2 (9, 14, 26, 26)
 Contornos3 (109, 12, 26, 24)
 Contornos4 (152, 10, 29, 22)
@@ -1915,10 +1915,10 @@ IA/letras/teste291letra4numero4.png
 IA/letras/teste291letra5numero5.png
 IA/identificado/teste291.png
 Contornos1 (12, 16, 24, 28)
-Contornos2 (155, 14, 43, 30)
-Contornos3 (104, 14, 30, 26)
+Contornos2 (155, 14, 43, 20)
+Contornos3 (104, 14, 20, 26)
 Contornos4 (203, 11, 34, 24)
-Contornos5 (55, 9, 30, 23)
+Contornos5 (55, 9, 20, 23)
 IA/letras/teste292letra1numero1.png
 IA/letras/teste292letra2numero2.png
 IA/letras/teste292letra3numero3.png
@@ -1926,7 +1926,7 @@ IA/letras/teste292letra4numero4.png
 IA/letras/teste292letra5numero5.png
 IA/identificado/teste292.png
 Contornos1 (152, 17, 36, 26)
-Contornos2 (55, 15, 31, 23)
+Contornos2 (55, 20, 31, 23)
 Contornos3 (206, 13, 27, 28)
 Contornos4 (12, 11, 21, 23)
 Contornos5 (104, 10, 27, 23)
@@ -1970,7 +1970,7 @@ IA/letras/teste296letra4numero4.png
 IA/letras/teste296letra5numero5.png
 IA/identificado/teste296.png
 Contornos1 (158, 23, 32, 26)
-Contornos2 (109, 21, 30, 27)
+Contornos2 (109, 21, 20, 27)
 Contornos3 (56, 19, 27, 24)
 Contornos4 (207, 11, 20, 23)
 Contornos5 (11, 10, 26, 24)
@@ -1980,11 +1980,11 @@ IA/letras/teste297letra3numero3.png
 IA/letras/teste297letra4numero4.png
 IA/letras/teste297letra5numero5.png
 IA/identificado/teste297.png
-Contornos1 (156, 15, 34, 27)
+Contornos1 (156, 20, 34, 27)
 Contornos2 (206, 12, 25, 23)
 Contornos3 (206, 12, 12, 7)
 Contornos4 (54, 10, 28, 29)
-Contornos5 (104, 9, 30, 24)
+Contornos5 (104, 9, 20, 24)
 Contornos6 (14, 6, 21, 23)
 IA/letras/teste298letra1numero1.png
 IA/letras/teste298letra2numero2.png
@@ -1994,7 +1994,7 @@ IA/letras/teste298letra5numero5.png
 IA/letras/teste298letra6numero6.png
 IA/identificado/teste298.png
 Contornos1 (12, 16, 26, 23)
-Contornos2 (103, 15, 29, 28)
+Contornos2 (103, 20, 29, 28)
 Contornos3 (55, 12, 16, 23)
 Contornos4 (154, 11, 23, 21)
 Contornos5 (209, 6, 17, 25)
@@ -2008,7 +2008,7 @@ Contornos1 (205, 16, 17, 24)
 Contornos2 (13, 14, 17, 22)
 Contornos3 (155, 9, 33, 27)
 Contornos4 (105, 9, 32, 26)
-Contornos5 (61, 9, 30, 25)
+Contornos5 (61, 9, 20, 25)
 IA/letras/teste3letra1numero1.png
 IA/letras/teste3letra2numero2.png
 IA/letras/teste3letra3numero3.png
@@ -2028,8 +2028,8 @@ IA/letras/teste30letra5numero5.png
 IA/identificado/teste30.png
 Contornos1 (11, 22, 20, 25)
 Contornos2 (58, 17, 22, 27)
-Contornos3 (205, 15, 22, 24)
-Contornos4 (154, 15, 24, 25)
+Contornos3 (205, 20, 22, 24)
+Contornos4 (154, 20, 24, 25)
 Contornos5 (107, 11, 34, 27)
 IA/letras/teste300letra1numero1.png
 IA/letras/teste300letra2numero2.png
@@ -2039,8 +2039,8 @@ IA/letras/teste300letra5numero5.png
 IA/identificado/teste300.png
 Contornos1 (204, 18, 23, 24)
 Contornos2 (53, 16, 35, 22)
-Contornos3 (156, 15, 30, 24)
-Contornos4 (11, 15, 28, 28)
+Contornos3 (156, 20, 20, 24)
+Contornos4 (11, 20, 28, 28)
 Contornos5 (105, 13, 36, 26)
 IA/letras/teste301letra1numero1.png
 IA/letras/teste301letra2numero2.png
@@ -2048,7 +2048,7 @@ IA/letras/teste301letra3numero3.png
 IA/letras/teste301letra4numero4.png
 IA/letras/teste301letra5numero5.png
 IA/identificado/teste301.png
-Contornos1 (156, 15, 25, 25)
+Contornos1 (156, 20, 25, 25)
 Contornos2 (14, 14, 28, 22)
 Contornos3 (104, 13, 29, 24)
 Contornos4 (52, 12, 29, 22)
@@ -2059,7 +2059,7 @@ IA/letras/teste302letra3numero3.png
 IA/letras/teste302letra4numero4.png
 IA/letras/teste302letra5numero5.png
 IA/identificado/teste302.png
-Contornos1 (106, 15, 26, 24)
+Contornos1 (106, 20, 26, 24)
 Contornos2 (204, 13, 18, 26)
 Contornos3 (153, 12, 27, 21)
 Contornos4 (55, 11, 27, 23)
@@ -2092,8 +2092,8 @@ IA/letras/teste305letra3numero3.png
 IA/letras/teste305letra4numero4.png
 IA/letras/teste305letra5numero5.png
 IA/identificado/teste305.png
-Contornos1 (54, 16, 30, 26)
-Contornos2 (106, 15, 31, 25)
+Contornos1 (54, 16, 20, 26)
+Contornos2 (106, 20, 31, 25)
 Contornos3 (156, 12, 23, 23)
 Contornos4 (8, 12, 23, 22)
 Contornos5 (205, 10, 31, 24)
@@ -2136,7 +2136,7 @@ IA/letras/teste309letra3numero3.png
 IA/letras/teste309letra4numero4.png
 IA/letras/teste309letra5numero5.png
 IA/identificado/teste309.png
-Contornos1 (159, 14, 32, 30)
+Contornos1 (159, 14, 32, 20)
 Contornos2 (12, 13, 23, 25)
 Contornos3 (56, 12, 20, 23)
 Contornos4 (209, 10, 16, 25)
@@ -2160,8 +2160,8 @@ IA/letras/teste310letra5numero5.png
 IA/identificado/teste310.png
 Contornos1 (15, 20, 19, 24)
 Contornos2 (54, 17, 23, 23)
-Contornos3 (201, 15, 30, 24)
-Contornos4 (154, 15, 29, 24)
+Contornos3 (201, 20, 20, 24)
+Contornos4 (154, 20, 29, 24)
 Contornos5 (104, 9, 28, 25)
 IA/letras/teste311letra1numero1.png
 IA/letras/teste311letra2numero2.png
@@ -2169,7 +2169,7 @@ IA/letras/teste311letra3numero3.png
 IA/letras/teste311letra4numero4.png
 IA/letras/teste311letra5numero5.png
 IA/identificado/teste311.png
-Contornos1 (107, 20, 30, 27)
+Contornos1 (107, 20, 20, 27)
 Contornos2 (201, 14, 32, 25)
 Contornos3 (12, 12, 23, 21)
 Contornos4 (155, 10, 34, 24)
@@ -2191,7 +2191,7 @@ IA/letras/teste313letra3numero3.png
 IA/letras/teste313letra4numero4.png
 IA/letras/teste313letra5numero5.png
 IA/identificado/teste313.png
-Contornos1 (156, 15, 22, 22)
+Contornos1 (156, 20, 22, 22)
 Contornos2 (202, 12, 26, 25)
 Contornos3 (106, 11, 19, 24)
 Contornos4 (61, 10, 22, 24)
@@ -2203,7 +2203,7 @@ IA/letras/teste314letra4numero4.png
 IA/letras/teste314letra5numero5.png
 IA/identificado/teste314.png
 Contornos1 (104, 16, 19, 21)
-Contornos2 (204, 15, 31, 25)
+Contornos2 (204, 20, 31, 25)
 Contornos3 (56, 14, 23, 27)
 Contornos4 (157, 13, 28, 26)
 Contornos5 (12, 11, 23, 22)
@@ -2249,8 +2249,8 @@ IA/letras/teste318letra5numero5.png
 IA/letras/teste318letra6numero6.png
 IA/identificado/teste318.png
 Contornos1 (153, 16, 21, 23)
-Contornos2 (56, 15, 23, 24)
-Contornos3 (206, 14, 30, 24)
+Contornos2 (56, 20, 23, 24)
+Contornos3 (206, 14, 20, 24)
 Contornos4 (12, 13, 25, 26)
 Contornos5 (105, 12, 31, 27)
 IA/letras/teste319letra1numero1.png
@@ -2272,9 +2272,9 @@ IA/letras/teste32letra5numero5.png
 IA/identificado/teste32.png
 Contornos1 (205, 17, 17, 23)
 Contornos2 (56, 17, 22, 24)
-Contornos3 (157, 15, 29, 22)
+Contornos3 (157, 20, 29, 22)
 Contornos4 (12, 9, 18, 21)
-Contornos5 (106, 8, 30, 26)
+Contornos5 (106, 8, 20, 26)
 IA/letras/teste320letra1numero1.png
 IA/letras/teste320letra2numero2.png
 IA/letras/teste320letra3numero3.png
@@ -2295,7 +2295,7 @@ IA/identificado/teste321.png
 Contornos1 (202, 19, 20, 24)
 Contornos2 (155, 14, 25, 22)
 Contornos3 (60, 14, 25, 24)
-Contornos4 (103, 9, 30, 23)
+Contornos4 (103, 9, 20, 23)
 Contornos5 (11, 8, 25, 26)
 IA/letras/teste322letra1numero1.png
 IA/letras/teste322letra2numero2.png
@@ -2305,7 +2305,7 @@ IA/letras/teste322letra5numero5.png
 IA/identificado/teste322.png
 Contornos1 (12, 22, 21, 25)
 Contornos2 (159, 16, 34, 27)
-Contornos3 (204, 15, 31, 25)
+Contornos3 (204, 20, 31, 25)
 Contornos4 (105, 8, 28, 25)
 Contornos5 (58, 7, 25, 22)
 IA/letras/teste323letra1numero1.png
@@ -2326,7 +2326,7 @@ IA/letras/teste324letra4numero4.png
 IA/letras/teste324letra5numero5.png
 IA/identificado/teste324.png
 Contornos1 (56, 19, 25, 26)
-Contornos2 (204, 18, 30, 23)
+Contornos2 (204, 18, 20, 23)
 Contornos3 (106, 14, 31, 19)
 Contornos4 (13, 11, 28, 25)
 Contornos5 (158, 8, 19, 23)
@@ -2361,7 +2361,7 @@ IA/identificado/teste327.png
 Contornos1 (206, 13, 25, 24)
 Contornos2 (106, 13, 24, 23)
 Contornos3 (53, 12, 27, 23)
-Contornos4 (14, 11, 15, 21)
+Contornos4 (14, 11, 20, 21)
 Contornos5 (154, 10, 28, 21)
 IA/letras/teste328letra1numero1.png
 IA/letras/teste328letra2numero2.png
@@ -2369,7 +2369,7 @@ IA/letras/teste328letra3numero3.png
 IA/letras/teste328letra4numero4.png
 IA/letras/teste328letra5numero5.png
 IA/identificado/teste328.png
-Contornos1 (157, 16, 30, 21)
+Contornos1 (157, 16, 20, 21)
 Contornos2 (54, 13, 26, 19)
 Contornos3 (13, 10, 29, 25)
 Contornos4 (107, 9, 24, 24)
@@ -2381,7 +2381,7 @@ IA/letras/teste329letra4numero4.png
 IA/letras/teste329letra5numero5.png
 IA/identificado/teste329.png
 Contornos1 (53, 16, 22, 23)
-Contornos2 (157, 15, 27, 23)
+Contornos2 (157, 20, 27, 23)
 Contornos3 (205, 14, 21, 25)
 Contornos4 (106, 10, 22, 21)
 Contornos5 (14, 10, 21, 23)
@@ -2391,7 +2391,7 @@ IA/letras/teste33letra3numero3.png
 IA/letras/teste33letra4numero4.png
 IA/letras/teste33letra5numero5.png
 IA/identificado/teste33.png
-Contornos1 (154, 15, 27, 22)
+Contornos1 (154, 20, 27, 22)
 Contornos2 (11, 12, 22, 21)
 Contornos3 (207, 10, 20, 22)
 Contornos4 (106, 10, 22, 25)
@@ -2402,7 +2402,7 @@ IA/letras/teste330letra3numero3.png
 IA/letras/teste330letra4numero4.png
 IA/letras/teste330letra5numero5.png
 IA/identificado/teste330.png
-Contornos1 (59, 15, 25, 25)
+Contornos1 (59, 20, 25, 25)
 Contornos2 (104, 13, 38, 33)
 Contornos3 (203, 12, 24, 19)
 Contornos4 (12, 12, 23, 19)
@@ -2425,7 +2425,7 @@ IA/letras/teste332letra4numero4.png
 IA/letras/teste332letra5numero5.png
 IA/identificado/teste332.png
 Contornos1 (105, 16, 32, 24)
-Contornos2 (156, 15, 24, 23)
+Contornos2 (156, 20, 24, 23)
 Contornos3 (54, 14, 24, 18)
 Contornos4 (12, 13, 14, 22)
 Contornos5 (203, 12, 23, 27)
@@ -2437,7 +2437,7 @@ IA/letras/teste333letra5numero5.png
 IA/identificado/teste333.png
 Contornos1 (205, 19, 22, 22)
 Contornos2 (110, 13, 26, 23)
-Contornos3 (57, 13, 30, 25)
+Contornos3 (57, 13, 20, 25)
 Contornos4 (155, 12, 25, 24)
 Contornos5 (9, 12, 21, 22)
 IA/letras/teste334letra1numero1.png
@@ -2460,7 +2460,7 @@ IA/identificado/teste335.png
 Contornos1 (12, 18, 23, 20)
 Contornos2 (104, 16, 27, 25)
 Contornos3 (205, 14, 17, 24)
-Contornos4 (155, 10, 30, 24)
+Contornos4 (155, 10, 20, 24)
 Contornos5 (59, 9, 18, 23)
 IA/letras/teste336letra1numero1.png
 IA/letras/teste336letra2numero2.png
@@ -2469,9 +2469,9 @@ IA/letras/teste336letra4numero4.png
 IA/letras/teste336letra5numero5.png
 IA/identificado/teste336.png
 Contornos1 (159, 19, 35, 23)
-Contornos2 (55, 15, 31, 26)
+Contornos2 (55, 20, 31, 26)
 Contornos3 (204, 12, 22, 24)
-Contornos4 (107, 12, 30, 24)
+Contornos4 (107, 12, 20, 24)
 Contornos5 (13, 11, 16, 22)
 IA/letras/teste337letra1numero1.png
 IA/letras/teste337letra2numero2.png
@@ -2481,7 +2481,7 @@ IA/letras/teste337letra5numero5.png
 IA/identificado/teste337.png
 Contornos1 (204, 20, 17, 24)
 Contornos2 (106, 20, 27, 25)
-Contornos3 (152, 15, 37, 24)
+Contornos3 (152, 20, 37, 24)
 Contornos4 (17, 11, 25, 27)
 Contornos5 (59, 6, 23, 24)
 IA/letras/teste338letra1numero1.png
@@ -2494,16 +2494,16 @@ Contornos1 (205, 18, 28, 25)
 Contornos2 (10, 17, 19, 21)
 Contornos3 (107, 13, 23, 25)
 Contornos4 (155, 12, 27, 25)
-Contornos5 (52, 11, 15, 24)
+Contornos5 (52, 11, 20, 24)
 IA/letras/teste339letra1numero1.png
 IA/letras/teste339letra2numero2.png
 IA/letras/teste339letra3numero3.png
 IA/letras/teste339letra4numero4.png
 IA/letras/teste339letra5numero5.png
 IA/identificado/teste339.png
-Contornos1 (14, 18, 30, 23)
+Contornos1 (14, 18, 20, 23)
 Contornos2 (59, 17, 25, 25)
-Contornos3 (154, 15, 28, 19)
+Contornos3 (154, 20, 28, 19)
 Contornos4 (203, 13, 20, 21)
 Contornos5 (112, 13, 22, 22)
 IA/letras/teste34letra1numero1.png
@@ -2514,8 +2514,8 @@ IA/letras/teste34letra5numero5.png
 IA/identificado/teste34.png
 Contornos1 (104, 21, 28, 24)
 Contornos2 (11, 16, 31, 25)
-Contornos3 (204, 15, 18, 28)
-Contornos4 (157, 13, 30, 27)
+Contornos3 (204, 20, 18, 28)
+Contornos4 (157, 13, 20, 27)
 Contornos5 (54, 13, 29, 25)
 IA/letras/teste340letra1numero1.png
 IA/letras/teste340letra2numero2.png
@@ -2537,7 +2537,7 @@ IA/identificado/teste342.png
 Contornos1 (107, 19, 32, 26)
 Contornos2 (56, 16, 31, 24)
 Contornos3 (206, 14, 20, 26)
-Contornos4 (156, 13, 15, 21)
+Contornos4 (156, 13, 20, 21)
 Contornos5 (11, 13, 24, 22)
 IA/letras/teste343letra1numero1.png
 IA/letras/teste343letra2numero2.png
@@ -2546,8 +2546,8 @@ IA/letras/teste343letra4numero4.png
 IA/letras/teste343letra5numero5.png
 IA/identificado/teste343.png
 Contornos1 (13, 20, 26, 23)
-Contornos2 (104, 15, 30, 27)
-Contornos3 (57, 15, 29, 27)
+Contornos2 (104, 20, 20, 27)
+Contornos3 (57, 20, 29, 27)
 Contornos4 (204, 12, 28, 23)
 Contornos5 (153, 11, 32, 24)
 IA/letras/teste344letra1numero1.png
@@ -2580,7 +2580,7 @@ IA/letras/teste346letra5numero5.png
 IA/identificado/teste346.png
 Contornos1 (155, 16, 29, 26)
 Contornos2 (103, 16, 31, 24)
-Contornos3 (205, 15, 11, 31)
+Contornos3 (205, 20, 11, 31)
 Contornos4 (14, 13, 26, 24)
 Contornos5 (54, 11, 28, 20)
 IA/letras/teste347letra1numero1.png
@@ -2591,7 +2591,7 @@ IA/letras/teste347letra5numero5.png
 IA/identificado/teste347.png
 Contornos1 (106, 19, 28, 27)
 Contornos2 (52, 17, 31, 24)
-Contornos3 (13, 15, 29, 25)
+Contornos3 (13, 20, 29, 25)
 Contornos4 (208, 8, 18, 27)
 Contornos5 (156, 7, 22, 25)
 IA/letras/teste348letra1numero1.png
@@ -2612,7 +2612,7 @@ IA/letras/teste349letra4numero4.png
 IA/letras/teste349letra5numero5.png
 IA/identificado/teste349.png
 Contornos1 (104, 17, 21, 22)
-Contornos2 (156, 14, 30, 24)
+Contornos2 (156, 14, 20, 24)
 Contornos3 (201, 12, 28, 24)
 Contornos4 (14, 11, 19, 23)
 Contornos5 (58, 9, 31, 24)
@@ -2622,8 +2622,8 @@ IA/letras/teste35letra3numero3.png
 IA/letras/teste35letra4numero4.png
 IA/letras/teste35letra5numero5.png
 IA/identificado/teste35.png
-Contornos1 (104, 16, 30, 28)
-Contornos2 (54, 15, 30, 26)
+Contornos1 (104, 16, 20, 28)
+Contornos2 (54, 20, 20, 26)
 Contornos3 (207, 11, 20, 21)
 Contornos4 (155, 11, 27, 20)
 Contornos5 (14, 7, 10, 23)
@@ -2644,7 +2644,7 @@ IA/letras/teste351letra3numero3.png
 IA/letras/teste351letra4numero4.png
 IA/letras/teste351letra5numero5.png
 IA/identificado/teste351.png
-Contornos1 (204, 15, 23, 23)
+Contornos1 (204, 20, 23, 23)
 Contornos2 (156, 14, 20, 22)
 Contornos3 (103, 11, 29, 25)
 Contornos4 (56, 10, 29, 22)
@@ -2667,9 +2667,9 @@ IA/letras/teste353letra4numero4.png
 IA/letras/teste353letra5numero5.png
 IA/identificado/teste353.png
 Contornos1 (151, 18, 32, 25)
-Contornos2 (55, 15, 35, 25)
+Contornos2 (55, 20, 35, 25)
 Contornos3 (204, 12, 19, 26)
-Contornos4 (109, 11, 30, 25)
+Contornos4 (109, 11, 20, 25)
 Contornos5 (9, 7, 25, 23)
 IA/letras/teste354letra1numero1.png
 IA/letras/teste354letra2numero2.png
@@ -2688,7 +2688,7 @@ IA/letras/teste355letra3numero3.png
 IA/letras/teste355letra4numero4.png
 IA/letras/teste355letra5numero5.png
 IA/identificado/teste355.png
-Contornos1 (107, 15, 32, 23)
+Contornos1 (107, 20, 32, 23)
 Contornos2 (13, 14, 21, 26)
 Contornos3 (204, 12, 34, 21)
 Contornos4 (161, 12, 20, 21)
@@ -2700,8 +2700,8 @@ IA/letras/teste356letra4numero4.png
 IA/letras/teste356letra5numero5.png
 IA/identificado/teste356.png
 Contornos1 (55, 19, 36, 24)
-Contornos2 (157, 15, 22, 29)
-Contornos3 (15, 15, 33, 29)
+Contornos2 (157, 20, 22, 29)
+Contornos3 (15, 20, 33, 29)
 Contornos4 (202, 12, 26, 22)
 Contornos5 (111, 10, 18, 23)
 IA/letras/teste357letra1numero1.png
@@ -2712,7 +2712,7 @@ IA/letras/teste357letra5numero5.png
 IA/identificado/teste357.png
 Contornos1 (11, 23, 21, 27)
 Contornos2 (56, 16, 24, 25)
-Contornos3 (209, 15, 27, 23)
+Contornos3 (209, 20, 27, 23)
 Contornos4 (156, 13, 26, 22)
 Contornos5 (109, 9, 21, 25)
 IA/letras/teste358letra1numero1.png
@@ -2725,7 +2725,7 @@ Contornos1 (155, 16, 27, 27)
 Contornos2 (10, 13, 25, 21)
 Contornos3 (204, 12, 20, 22)
 Contornos4 (109, 11, 31, 28)
-Contornos5 (54, 9, 15, 24)
+Contornos5 (54, 9, 20, 24)
 IA/letras/teste359letra1numero1.png
 IA/letras/teste359letra2numero2.png
 IA/letras/teste359letra3numero3.png
@@ -2733,7 +2733,7 @@ IA/letras/teste359letra4numero4.png
 IA/letras/teste359letra5numero5.png
 IA/identificado/teste359.png
 Contornos2 (104, 14, 21, 24)
-Contornos3 (55, 14, 30, 24)
+Contornos3 (55, 14, 20, 24)
 Contornos4 (204, 12, 26, 24)
 Contornos5 (14, 12, 26, 24)
 Contornos6 (158, 8, 28, 25)
@@ -2745,7 +2745,7 @@ IA/letras/teste36letra5numero5.png
 IA/identificado/teste36.png
 Contornos1 (104, 17, 27, 22)
 Contornos2 (56, 17, 19, 22)
-Contornos3 (16, 15, 20, 28)
+Contornos3 (16, 20, 20, 28)
 Contornos4 (206, 11, 26, 28)
 Contornos5 (157, 9, 28, 22)
 IA/letras/teste360letra1numero1.png
@@ -2754,7 +2754,7 @@ IA/letras/teste360letra3numero3.png
 IA/letras/teste360letra4numero4.png
 IA/letras/teste360letra5numero5.png
 IA/identificado/teste360.png
-Contornos1 (14, 15, 26, 28)
+Contornos1 (14, 20, 26, 28)
 Contornos2 (152, 12, 31, 21)
 Contornos3 (53, 11, 28, 26)
 Contornos4 (207, 9, 21, 22)
@@ -2776,7 +2776,7 @@ IA/letras/teste362letra3numero3.png
 IA/letras/teste362letra4numero4.png
 IA/letras/teste362letra5numero5.png
 IA/identificado/teste362.png
-Contornos1 (107, 14, 30, 24)
+Contornos1 (107, 14, 20, 24)
 Contornos2 (203, 13, 26, 20)
 Contornos3 (55, 13, 31, 27)
 Contornos4 (155, 12, 25, 24)
@@ -2787,11 +2787,11 @@ IA/letras/teste363letra3numero3.png
 IA/letras/teste363letra4numero4.png
 IA/letras/teste363letra5numero5.png
 IA/identificado/teste363.png
-Contornos1 (153, 15, 26, 27)
+Contornos1 (153, 20, 26, 27)
 Contornos2 (11, 14, 31, 24)
 Contornos3 (106, 13, 27, 25)
 Contornos4 (53, 13, 35, 26)
-Contornos5 (207, 12, 30, 23)
+Contornos5 (207, 12, 20, 23)
 IA/letras/teste364letra1numero1.png
 IA/letras/teste364letra2numero2.png
 IA/letras/teste364letra3numero3.png
@@ -2801,7 +2801,7 @@ IA/identificado/teste364.png
 Contornos1 (55, 16, 38, 26)
 Contornos2 (103, 14, 26, 25)
 Contornos3 (204, 11, 26, 24)
-Contornos4 (13, 10, 15, 20)
+Contornos4 (13, 10, 20, 20)
 Contornos5 (156, 6, 24, 23)
 IA/letras/teste365letra1numero1.png
 IA/letras/teste365letra2numero2.png
@@ -2842,7 +2842,7 @@ IA/letras/teste368letra3numero3.png
 IA/letras/teste368letra4numero4.png
 IA/letras/teste368letra5numero5.png
 IA/identificado/teste368.png
-Contornos1 (158, 15, 24, 21)
+Contornos1 (158, 20, 24, 21)
 Contornos2 (51, 14, 31, 24)
 Contornos3 (11, 12, 23, 24)
 Contornos4 (206, 11, 25, 28)
@@ -2855,7 +2855,7 @@ IA/letras/teste369letra5numero5.png
 IA/identificado/teste369.png
 Contornos1 (204, 19, 20, 26)
 Contornos2 (9, 17, 26, 26)
-Contornos3 (154, 15, 29, 23)
+Contornos3 (154, 20, 29, 23)
 Contornos4 (106, 13, 32, 25)
 Contornos5 (54, 11, 24, 24)
 IA/letras/teste37letra1numero1.png
@@ -2866,7 +2866,7 @@ IA/letras/teste37letra5numero5.png
 IA/identificado/teste37.png
 Contornos1 (9, 17, 19, 24)
 Contornos2 (155, 14, 25, 27)
-Contornos3 (109, 14, 30, 27)
+Contornos3 (109, 14, 20, 27)
 Contornos4 (52, 14, 26, 26)
 Contornos5 (205, 12, 16, 23)
 IA/letras/teste370letra1numero1.png
@@ -2877,7 +2877,7 @@ IA/letras/teste370letra5numero5.png
 IA/identificado/teste370.png
 Contornos1 (204, 16, 27, 24)
 Contornos2 (52, 16, 39, 28)
-Contornos3 (10, 16, 30, 29)
+Contornos3 (10, 16, 20, 29)
 Contornos4 (158, 12, 31, 25)
 Contornos5 (106, 8, 19, 22)
 IA/letras/teste371letra1numero1.png
@@ -2889,7 +2889,7 @@ IA/identificado/teste371.png
 Contornos1 (155, 14, 31, 28)
 Contornos2 (11, 14, 21, 22)
 Contornos3 (57, 13, 27, 27)
-Contornos4 (207, 10, 15, 22)
+Contornos4 (207, 10, 20, 22)
 Contornos5 (107, 8, 24, 21)
 IA/letras/teste372letra1numero1.png
 IA/letras/teste372letra2numero2.png
@@ -2920,17 +2920,17 @@ IA/letras/teste374letra4numero4.png
 IA/letras/teste374letra5numero5.png
 IA/identificado/teste374.png
 Contornos1 (204, 16, 23, 22)
-Contornos2 (160, 15, 36, 29)
+Contornos2 (160, 20, 36, 29)
 Contornos3 (104, 11, 27, 19)
 Contornos4 (57, 11, 22, 20)
-Contornos5 (14, 11, 30, 28)
+Contornos5 (14, 11, 20, 28)
 IA/letras/teste375letra1numero1.png
 IA/letras/teste375letra2numero2.png
 IA/letras/teste375letra3numero3.png
 IA/letras/teste375letra4numero4.png
 IA/letras/teste375letra5numero5.png
 IA/identificado/teste375.png
-Contornos1 (103, 15, 31, 26)
+Contornos1 (103, 20, 31, 26)
 Contornos2 (205, 12, 20, 23)
 Contornos3 (155, 11, 26, 24)
 Contornos4 (13, 11, 16, 23)
@@ -2953,7 +2953,7 @@ IA/letras/teste377letra4numero4.png
 IA/letras/teste377letra5numero5.png
 IA/identificado/teste377.png
 Contornos1 (158, 20, 34, 27)
-Contornos2 (13, 17, 30, 23)
+Contornos2 (13, 17, 20, 23)
 Contornos3 (108, 13, 29, 24)
 Contornos4 (56, 12, 26, 22)
 Contornos5 (202, 7, 24, 23)
@@ -2986,7 +2986,7 @@ IA/letras/teste38letra4numero4.png
 IA/letras/teste38letra5numero5.png
 IA/identificado/teste38.png
 Contornos1 (204, 16, 26, 22)
-Contornos2 (13, 15, 19, 22)
+Contornos2 (13, 20, 19, 22)
 Contornos3 (56, 10, 28, 21)
 Contornos4 (153, 9, 27, 23)
 Contornos5 (104, 9, 25, 23)
@@ -3022,7 +3022,7 @@ Contornos1 (54, 16, 20, 25)
 Contornos2 (156, 14, 25, 21)
 Contornos3 (10, 14, 32, 28)
 Contornos4 (110, 13, 26, 26)
-Contornos5 (204, 7, 15, 23)
+Contornos5 (204, 7, 20, 23)
 IA/letras/teste383letra1numero1.png
 IA/letras/teste383letra2numero2.png
 IA/letras/teste383letra3numero3.png
@@ -3033,7 +3033,7 @@ Contornos1 (15, 21, 25, 22)
 Contornos2 (57, 18, 20, 24)
 Contornos3 (156, 14, 23, 23)
 Contornos4 (202, 13, 21, 19)
-Contornos5 (110, 11, 30, 27)
+Contornos5 (110, 11, 20, 27)
 IA/letras/teste384letra1numero1.png
 IA/letras/teste384letra2numero2.png
 IA/letras/teste384letra3numero3.png
@@ -3042,8 +3042,8 @@ IA/letras/teste384letra5numero5.png
 IA/identificado/teste384.png
 Contornos1 (205, 17, 23, 24)
 Contornos2 (157, 16, 23, 29)
-Contornos3 (52, 16, 30, 25)
-Contornos4 (109, 15, 22, 27)
+Contornos3 (52, 16, 20, 25)
+Contornos4 (109, 20, 22, 27)
 Contornos5 (13, 12, 18, 24)
 IA/letras/teste385letra1numero1.png
 IA/letras/teste385letra2numero2.png
@@ -3063,7 +3063,7 @@ IA/letras/teste386letra4numero4.png
 IA/letras/teste386letra5numero5.png
 IA/identificado/teste386.png
 Contornos1 (53, 17, 36, 26)
-Contornos2 (12, 14, 30, 27)
+Contornos2 (12, 14, 20, 27)
 Contornos3 (203, 10, 23, 25)
 Contornos4 (104, 10, 20, 22)
 Contornos5 (159, 7, 25, 23)
@@ -3073,8 +3073,8 @@ IA/letras/teste387letra3numero3.png
 IA/letras/teste387letra4numero4.png
 IA/letras/teste387letra5numero5.png
 IA/identificado/teste387.png
-Contornos1 (206, 15, 20, 22)
-Contornos2 (106, 15, 20, 23)
+Contornos1 (206, 20, 20, 22)
+Contornos2 (106, 20, 20, 23)
 Contornos3 (60, 14, 21, 20)
 Contornos4 (13, 11, 24, 23)
 Contornos5 (157, 8, 23, 27)
@@ -3118,7 +3118,7 @@ IA/letras/teste390letra4numero4.png
 IA/letras/teste390letra5numero5.png
 IA/identificado/teste390.png
 Contornos1 (203, 16, 28, 25)
-Contornos2 (9, 15, 27, 23)
+Contornos2 (9, 20, 27, 23)
 Contornos3 (154, 14, 34, 22)
 Contornos4 (106, 12, 31, 24)
 Contornos5 (53, 11, 31, 22)
@@ -3128,7 +3128,7 @@ IA/letras/teste391letra3numero3.png
 IA/letras/teste391letra4numero4.png
 IA/letras/teste391letra5numero5.png
 IA/identificado/teste391.png
-Contornos1 (107, 15, 27, 23)
+Contornos1 (107, 20, 27, 23)
 Contornos2 (202, 14, 23, 20)
 Contornos3 (152, 12, 28, 20)
 Contornos4 (10, 11, 19, 21)
@@ -3197,7 +3197,7 @@ IA/identificado/teste44.png
 Contornos1 (211, 14, 25, 26)
 Contornos2 (52, 13, 27, 20)
 Contornos3 (13, 13, 23, 28)
-Contornos4 (158, 12, 30, 26)
+Contornos4 (158, 12, 20, 26)
 Contornos5 (107, 10, 20, 25)
 IA/letras/teste45letra1numero1.png
 IA/letras/teste45letra2numero2.png
@@ -3227,7 +3227,7 @@ IA/letras/teste47letra3numero3.png
 IA/letras/teste47letra4numero4.png
 IA/letras/teste47letra5numero5.png
 IA/identificado/teste47.png
-Contornos1 (204, 15, 33, 26)
+Contornos1 (204, 20, 33, 26)
 Contornos2 (110, 13, 29, 24)
 Contornos3 (12, 11, 36, 27)
 Contornos4 (152, 10, 32, 23)
@@ -3271,8 +3271,8 @@ IA/letras/teste494letra3numero3.png
 IA/letras/teste494letra4numero4.png
 IA/letras/teste494letra5numero5.png
 IA/identificado/teste494.png
-Contornos1 (200, 15, 30, 23)
-Contornos2 (153, 15, 27, 27)
+Contornos1 (200, 20, 20, 23)
+Contornos2 (153, 20, 27, 27)
 Contornos3 (11, 14, 29, 24)
 Contornos4 (104, 13, 27, 22)
 Contornos5 (56, 8, 28, 24)
@@ -3317,7 +3317,7 @@ IA/letras/teste498letra5numero5.png
 IA/identificado/teste498.png
 Contornos1 (108, 21, 34, 28)
 Contornos2 (60, 17, 21, 23)
-Contornos3 (153, 15, 31, 25)
+Contornos3 (153, 20, 31, 25)
 Contornos4 (202, 13, 25, 27)
 Contornos5 (14, 9, 28, 27)
 IA/letras/teste499letra1numero1.png
@@ -3326,10 +3326,10 @@ IA/letras/teste499letra3numero3.png
 IA/letras/teste499letra4numero4.png
 IA/letras/teste499letra5numero5.png
 IA/identificado/teste499.png
-Contornos1 (13, 18, 30, 29)
+Contornos1 (13, 18, 20, 29)
 Contornos2 (108, 16, 31, 25)
-Contornos3 (204, 15, 21, 25)
-Contornos4 (155, 14, 30, 21)
+Contornos3 (204, 20, 21, 25)
+Contornos4 (155, 14, 20, 21)
 Contornos5 (53, 9, 26, 24)
 IA/letras/teste5letra1numero1.png
 IA/letras/teste5letra2numero2.png
@@ -3348,7 +3348,7 @@ IA/letras/teste50letra3numero3.png
 IA/letras/teste50letra4numero4.png
 IA/letras/teste50letra5numero5.png
 IA/identificado/teste50.png
-Contornos1 (58, 14, 32, 30)
+Contornos1 (58, 14, 32, 20)
 Contornos2 (206, 13, 22, 25)
 Contornos3 (156, 13, 21, 23)
 Contornos4 (106, 13, 33, 23)
@@ -3373,8 +3373,8 @@ IA/identificado/teste501.png
 Contornos1 (55, 18, 28, 26)
 Contornos2 (103, 17, 34, 24)
 Contornos3 (12, 17, 18, 26)
-Contornos4 (206, 15, 22, 27)
-Contornos5 (154, 15, 39, 32)
+Contornos4 (206, 20, 22, 27)
+Contornos5 (154, 20, 39, 32)
 IA/letras/teste502letra1numero1.png
 IA/letras/teste502letra2numero2.png
 IA/letras/teste502letra3numero3.png
@@ -3383,7 +3383,7 @@ IA/letras/teste502letra5numero5.png
 IA/identificado/teste502.png
 Contornos1 (54, 18, 35, 24)
 Contornos2 (104, 16, 27, 25)
-Contornos3 (11, 15, 27, 25)
+Contornos3 (11, 20, 27, 25)
 Contornos4 (159, 13, 25, 24)
 Contornos5 (205, 11, 25, 26)
 IA/letras/teste503letra1numero1.png
@@ -3396,7 +3396,7 @@ Contornos1 (106, 22, 33, 26)
 Contornos2 (204, 17, 26, 24)
 Contornos3 (54, 16, 32, 22)
 Contornos4 (153, 12, 26, 23)
-Contornos5 (12, 11, 15, 21)
+Contornos5 (12, 11, 20, 21)
 IA/letras/teste504letra1numero1.png
 IA/letras/teste504letra2numero2.png
 IA/letras/teste504letra3numero3.png
@@ -3414,7 +3414,7 @@ IA/letras/teste505letra3numero3.png
 IA/letras/teste505letra4numero4.png
 IA/letras/teste505letra5numero5.png
 IA/identificado/teste505.png
-Contornos1 (12, 15, 32, 27)
+Contornos1 (12, 20, 32, 27)
 Contornos2 (160, 14, 23, 27)
 Contornos3 (102, 13, 31, 25)
 Contornos4 (57, 13, 28, 23)
@@ -3427,7 +3427,7 @@ IA/letras/teste506letra5numero5.png
 IA/identificado/teste506.png
 Contornos1 (161, 21, 29, 26)
 Contornos2 (109, 17, 26, 26)
-Contornos3 (59, 15, 19, 26)
+Contornos3 (59, 20, 19, 26)
 Contornos4 (203, 14, 26, 21)
 Contornos5 (14, 8, 27, 27)
 IA/letras/teste507letra1numero1.png
@@ -3438,7 +3438,7 @@ IA/letras/teste507letra5numero5.png
 IA/identificado/teste507.png
 Contornos1 (157, 22, 29, 26)
 Contornos2 (103, 17, 17, 32)
-Contornos3 (206, 15, 19, 27)
+Contornos3 (206, 20, 19, 27)
 Contornos4 (55, 12, 22, 24)
 Contornos5 (16, 8, 20, 21)
 IA/letras/teste508letra1numero1.png
@@ -3503,8 +3503,8 @@ IA/letras/teste513letra4numero4.png
 IA/letras/teste513letra5numero5.png
 IA/identificado/teste513.png
 Contornos1 (105, 17, 28, 25)
-Contornos2 (202, 15, 21, 23)
-Contornos3 (12, 15, 31, 24)
+Contornos2 (202, 20, 21, 23)
+Contornos3 (12, 20, 31, 24)
 Contornos4 (157, 11, 25, 25)
 Contornos5 (54, 11, 26, 26)
 IA/letras/teste514letra1numero1.png
@@ -3524,7 +3524,7 @@ IA/letras/teste515letra3numero3.png
 IA/letras/teste515letra4numero4.png
 IA/letras/teste515letra5numero5.png
 IA/identificado/teste515.png
-Contornos1 (105, 17, 30, 23)
+Contornos1 (105, 17, 20, 23)
 Contornos2 (157, 16, 26, 25)
 Contornos3 (205, 14, 24, 24)
 Contornos4 (56, 12, 29, 25)
@@ -3547,7 +3547,7 @@ IA/letras/teste517letra4numero4.png
 IA/letras/teste517letra5numero5.png
 IA/identificado/teste517.png
 Contornos1 (14, 21, 22, 23)
-Contornos2 (56, 15, 34, 25)
+Contornos2 (56, 20, 34, 25)
 Contornos3 (206, 13, 21, 24)
 Contornos4 (106, 13, 31, 25)
 Contornos5 (159, 4, 24, 28)
@@ -3559,7 +3559,7 @@ IA/letras/teste518letra5numero5.png
 IA/identificado/teste518.png
 Contornos1 (58, 22, 25, 27)
 Contornos2 (102, 16, 35, 26)
-Contornos3 (204, 15, 22, 25)
+Contornos3 (204, 20, 22, 25)
 Contornos4 (12, 12, 23, 19)
 Contornos5 (161, 11, 26, 28)
 IA/letras/teste519letra1numero1.png
@@ -3580,8 +3580,8 @@ IA/letras/teste520letra4numero4.png
 IA/letras/teste520letra5numero5.png
 IA/identificado/teste520.png
 Contornos1 (12, 20, 27, 25)
-Contornos2 (206, 16, 30, 26)
-Contornos3 (52, 15, 32, 23)
+Contornos2 (206, 16, 20, 26)
+Contornos3 (52, 20, 32, 23)
 Contornos4 (154, 10, 37, 26)
 Contornos5 (104, 10, 21, 22)
 IA/letras/teste521letra1numero1.png
@@ -3591,10 +3591,10 @@ IA/letras/teste521letra4numero4.png
 IA/letras/teste521letra5numero5.png
 IA/identificado/teste521.png
 Contornos1 (204, 17, 31, 27)
-Contornos2 (154, 15, 25, 25)
-Contornos3 (105, 15, 33, 28)
-Contornos4 (56, 15, 32, 23)
-Contornos5 (14, 10, 30, 31)
+Contornos2 (154, 20, 25, 25)
+Contornos3 (105, 20, 33, 28)
+Contornos4 (56, 20, 32, 23)
+Contornos5 (14, 10, 20, 31)
 IA/letras/teste522letra1numero1.png
 IA/letras/teste522letra2numero2.png
 IA/letras/teste522letra3numero3.png
@@ -3603,7 +3603,7 @@ IA/letras/teste522letra5numero5.png
 IA/identificado/teste522.png
 Contornos1 (53, 16, 28, 24)
 Contornos2 (207, 14, 22, 25)
-Contornos3 (110, 14, 30, 25)
+Contornos3 (110, 14, 20, 25)
 Contornos4 (9, 14, 21, 21)
 Contornos5 (158, 11, 22, 24)
 IA/letras/teste523letra1numero1.png
@@ -3627,7 +3627,7 @@ Contornos1 (203, 19, 29, 22)
 Contornos2 (157, 17, 26, 23)
 Contornos3 (59, 17, 33, 23)
 Contornos4 (103, 12, 24, 22)
-Contornos5 (14, 10, 30, 23)
+Contornos5 (14, 10, 20, 23)
 IA/letras/teste525letra1numero1.png
 IA/letras/teste525letra2numero2.png
 IA/letras/teste525letra3numero3.png
@@ -3657,7 +3657,7 @@ IA/letras/teste527letra4numero4.png
 IA/letras/teste527letra5numero5.png
 IA/identificado/teste527.png
 Contornos1 (14, 18, 28, 26)
-Contornos2 (107, 15, 35, 31)
+Contornos2 (107, 20, 35, 31)
 Contornos3 (202, 10, 25, 26)
 Contornos4 (59, 10, 26, 23)
 Contornos5 (160, 5, 22, 26)
@@ -3748,7 +3748,7 @@ Contornos1 (205, 17, 29, 26)
 Contornos2 (154, 16, 31, 23)
 Contornos3 (54, 16, 33, 24)
 Contornos4 (105, 13, 26, 24)
-Contornos5 (11, 10, 30, 25)
+Contornos5 (11, 10, 20, 25)
 IA/letras/teste536letra1numero1.png
 IA/letras/teste536letra2numero2.png
 IA/letras/teste536letra3numero3.png
@@ -3778,7 +3778,7 @@ IA/letras/teste538letra4numero4.png
 IA/letras/teste538letra5numero5.png
 IA/identificado/teste538.png
 Contornos1 (107, 19, 33, 24)
-Contornos2 (55, 15, 27, 22)
+Contornos2 (55, 20, 27, 22)
 Contornos3 (208, 14, 31, 27)
 Contornos4 (13, 9, 24, 23)
 Contornos5 (159, 8, 28, 24)
@@ -3812,7 +3812,7 @@ IA/letras/teste541letra5numero5.png
 IA/identificado/teste541.png
 Contornos1 (202, 22, 26, 22)
 Contornos2 (106, 18, 26, 26)
-Contornos3 (13, 13, 28, 30)
+Contornos3 (13, 13, 28, 20)
 Contornos4 (156, 10, 36, 32)
 Contornos5 (53, 10, 12, 20)
 IA/letras/teste542letra1numero1.png
@@ -3854,8 +3854,8 @@ IA/letras/teste7letra3numero3.png
 IA/letras/teste7letra4numero4.png
 IA/letras/teste7letra5numero5.png
 IA/identificado/teste7.png
-Contornos1 (107, 15, 38, 34)
-Contornos2 (54, 15, 33, 24)
+Contornos1 (107, 20, 38, 34)
+Contornos2 (54, 20, 33, 24)
 Contornos3 (10, 11, 28, 24)
 Contornos4 (205, 10, 20, 26)
 Contornos5 (158, 7, 17, 22)

@@ -151,7 +151,7 @@ def novo_cliente(driver, razao, cliente, cnpj, cc, endereco, cnl, contato):
     print("Click em 'Novo Cliente'")
 
     # Aguarda o carregamento da página de consulta
-    WebDriverWait(driver, 30).until(
+    WebDriverWait(driver, 20).until(
         EC.presence_of_element_located((By.XPATH, '//*[@id="Form1"]')))
     print("Página de consulta carregada com sucesso")
 

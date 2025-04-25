@@ -9,7 +9,7 @@ def tratar_interceptacao_de_clique(driver, elemento):
     while True:
         try:
             # Aguarde até que o elemento esteja clicável
-            elemento_clicavel = WebDriverWait(driver, 30).until(
+            elemento_clicavel = WebDriverWait(driver, 20).until(
                 EC.element_to_be_clickable(elemento))
 
             # Clique no elemento

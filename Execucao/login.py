@@ -55,7 +55,7 @@ def preencher_captcha_e_enviar(driver, login, senha):
 
             # Verificar se há alerta após o envio
             try:
-                alert = WebDriverWait(driver, 30).until(EC.alert_is_present())
+                alert = WebDriverWait(driver, 20).until(EC.alert_is_present())
                 alert_text = alert.text
                 print(f"Alerta detectado: {alert_text}")
                 alert.accept()  # Fechar o alerta
