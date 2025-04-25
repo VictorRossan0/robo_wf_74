@@ -2,14 +2,14 @@
 regional_por_estado = {
     'Acre': 'RCO', 'Amazonas': 'RCO', 'Roraima': 'RCO', 'Rondônia': 'RCO',
     'Pará': 'RCO', 'Amapá': 'RCO', 'Maranhão': 'RCO', 'Mato Grosso': 'RCO',
-    'Goiás': 'RCO', 'Distrito Federal': 'RCO', 'Mato Grosso do Sul': 'RCO',
+    'Goiás': 'RCO', 'Distrito Federal': 'RCO', 'Mato Grosso Do Sul': 'RCO',
     'Tocantins': 'RCO', 'Norte': 'RCO', 'Centro Oeste': 'RCO',
 
-    'Rio Grande do Sul': 'RRS',
+    'Rio Grande Do Sul': 'RRS',
 
     'Bahia E Sergipe': 'RBS',
 
-    'Piauí': 'RNE', 'Ceará': 'RNE', 'Rio Grande do Norte': 'RNE', 'Paraíba': 'RNE',
+    'Piauí': 'RNE', 'Ceará': 'RNE', 'Rio Grande Do Norte': 'RNE', 'Paraíba': 'RNE',
     'Pernambuco': 'RNE', 'Alagoas': 'RNE', 'Nordeste': 'RNE',
 
     'Paraná': 'RPS', 'Santa Catarina': 'RPS',
