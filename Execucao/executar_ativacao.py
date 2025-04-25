@@ -239,11 +239,14 @@ def abrir_pre_ativacao(
 
                 print('Preenchendo campo Ponta')
                 preencher_ponta(driver, ponta)  # Preenche o campo Ponta
+                
+                # Aguarda o carregamento do GIF de espera
+                espera_gif_carregamento(driver)
 
                 # Lida com o alerta, se aparecer
                 try:
                     # Aguarda o alerta
-                    WebDriverWait(driver, 10).until(EC.alert_is_present())
+                    WebDriverWait(driver, 30).until(EC.alert_is_present())
                     
                     # Alterna para o alerta
                     alert = driver.switch_to.alert
