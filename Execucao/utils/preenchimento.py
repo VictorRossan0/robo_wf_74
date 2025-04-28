@@ -123,7 +123,7 @@ def selecionar_opcao(driver, xpath, valor):
 
         print(f"Opção '{valor}' selecionada com sucesso.")
 
-    except Exception:
+    except Exception as e:
         print(f"Erro ao tentar selecionar a opção '{valor}'")
 
 

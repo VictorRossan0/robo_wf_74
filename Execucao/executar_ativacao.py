@@ -4,6 +4,7 @@ import traceback
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
+from selenium.common.exceptions import TimeoutException, UnexpectedAlertPresentException
 from selenium.webdriver.common.action_chains import ActionChains
 from Config.config import atualizar_observacao
 from Execucao.services.dados_cliente import dados_cliente
@@ -18,16 +19,16 @@ from Execucao.utils.preenchimento import (
 
 def executar_ativacao_completa(
         driver, aberturaNovoProjeto, id, cod_cir, ponta, solid, oe, 
-                                       designacao, servico, tecnologia, velocidade, 
-                                       cm, pvt, telefone, novaobs, modalidade, razao, cliente, endereco, uf, cidade, agendamento_asta, proprietario_router, unidade_negocio, ots, priorizacao):
+                                    designacao, servico, tecnologia, velocidade, 
+                                    cm, pvt, telefone, novaobs, modalidade, razao, cliente, endereco, uf, cidade, agendamento_asta, proprietario_router, unidade_negocio, ots, priorizacao):
 
     print('Início da lógica do preenchimento da ativação')
 
     # Chamando a função de pré-ativação
     success_condition_pre, numero_projeto_atualizado = abrir_pre_ativacao(
         driver, aberturaNovoProjeto, id, cod_cir, ponta, solid, oe, 
-                                       designacao, servico, tecnologia, velocidade, 
-                                       cm, pvt, telefone, novaobs, modalidade, razao, cliente, endereco, uf, cidade, agendamento_asta, proprietario_router, unidade_negocio, ots, priorizacao)
+                                    designacao, servico, tecnologia, velocidade, 
+                                    cm, pvt, telefone, novaobs, modalidade, razao, cliente, endereco, uf, cidade, agendamento_asta, proprietario_router, unidade_negocio, ots, priorizacao)
 
     if not success_condition_pre:
         print("Falha na pré-ativação. Cancelando o processo.")
@@ -36,8 +37,8 @@ def executar_ativacao_completa(
     # Após a pré-ativação, inicia a ativação
     success_condition_ativacao, numero_projeto_final = ativacao(
         driver, aberturaNovoProjeto, id, cod_cir, ponta, solid, oe, 
-                                       designacao, servico, tecnologia, velocidade, 
-                                       cm, pvt, telefone, novaobs, modalidade, razao, cliente, endereco, uf, cidade, agendamento_asta, proprietario_router, unidade_negocio, ots, priorizacao)
+                                    designacao, servico, tecnologia, velocidade, 
+                                    cm, pvt, telefone, novaobs, modalidade, razao, cliente, endereco, uf, cidade, agendamento_asta, proprietario_router, unidade_negocio, ots, priorizacao)
 
     if not success_condition_ativacao:
         print("Falha na ativação. Cancelando o processo.")
@@ -56,8 +57,8 @@ def executar_ativacao_completa(
 
 def abrir_pre_ativacao(
         driver, aberturaNovoProjeto, id, cod_cir, ponta, solid, oe, 
-                                       designacao, servico, tecnologia, velocidade, 
-                                       cm, pvt, telefone, novaobs, modalidade, razao, cliente, endereco, uf, cidade, agendamento_asta, proprietario_router, unidade_negocio, ots, priorizacao):
+                                    designacao, servico, tecnologia, velocidade, 
+                                    cm, pvt, telefone, novaobs, modalidade, razao, cliente, endereco, uf, cidade, agendamento_asta, proprietario_router, unidade_negocio, ots, priorizacao):
     # Sua lógica de pré-ativação aqui
     success_condition_pre = True
 
@@ -103,18 +104,18 @@ def abrir_pre_ativacao(
                         print('Botão "Iniciar" clicado com sucesso.')
                     else:
                         print('Elemento "Iniciar" não encontrado.'
-                              )  # Informa que o botão não foi encontrado
+                            )  # Informa que o botão não foi encontrado
                 except Exception:
                     print('Não foi possível clicar no item "Iniciar".'
-                          )  # Informa erro ao clicar
+                        )  # Informa erro ao clicar
             else:
                 print("Botão 'Executar Mux' novo não encontrado."
-                      )  # Informa que o botão não foi encontrado
+                    )  # Informa que o botão não foi encontrado
         else:  # Caso seja um projeto antigo, ignora o botão "Executar Mux"
             print('Projeto antigo, ignorando a interação com "Executar Mux".')
     except Exception:
         print('Não foi possível encontrar o botão Executar Mux'
-              )  # Informa erro na busca do botão
+            )  # Informa erro na busca do botão
 
     # Validação se está aberto ou não
     try:
@@ -223,13 +224,13 @@ def abrir_pre_ativacao(
                     print('Botão "Iniciar" clicado com sucesso.')
                 else:
                     print('Elemento "Iniciar" não encontrado.'
-                          )  # Informa que o botão não foi encontrado
+                        )  # Informa que o botão não foi encontrado
             except Exception:
                 print('Não foi possível clicar no item "Iniciar".'
-                      )  # Informa erro ao clicar
+                    )  # Informa erro ao clicar
         else:
             print('Status do projeto válido, continuando a execução.'
-                  )  # Informa que o status é válido, e a execução continua
+                )  # Informa que o status é válido, e a execução continua
             try:
                 # Preenchimentos dos campos
                 print('Preenchendo campo Cod. CIR 1')
@@ -243,19 +244,9 @@ def abrir_pre_ativacao(
                 # Aguarda o carregamento do GIF de espera
                 espera_gif_carregamento(driver)
 
-                # Lida com o alerta e pop-up
                 try:
-                    # Aguarda o elemento identificado pelo XPATH (script ou outro)
-                    script_element = WebDriverWait(driver, 30).until(
-                        EC.presence_of_element_located((By.XPATH, '//*[@id="Form1"]/script[11]'))
-                    )
-
-                    # Opcional: Captura e imprime o texto do script para log
-                    script_text = script_element.get_attribute("innerHTML")
-                    print(f"Script detectado: {script_text}")
-
-                    # Aguarda o alerta
-                    WebDriverWait(driver, 10).until(EC.alert_is_present())
+                    # Aguarda o alerta por 30 segundos
+                    WebDriverWait(driver, 30).until(EC.alert_is_present())
 
                     # Alterna para o alerta
                     alert = driver.switch_to.alert
@@ -268,29 +259,22 @@ def abrir_pre_ativacao(
                     alert.accept()
                     print("Pop-up fechado com sucesso. Clique em 'OK' realizado.")
 
+                except TimeoutException:
+                    print("Nenhum alerta detectado dentro do tempo limite.")
+                except UnexpectedAlertPresentException as e:
+                    print(f"Erro inesperado ao lidar com alerta: {e}")
                 except Exception as e:
                     print(f"Erro ao lidar com o alerta ou pop-up: {e}")
-                
-                # Lida com o modal e clica no botão "OK"
-                # try:
-                #     # Aguarda o modal ser visível
-                #     modal = WebDriverWait(driver, 20).until(
-                #         EC.presence_of_element_located((By.XPATH, '/html/body/div[1]/div[3]'))
-                #     )
-
-                #     # Captura e imprime o texto do modal para log, se necessário
-                #     modal_text = modal.text
-                #     print(f"Modal detectado: {modal_text}")
-
-                #     # Localiza o botão "OK" dentro do modal
-                #     ok_button = modal.find_element(By.XPATH, './/button[span[text()="OK"]]')
-
-                #     # Clica no botão "OK"
-                #     ok_button.click()
-                #     print("Botão 'OK' do modal clicado com sucesso.")
-
-                # except Exception as e:
-                #     print(f"Erro ao lidar com o modal: {e}")
+                else:
+                    # Após lidar com o alerta, busca o elemento
+                    try:
+                        script_element = WebDriverWait(driver, 30).until(
+                            EC.presence_of_element_located((By.XPATH, '//*[@id="Form1"]/script[11]'))
+                        )
+                        script_text = script_element.get_attribute("innerHTML")
+                        print(f"Script detectado: {script_text}")
+                    except TimeoutException:
+                        print("O elemento esperado não foi carregado no tempo limite.")
 
                 # Aguarda o carregamento do GIF de espera
                 espera_gif_carregamento(driver)
@@ -335,7 +319,7 @@ def abrir_pre_ativacao(
 
                 print('Preenchendo campo Designação')
                 preencher_designacao(driver, designacao,
-                                     servico)  # Preenche o campo Designação
+                                    servico)  # Preenche o campo Designação
 
                 time.sleep(2)
 
@@ -358,7 +342,7 @@ def abrir_pre_ativacao(
 
                 print('Preenchendo campo Serviço')
                 preencher_servico(driver, servico,
-                                  modalidade)  # Preenche o campo Serviço
+                                modalidade)  # Preenche o campo Serviço
 
                 time.sleep(2)
 
@@ -369,13 +353,13 @@ def abrir_pre_ativacao(
 
                 print('Preenchendo campo Tecnologia')
                 preencher_tecnologia(driver,
-                                     tecnologia)  # Preenche o campo Tecnologia
+                                    tecnologia)  # Preenche o campo Tecnologia
 
                 time.sleep(2)
 
                 print('Preenchendo campo Velocidade')
                 preencher_velocidade(driver,
-                                     velocidade)  # Preenche o campo Velocidade
+                                    velocidade)  # Preenche o campo Velocidade
 
                 time.sleep(2)
 
@@ -422,9 +406,6 @@ def abrir_pre_ativacao(
                     driver, 'Cliente')  # Preenche o campo Proprietário do PABX
 
                 time.sleep(2)
-
-                # print('Preenchendo campo Responsável pelo Agendamento')
-                # preencher_responsavel(driver, 'Agendamento')  # Preenche o campo Responsável pelo Agendamento (comentado)
 
                 print('Preenchendo campo Unidade de Negócio')
                 preencher_unidade_negocio(
@@ -507,6 +488,8 @@ def ativacao(
     novaobs, modalidade, razao, cliente, endereco, uf, cidade,
     agendamento_asta, proprietario_router, unidade_negocio, ots, priorizacao):
 
+    success_condition_ativacao = True
+    
     try:
         sucesso_pre, numero_projeto = abrir_pre_ativacao(
             driver, aberturaNovoProjeto, id, cod_cir, ponta, solid, oe,
@@ -561,12 +544,12 @@ def ativacao(
         if 'finalizado' in status_lower:
             novaobs = "Ativação finalizada. Consulta atualizada."
             atualizar_observacao(id, novaobs)
-            return True, numero_projeto
+            return success_condition_ativacao, numero_projeto
 
         if 'cancelado' in status_lower:
             novaobs = "Ativação cancelada. Consulta atualizada."
             atualizar_observacao(id, novaobs)
-            return True, numero_projeto
+            return success_condition_ativacao, numero_projeto
 
         if not ('aberto' in status_lower or 'agendamento' in status_lower):
             replicar_ficha(driver)
@@ -604,7 +587,7 @@ def ativacao(
 
         novaobs = "Ativação realizada com sucesso."
         atualizar_observacao(id, novaobs)
-        return True, numero_projeto
+        return success_condition_ativacao, numero_projeto
 
     except Exception as e:
         print("Erro geral na função ativacao:", e)

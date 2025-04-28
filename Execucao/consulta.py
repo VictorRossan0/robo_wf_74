@@ -255,9 +255,9 @@ def fazer_consulta(driver):
 
                 # Agora chama a função para abrir a pré-ativação e ativação com os parâmetros necessários
                 executar_ativacao_completa(driver, aberturaNovoProjeto, id=id, cod_cir=cod_cir, ponta=ponta, solid=solid, oe=oe, 
-                                       designacao=designacao, servico=servico, tecnologia=tecnologia, velocidade=velocidade, 
-                                       cm=cm, pvt=pvt, telefone=telefone, novaobs=obs, modalidade=modalidade, razao=razao, cliente=cliente, endereco=endereco, 
-                                       uf='', cidade='', agendamento_asta='', proprietario_router='', unidade_negocio='',ots='', priorizacao='')
+                                    designacao=designacao, servico=servico, tecnologia=tecnologia, velocidade=velocidade, 
+                                    cm=cm, pvt=pvt, telefone=telefone, novaobs=obs, modalidade=modalidade, razao=razao, cliente=cliente, endereco=endereco, 
+                                    uf='', cidade='', agendamento_asta='', proprietario_router='', unidade_negocio='',ots='', priorizacao='')
             
             except UnexpectedAlertPresentException:
                 tratar_alerta(driver)

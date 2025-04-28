@@ -49,12 +49,24 @@ def dados_cliente(driver, razao, cliente, endereco, uf, cidade):
         # Esperar o carregamento dos resultados
         espera_gif_carregamento(driver)
         
-        # Selecionar o primeiro cliente na lista
-        cliente_selecionado = driver.find_element(By.XPATH, "//*[@id='MainContent_wucCadastroClientes1_grvClientes']/tbody/tr[2]")
-        cliente_selecionado.click()
+        try:
+            mensagem_tabela = driver.find_element(By.XPATH, 
+                "//*[@id='MainContent_wucCadastroClientes1_grvClientes']/tbody/tr/td")
+            if "Nenhum Campo cadastrado." in mensagem_tabela.text:
+                print("Nenhum cliente encontrado. Encerrando fluxo atual.")
+                botao_sair = driver.find_element(By.XPATH, "//*[@id='MainContent_btnFechar']")
+                botao_sair.click()
+                print("Fluxo encerrado com sucesso.")
+                return
+            
+            cliente_selecionado = driver.find_element(By.XPATH, 
+                "//*[@id='MainContent_wucCadastroClientes1_grvClientes']/tbody/tr[2]")
+            cliente_selecionado.click()
         
-        tratar_alerta(driver)
+        except NoSuchElementException:
+            print("Tabela de resultados indisponível ou elemento não encontrado.")
 
+        tratar_alerta(driver)
         print("Cliente selecionado com sucesso.")
         
     except NoSuchElementException:
