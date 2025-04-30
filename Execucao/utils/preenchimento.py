@@ -3,7 +3,7 @@ from selenium.webdriver.common.by import By
 from selenium.webdriver.common.keys import Keys
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
-from selenium.common.exceptions import TimeoutException
+from selenium.common.exceptions import TimeoutException, UnexpectedAlertPresentException
 from Execucao.services.tratar_alerta import tratar_alerta
 from Execucao.utils.acao import selecionar_acao
 from Execucao.utils.atividade import selecionar_atividade
@@ -168,12 +168,38 @@ def preencher_campo_cir(driver, cod_cir):
         cod_cir)
 
 
+# @handle_exceptions
+# def preencher_ponta(driver, ponta):
+#     if ponta.lower() == 'a':
+#         selecionar_opcao(driver, "//input[@type='radio' and @value='A']", 'A')
+#     else:
+#         selecionar_opcao(driver, "//input[@type='radio' and @value='B']", 'B')
+
 @handle_exceptions
 def preencher_ponta(driver, ponta):
-    if ponta.lower() == 'a':
-        selecionar_opcao(driver, "//input[@type='radio' and @value='A']", 'A')
-    else:
-        selecionar_opcao(driver, "//input[@type='radio' and @value='B']", 'B')
+    try:
+        # Selecionar a opção baseada no valor de 'ponta'
+        if ponta.lower() == 'a':
+            selecionar_opcao(driver, "//input[@type='radio' and @value='A']", 'A')
+        else:
+            selecionar_opcao(driver, "//input[@type='radio' and @value='B']", 'B')
+
+        # Verificar e lidar com possíveis pop-ups após a seleção
+        try:
+            # Aguarda o alerta por 5 segundos
+            WebDriverWait(driver, 5).until(EC.alert_is_present())
+            alert = driver.switch_to.alert  # Alterna para o alerta
+            alert_text = alert.text  # Captura o texto do alerta
+            print(f"Alerta detectado: {alert_text}")
+            alert.accept()  # Aceita o alerta clicando em "OK"
+            print("Pop-up fechado com sucesso. Clique em 'OK' realizado.")
+        except TimeoutException:
+            print("Nenhum alerta detectado dentro do tempo limite.")
+        except UnexpectedAlertPresentException as e:
+            print(f"Erro inesperado ao lidar com alerta: {e}")
+
+    except Exception as e:
+        print(f"Erro ao preencher a ponta '{ponta}': {e}")
 
 
 @handle_exceptions

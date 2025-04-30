@@ -16,6 +16,8 @@ def configurar_opcoes_edge():
     options.add_argument('--disable-dev-shm-usage')  # Reduz uso de memória compartilhada
     options.add_argument('--no-sandbox')  # Evita restrições de sandbox
     options.add_argument('--disable-extensions')  # Desativa extensões do navegador
+    options.add_argument('--disable-usb-discovery')  # Ignora logs relacionados ao USB
+    options.add_argument('--disable-features=SmartScreen') # Opção para desativar o SmartScreen
     # options.add_argument('--start-maximized')
     return options
 

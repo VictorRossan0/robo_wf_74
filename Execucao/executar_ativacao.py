@@ -244,41 +244,6 @@ def abrir_pre_ativacao(
                 # Aguarda o carregamento do GIF de espera
                 espera_gif_carregamento(driver)
 
-                try:
-                    # Aguarda o alerta por 30 segundos
-                    WebDriverWait(driver, 30).until(EC.alert_is_present())
-
-                    # Alterna para o alerta
-                    alert = driver.switch_to.alert
-
-                    # Captura o texto do alerta para log
-                    alert_text = alert.text
-                    print(f"Alerta detectado: {alert_text}")
-
-                    # Aceita o alerta clicando em "OK"
-                    alert.accept()
-                    print("Pop-up fechado com sucesso. Clique em 'OK' realizado.")
-
-                except TimeoutException:
-                    print("Nenhum alerta detectado dentro do tempo limite.")
-                except UnexpectedAlertPresentException as e:
-                    print(f"Erro inesperado ao lidar com alerta: {e}")
-                except Exception as e:
-                    print(f"Erro ao lidar com o alerta ou pop-up: {e}")
-                else:
-                    # Após lidar com o alerta, busca o elemento
-                    try:
-                        script_element = WebDriverWait(driver, 30).until(
-                            EC.presence_of_element_located((By.XPATH, '//*[@id="Form1"]/script[11]'))
-                        )
-                        script_text = script_element.get_attribute("innerHTML")
-                        print(f"Script detectado: {script_text}")
-                    except TimeoutException:
-                        print("O elemento esperado não foi carregado no tempo limite.")
-
-                # Aguarda o carregamento do GIF de espera
-                espera_gif_carregamento(driver)
-
                 # Tratar Dados do Cliente criados antes mesmo de abrir uma nova ficha
                 dados_cliente(driver, razao, cliente, endereco, uf, cidade)
 

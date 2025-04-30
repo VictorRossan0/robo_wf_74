@@ -48,7 +48,6 @@ def fazer_consulta(driver):
         telefone = ''
         novaobs = ''
 
-
         # Se por algum motivo vier como string, faz a conversão
         if isinstance(created_at, str):  
             created_at = datetime.strptime(created_at, "%Y-%m-%d %H:%M:%S")
@@ -64,6 +63,9 @@ def fazer_consulta(driver):
             atualizar_observacao(id, novaobs)  # Salva no banco de dados
             continue
         
+        if cliente == 'AEC CENTRO' and not tecnologia:
+            tecnologia = 'ACESSO CLIENTE'
+        
         # Condição para verificar se algum dado está faltando
         if (not designacao or not solid or not oe 
             or not modalidade or not razao or not cliente or not cnpj or not cc 
@@ -77,14 +79,6 @@ def fazer_consulta(driver):
         # Verificar e corrigir tecnologia para "banda larga"
         if servico == 'banda larga' and not tecnologia:
             tecnologia = '3G/4G'  # Atualiza a variável tecnologia com "3G/4G"
-        
-        # Ignora caso não tenha PCL e atividade remota
-        # if atividade_remota.lower() == 'remoto' and pcl == 'Não':
-        #     consulta_sql = "UPDATE consulta_cir SET obs = %s WHERE id = %s"  # SQL para atualizar observação
-        #     valores = ('Não necessita de WF - Remoto sem pcl', id)  # Valores para a consulta
-        #     cursor.execute(consulta_sql, valores)  # Executa a consulta SQL
-        #     conexao.commit()  # Confirma a transação no banco de dados
-        #     continue  # Continua para a próxima linha da planilha
 
         # Ignora caso o serviço não seja adequado
         if servico not in ['INTERNET', 'VIPLINE'] and not any(x in servico.lower() for x in ['banda larga', 'sdwan terceiro', 'infosat-prime', 'ipsat']):
