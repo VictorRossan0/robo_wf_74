@@ -18,7 +18,7 @@ from data.regionais.regionais import obter_regional
 
 def fazer_consulta(driver):
     # Conectar ao banco de dados e obter os dados
-    dados = obter_dados()
+    dados = obter_dados(limite=30)
     pprint(dados)
     
     driver.current_window_handle

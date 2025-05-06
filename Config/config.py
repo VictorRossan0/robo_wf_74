@@ -34,19 +34,24 @@ def conectar_bd():
         print(f"Erro ao conectar ao banco de dados: {err}")
         return None, None
 
-def obter_dados(obs_filtros=None):
+def obter_dados(obs_filtros=None, limite=100):
     """
-    Obtém os dados da tabela relatorios74 do banco de dados.
+    Obtém os dados da tabela relatorios74 do banco de dados, com filtragem específica e limitação de casos.
     
     Parâmetros:
     - obs_filtros (list): Lista de valores para filtrar o campo 'obs'. 
                         Exemplo: ['Faltando dado', 'Alerta não previsto'].
                         Se None, utiliza os valores padrão.
+    - limite (int): Número máximo de registros a serem buscados. Default é 100.
 
     Retorna:
     - Uma lista de registros encontrados ou uma lista vazia em caso de erro.
     """
     obs_filtros = obs_filtros or ['Faltando dado', 'Alerta não previsto']
+    ignorar_obs = [
+        "Nenhum resultado foi encontrado para sua pesquisa!",
+        "Não necessita de WF - Não é Internet, Banda Larga, Sdwan, ou Vipline"
+    ]
     
     conexao, cursor = None, None
     try:
@@ -56,20 +61,22 @@ def obter_dados(obs_filtros=None):
             logging.error("Erro ao conectar ao banco de dados.")
             return []
         
-        # Cria a query SQL
+        # Cria a query SQL com filtros adicionais e LIMIT
         query = f"""
             SELECT id, cod_cir_ponta, regional, cm, tecnologia, servico, 
                 designacao, obs, solid, 
                 velocidade, oe, modalidade, razao, cliente, cnpj, 
                 cc, cnl, contato, endereco, created_at 
             FROM relatorios74
-            WHERE obs IS NULL OR obs IN ({', '.join(['%s'] * len(obs_filtros))})
+            WHERE (obs IS NULL OR obs IN ({', '.join(['%s'] * len(obs_filtros))}))
+            AND obs NOT IN ({', '.join(['%s'] * len(ignorar_obs))})
+            LIMIT %s
         """
         
-        # Executa a query
-        cursor.execute(query, obs_filtros)
+        # Executa a query com os filtros e o limite
+        cursor.execute(query, obs_filtros + ignorar_obs + [limite])
         dados = cursor.fetchall()
-        logging.info(f"{len(dados)} registros encontrados.")
+        logging.info(f"{len(dados)} registros encontrados (limite: {limite}).")
         return dados
 
     except mysql.connector.Error as err:
