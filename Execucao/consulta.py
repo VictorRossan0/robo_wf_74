@@ -63,6 +63,11 @@ def fazer_consulta(driver):
             atualizar_observacao(id, novaobs)  # Salva no banco de dados
             continue
         
+        if tecnologia == 'BL TERCEIRO':
+            tecnologia = 'ACESSO TERCEIROS'
+        elif tecnologia == 'BLC + CPE' or tecnologia == 'BLC COM INFRA':
+            tecnologia = 'BLC'
+        
         if cliente == 'AEC CENTRO' and not tecnologia:
             tecnologia = 'ACESSO CLIENTE'
         
