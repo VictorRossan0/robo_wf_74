@@ -1,10 +1,21 @@
+import logging
 from selenium.webdriver.common.by import By
 from selenium.webdriver.common.keys import Keys
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 
 def selecionar_cm(driver, xpath, cm):
-    # Lista de CMs disponíveis
+    """
+    Seleciona um CM em um campo de formulário via Selenium.
+
+    Parâmetros:
+    - driver: WebDriver do Selenium.
+    - xpath (str): XPath do campo de CM.
+    - cm (str): Código do CM a ser selecionado.
+
+    Retorno:
+    - True se o CM foi selecionado com sucesso, False caso contrário.
+    """
     cms_disponiveis = {
         "BNU": "BNU",
         "CCO": "CCO",
@@ -96,31 +107,22 @@ def selecionar_cm(driver, xpath, cm):
         "RVD": "RVD"
     }
 
-    # Verifica se o CM fornecido é válido
     if cm not in cms_disponiveis:
-        print(f"CM '{cm}' não é válido.")
-        return
+        logging.error(f"CM '{cm}' não é válido.")
+        return False
 
-    # Obtém o valor correspondente ao CM fornecido
     descricao_cm = cms_disponiveis[cm]
 
     try:
-        # Espera até que o campo de entrada esteja clicável
         campo_input = WebDriverWait(driver, 20).until(
             EC.element_to_be_clickable((By.XPATH, xpath))
         )
-
-        # Limpa o campo antes de preencher
         campo_input.clear()
-
-        print(f"Preenchendo o campo com o valor: {descricao_cm}")
-
-        # Preenche o campo com o valor mapeado
+        logging.info(f"Preenchendo o campo com o valor: {descricao_cm}")
         campo_input.send_keys(descricao_cm)
-
-        # Pressiona Enter
         campo_input.send_keys(Keys.ENTER)
-
-        print("Campo preenchido com sucesso.")
-    except Exception:
-        print(f"Erro ao preencher o campo")
+        logging.info("Campo preenchido com sucesso.")
+        return True
+    except Exception as e:
+        logging.exception(f"Erro ao preencher o campo para CM '{cm}': {e}")
+        return False

@@ -1,10 +1,21 @@
+import logging
 from selenium.webdriver.common.by import By
 from selenium.webdriver.common.keys import Keys
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 
 def selecionar_atividade(driver, xpath, atividade):
-    # Lista de atividades disponíveis (para referência)
+    """
+    Seleciona uma atividade em um campo de formulário via Selenium.
+
+    Parâmetros:
+    - driver: WebDriver do Selenium.
+    - xpath (str): XPath do campo de atividade.
+    - atividade (str): Atividade a ser selecionada.
+
+    Retorno:
+    - True se a atividade foi selecionada com sucesso, False caso contrário.
+    """
     atividades_disponiveis = {
         "Alteração de Acesso": "Alteração de Acesso",
         "Alteração de Central": "Alteração de Central",
@@ -51,31 +62,22 @@ def selecionar_atividade(driver, xpath, atividade):
         "Vistoria": "Vistoria"
     }
 
-    # Verifica se a atividade fornecida é válida
     if atividade not in atividades_disponiveis:
-        print(f"Atividade '{atividade}' não é válida.")
-        return
+        logging.error(f"Atividade '{atividade}' não é válida.")
+        return False
 
-    # Obtém o valor correspondente à atividade fornecida
     descricao_atividade = atividades_disponiveis[atividade]
 
     try:
-        # Espera até que o campo de entrada esteja clicável
         campo_input = WebDriverWait(driver, 20).until(
             EC.element_to_be_clickable((By.XPATH, xpath))
         )
-
-        # Limpa o campo antes de preencher
         campo_input.clear()
-
-        print(f"Preenchendo o campo com o valor: {descricao_atividade}")
-
-        # Preenche o campo com o valor mapeado
+        logging.info(f"Preenchendo o campo com o valor: {descricao_atividade}")
         campo_input.send_keys(descricao_atividade)
-
-        # Pressiona Enter
         campo_input.send_keys(Keys.ENTER)
-
-        print("Campo preenchido com sucesso.")
-    except Exception:
-        print(f"Erro ao preencher o campo")
+        logging.info("Campo preenchido com sucesso.")
+        return True
+    except Exception as e:
+        logging.exception(f"Erro ao preencher o campo para atividade '{atividade}': {e}")
+        return False

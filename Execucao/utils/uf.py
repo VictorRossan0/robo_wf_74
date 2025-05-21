@@ -1,6 +1,17 @@
+import logging
 from selenium.webdriver.support.ui import Select
 
 def selecionar_uf(elemento_uf, uf):
+    """
+    Seleciona a UF no dropdown do Selenium.
+
+    Parâmetros:
+    - elemento_uf: elemento Select do Selenium.
+    - uf (str): Sigla da UF a ser selecionada.
+
+    Retorno:
+    - True se a UF foi selecionada com sucesso, False caso contrário.
+    """
     select_uf = Select(elemento_uf)
 
     # Lista de ufs disponíveis
@@ -35,7 +46,13 @@ def selecionar_uf(elemento_uf, uf):
     }
 
     if uf in ufs_disponiveis:
-        select_uf.select_by_visible_text(uf)
-        print(f"Selecionando o UF: {uf}")
+        try:
+            select_uf.select_by_visible_text(uf)
+            logging.info(f"Selecionando o UF: {uf}")
+            return True
+        except Exception as e:
+            logging.exception(f"Erro ao selecionar o UF '{uf}': {e}")
+            return False
     else:
-        print(f"UF '{uf}' não encontrado nas opções.")
+        logging.error(f"UF '{uf}' não encontrado nas opções.")
+        return False

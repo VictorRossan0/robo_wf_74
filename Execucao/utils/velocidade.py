@@ -1,3 +1,4 @@
+import logging
 from Execucao.services.convert_M_for_G import converter_para_G
 from selenium.webdriver.common.by import By
 from selenium.webdriver.common.keys import Keys
@@ -7,7 +8,7 @@ from selenium.webdriver.support import expected_conditions as EC
 def processar_velocidade(velocidade_planilha):
     """
     Processa a velocidade fornecida e retorna seu valor em formato padrão.
-    
+
     Args:
         velocidade_planilha (str): A velocidade a ser processada.
 
@@ -29,28 +30,35 @@ def processar_velocidade(velocidade_planilha):
         '1000M', '2000M', '3000M', '4000M', '5000M', '6000M', '7000M',
         '8000M', '9000M', '10000M'
     ]
-    
-    # Se velocidade_planilha for None, retorna '2M'
+
     if velocidade_planilha is None:
         return '2M'
 
-    # Tratamento específico para 'UNICA'
     if velocidade_planilha.upper() == 'UNICA' or velocidade_planilha == 'None' or velocidade_planilha == 'UNICA - Não':
         return '2M'
     elif velocidade_planilha.upper() == '3OM':
         return '30M'
-    
-    # Substitui ',' por '.' e retorna em Giga se necessário
+
     if velocidade_planilha in lista_velocidade:
         return velocidade_planilha.replace(',', '.')
     elif velocidade_planilha in lista_velocidade_giga:
         return converter_para_G(velocidade_planilha)
     else:
-        print(f"Velocidade '{velocidade_planilha}' não reconhecida.")
+        logging.warning(f"Velocidade '{velocidade_planilha}' não reconhecida.")
         return None
 
 def selecionar_velocidade(driver, xpath, velocidade):
-    # Lista de velocidades disponíveis
+    """
+    Seleciona a velocidade em um campo de formulário via Selenium.
+
+    Parâmetros:
+    - driver: WebDriver do Selenium.
+    - xpath (str): XPath do campo de velocidade.
+    - velocidade (str): Velocidade a ser selecionada.
+
+    Retorno:
+    - True se a velocidade foi selecionada com sucesso, False caso contrário.
+    """
     velocidades_disponiveis = {
         "2,4K": "2,4K",
         "8K": "8K",
@@ -140,31 +148,22 @@ def selecionar_velocidade(driver, xpath, velocidade):
         "UNICA": "2M"
     }
 
-    # Verifica se a velocidade fornecida é válida
     if velocidade not in velocidades_disponiveis:
-        print(f"Velocidade '{velocidade}' não é válida.")
-        return
+        logging.error(f"Velocidade '{velocidade}' não é válida.")
+        return False
 
-    # Obtém o valor correspondente à velocidade fornecida
     descricao_velocidade = velocidades_disponiveis[velocidade]
 
     try:
-        # Espera até que o campo de entrada esteja clicável
         campo_input = WebDriverWait(driver, 20).until(
             EC.element_to_be_clickable((By.XPATH, xpath))
         )
-
-        # Limpa o campo antes de preencher
         campo_input.clear()
-
-        print(f"Preenchendo o campo com o valor: {descricao_velocidade}")
-
-        # Preenche o campo com o valor mapeado
+        logging.info(f"Preenchendo o campo com o valor: {descricao_velocidade}")
         campo_input.send_keys(descricao_velocidade)
-
-        # Pressiona Enter
         campo_input.send_keys(Keys.ENTER)
-
-        print("Campo preenchido com sucesso.")
-    except Exception:
-        print(f"Erro ao preencher o campo")
+        logging.info("Campo preenchido com sucesso.")
+        return True
+    except Exception as e:
+        logging.exception(f"Erro ao preencher o campo para velocidade '{velocidade}': {e}")
+        return False

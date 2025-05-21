@@ -1,10 +1,21 @@
+import logging
 from selenium.webdriver.common.by import By
 from selenium.webdriver.common.keys import Keys
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 
 def selecionar_priorizacao(driver, xpath, priorizacao):
-    # Lista de priorizações disponíveis
+    """
+    Seleciona uma priorização em um campo de formulário via Selenium.
+
+    Parâmetros:
+    - driver: WebDriver do Selenium.
+    - xpath (str): XPath do campo de priorização.
+    - priorizacao (str): Prioridade a ser selecionada.
+
+    Retorno:
+    - True se a priorização foi selecionada com sucesso, False caso contrário.
+    """
     priorizacoes_disponiveis = {
         "Normal": "Normal",
         "Atendimento Anatel": "Atendimento Anatel",
@@ -15,31 +26,22 @@ def selecionar_priorizacao(driver, xpath, priorizacao):
         "P-1": "P-1"
     }
 
-    # Verifica se a priorização fornecida é válida
     if priorizacao not in priorizacoes_disponiveis:
-        print(f"Prioridade '{priorizacao}' não é válida.")
-        return
+        logging.error(f"Prioridade '{priorizacao}' não é válida.")
+        return False
 
-    # Obtém o valor correspondente à priorização fornecida
     descricao_priorizacao = priorizacoes_disponiveis[priorizacao]
 
     try:
-        # Espera até que o campo de entrada esteja clicável
         campo_input = WebDriverWait(driver, 20).until(
             EC.element_to_be_clickable((By.XPATH, xpath))
         )
-
-        # Limpa o campo antes de preencher
         campo_input.clear()
-
-        print(f"Preenchendo o campo com o valor: {descricao_priorizacao}")
-
-        # Preenche o campo com o valor mapeado
+        logging.info(f"Preenchendo o campo com o valor: {descricao_priorizacao}")
         campo_input.send_keys(descricao_priorizacao)
-
-        # Pressiona Enter
         campo_input.send_keys(Keys.ENTER)
-
-        print("Campo preenchido com sucesso.")
-    except Exception:
-        print(f"Erro ao preencher o campo")
+        logging.info("Campo preenchido com sucesso.")
+        return True
+    except Exception as e:
+        logging.exception(f"Erro ao preencher o campo de priorização: {e}")
+        return False

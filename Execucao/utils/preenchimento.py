@@ -1,4 +1,5 @@
 import time
+import logging
 from selenium.webdriver.common.by import By
 from selenium.webdriver.common.keys import Keys
 from selenium.webdriver.support.ui import WebDriverWait
@@ -26,8 +27,8 @@ def handle_exceptions(func):
     def wrapper(driver, *args, **kwargs):
         try:
             return func(driver, *args, **kwargs)
-        except Exception:
-            print(f"Erro na função {func.__name__}")
+        except Exception as e:
+            logging.exception(f"Erro na função {func.__name__}: {e}")
             return None
 
     return wrapper
@@ -36,127 +37,68 @@ def handle_exceptions(func):
 # Função auxiliar para preencher campos de texto
 @handle_exceptions
 def preencher_campo(driver, xpath, valor):
-    try:
-        # Espera até que o campo de entrada esteja clicável
-        campo_input = WebDriverWait(driver, 20).until(
-            EC.element_to_be_clickable((By.XPATH, xpath)))
-
-        # Limpa o campo antes de preencher
-        campo_input.clear()
-
-        print(f"Preenchendo o campo com o valor: {valor}")
-
-        # Preencher com o valor convertido para string
-        campo_input.send_keys(str(valor))
-
-        print("Campo preenchido com sucesso.")
-
-    except Exception:
-        print(f"Erro ao preencher o campo")
+    campo_input = WebDriverWait(driver, 20).until(
+        EC.element_to_be_clickable((By.XPATH, xpath)))
+    campo_input.clear()
+    logging.info(f"Preenchendo o campo com o valor: {valor}")
+    campo_input.send_keys(str(valor))
+    logging.info("Campo preenchido com sucesso.")
 
 
 # Função auxiliar para preencher campos de texto
 @handle_exceptions
 def preencher_campo_ctrl_a(driver, xpath, valor):
-    try:
-        # Espera até que o campo de entrada esteja clicável
-        campo_input = WebDriverWait(driver, 20).until(
-            EC.element_to_be_clickable((By.XPATH, xpath)))
-
-        # Clica no campo para focá-lo
-        campo_input.click()
-
-        # Seleciona todo o texto do campo com CTRL + A
-        campo_input.send_keys(Keys.CONTROL, 'a')
-
-        # Limpa o campo selecionado antes de preencher
-        campo_input.send_keys(Keys.DELETE)
-
-        print(f"Preenchendo o campo com o valor: {valor}")
-
-        # Preenche com o valor convertido para string
-        campo_input.send_keys(str(valor))
-
-        print("Campo preenchido com sucesso.")
-
-    except Exception:
-        print(f"Erro ao preencher o campo")
+    campo_input = WebDriverWait(driver, 20).until(
+        EC.element_to_be_clickable((By.XPATH, xpath)))
+    campo_input.click()
+    campo_input.send_keys(Keys.CONTROL, 'a')
+    campo_input.send_keys(Keys.DELETE)
+    logging.info(f"Preenchendo o campo com o valor: {valor}")
+    campo_input.send_keys(str(valor))
+    logging.info("Campo preenchido com sucesso.")
 
 
 # Função auxiliar para clicar em um elemento
 @handle_exceptions
 def clicar_no_elemento(driver, xpath):
-    try:
-        # Esperar até que o elemento esteja clicável
-        elemento = WebDriverWait(driver, 20).until(
-            EC.element_to_be_clickable((By.XPATH, xpath)))
-
-        # Clicar no elemento
-        elemento.click()
-        print(f"Clique no elemento com XPath '{xpath}' realizado com sucesso.")
-
-        return elemento  # Retornar o elemento clicado (opcional)
-
-    except Exception:
-        print(f"Erro ao tentar clicar no elemento com XPath '{xpath}'")
-        return None  # Retornar None em caso de erro
+    elemento = WebDriverWait(driver, 20).until(
+        EC.element_to_be_clickable((By.XPATH, xpath)))
+    elemento.click()
+    logging.info(f"Clique no elemento com XPath '{xpath}' realizado com sucesso.")
+    return elemento
 
 
 # Função auxiliar para selecionar opções (dropdowns, radio buttons)
 @handle_exceptions
 def selecionar_opcao(driver, xpath, valor):
-    try:
-        # Esperar até que o elemento esteja clicável
-        opcao_input = WebDriverWait(driver, 20).until(
-            EC.element_to_be_clickable((By.XPATH, xpath)))
-
-        # Clicar para abrir o menu/selecionar a opção
-        opcao_input.click()
-        print(f"Abrindo menu para selecionar a opção: {valor}")
-
-        # Limpar o campo antes de inserir o novo valor
-        opcao_input.clear()
-
-        # Enviar a chave do valor desejado
-        opcao_input.send_keys(str(valor))  # Selecionar o valor
-        opcao_input.send_keys(Keys.ENTER)  # Confirmar a seleção
-
-        print(f"Opção '{valor}' selecionada com sucesso.")
-
-    except Exception as e:
-        print(f"Erro ao tentar selecionar a opção '{valor}'")
+    opcao_input = WebDriverWait(driver, 20).until(
+        EC.element_to_be_clickable((By.XPATH, xpath)))
+    opcao_input.click()
+    logging.info(f"Abrindo menu para selecionar a opção: {valor}")
+    opcao_input.clear()
+    opcao_input.send_keys(str(valor))
+    opcao_input.send_keys(Keys.ENTER)
+    logging.info(f"Opção '{valor}' selecionada com sucesso.")
 
 
 @handle_exceptions
 def selecionar_opcao_radio(driver, xpath, valor):
-    try:
-        # Espera até que a opção de radio button esteja clicável
-        opcao_radio = WebDriverWait(driver, 20).until(
-            EC.element_to_be_clickable((By.XPATH, xpath))
-        )
-        # Clicar diretamente no radio button
-        opcao_radio.click()
-        print(f"Selecionando a opção: {valor}")
-        
-        # Pressiona TAB para mover o foco para o próximo elemento
-        opcao_radio.send_keys(Keys.TAB)
-        print("TAB pressionado para mover o foco.")
+    opcao_radio = WebDriverWait(driver, 20).until(
+        EC.element_to_be_clickable((By.XPATH, xpath))
+    )
+    opcao_radio.click()
+    logging.info(f"Selecionando a opção: {valor}")
+    opcao_radio.send_keys(Keys.TAB)
+    logging.info("TAB pressionado para mover o foco.")
 
-    except Exception:
-        print(f"Erro ao selecionar a opção de radio button")
 
 @handle_exceptions
 def selecionar_opcao_radio_por_label_no_td(driver, td_xpath, label_text):
-    try:
-        # Espera até que o label com o texto desejado esteja clicável
-        label = WebDriverWait(driver, 20).until(
-            EC.element_to_be_clickable((By.XPATH, f"{td_xpath}//label[text()='{label_text}']"))
-        )
-        # Clica no label
-        label.click()
-        print(f"Selecionando o radio button com label: {label_text}")
-    except Exception:
-        print(f"Erro ao selecionar o radio button pelo label")
+    label = WebDriverWait(driver, 20).until(
+        EC.element_to_be_clickable((By.XPATH, f"{td_xpath}//label[text()='{label_text}']"))
+    )
+    label.click()
+    logging.info(f"Selecionando o radio button com label: {label_text}")
 
 
 # Refatorando as funções originais para usar as funções auxiliares
@@ -190,16 +132,15 @@ def preencher_ponta(driver, ponta):
             WebDriverWait(driver, 5).until(EC.alert_is_present())
             alert = driver.switch_to.alert  # Alterna para o alerta
             alert_text = alert.text  # Captura o texto do alerta
-            print(f"Alerta detectado: {alert_text}")
+            logging.warning(f"Alerta detectado: {alert_text}")
             alert.accept()  # Aceita o alerta clicando em "OK"
-            print("Pop-up fechado com sucesso. Clique em 'OK' realizado.")
+            logging.info("Pop-up fechado com sucesso. Clique em 'OK' realizado.")
         except TimeoutException:
-            print("Nenhum alerta detectado dentro do tempo limite.")
+            logging.debug("Nenhum alerta detectado dentro do tempo limite.")
         except UnexpectedAlertPresentException as e:
-            print(f"Erro inesperado ao lidar com alerta: {e}")
-
+            logging.exception(f"Erro inesperado ao lidar com alerta: {e}")
     except Exception as e:
-        print(f"Erro ao preencher a ponta '{ponta}': {e}")
+        logging.exception(f"Erro ao preencher a ponta '{ponta}': {e}")
 
 
 @handle_exceptions
@@ -254,7 +195,7 @@ def preencher_designacao(driver, designacao, servico):
     # Limpa o campo antes de inserir a nova designação
     designacao_input.clear()
 
-    print(f"Designação recebida: {designacao}")
+    logging.info(f"Designação recebida: {designacao}")
 
     # Verifica se o serviço é 'INTERNET'
     if servico == 'INTERNET':
@@ -266,7 +207,7 @@ def preencher_designacao(driver, designacao, servico):
     # Preenche o campo com a designação formatada
     designacao_input.send_keys(designacao_formatada)
 
-    print("Campo de designação preenchido com sucesso.")
+    logging.info("Campo de designação preenchido com sucesso.")
 
 
 @handle_exceptions
@@ -330,26 +271,20 @@ def preencher_responsavel(driver, responsavel):
 @handle_exceptions
 def preencher_agendamento_asta(driver, servico):
     if servico.lower() == 'vipline':
-        selecionar_opcao(driver, "//input[@type='radio' and @value='Sim']",
-                         'Sim')
+        selecionar_opcao(driver, "//input[@type='radio' and @value='Sim']", 'Sim')
     else:
-        selecionar_opcao(driver, "//input[@type='radio' and @value='Não']",
-                         'Não')
+        selecionar_opcao(driver, "//input[@type='radio' and @value='Não']", 'Não')
 
 
 @handle_exceptions
 def preencher_pabx(driver, proprietario_pabx):
-    selecionar_opcao_radio(driver,
-                           "//input[@type='radio' and @value='Cliente']",
-                           'Cliente')
-    print(f"Selecionando a opção: {proprietario_pabx}")
+    selecionar_opcao_radio(driver, "//input[@type='radio' and @value='Cliente']", 'Cliente')
+    logging.info(f"Selecionando a opção: {proprietario_pabx}")
 
 
 @handle_exceptions
 def preencher_proprietario(driver, proprietario_router):
-    print('Preenchendo campo Proprietário do Roteador')
-    
-    # Selecionando o radio button de "Embratel" clicando no label dentro do <td>
+    logging.info('Preenchendo campo Proprietário do Roteador')
     selecionar_opcao_radio_por_label_no_td(driver,
                                            "//*[@id='MainContent_pnlCampos']/table/tbody/tr[10]/td[4]",
                                            "Embratel")
@@ -363,8 +298,7 @@ def preencher_unidade_negocio(driver, unidade_negocio):
 
     clicar_no_elemento(driver, xpath_unidade_negocio)
 
-    selecionar_unidade_negocio(driver, xpath_unidade_negocio_input,
-                               unidade_negocio)
+    selecionar_unidade_negocio(driver, xpath_unidade_negocio_input, unidade_negocio)
 
 
 @handle_exceptions
@@ -430,11 +364,8 @@ def preencher_campo_cnpj(driver, cnpj):
 @handle_exceptions
 def preencher_logradouro(driver, logradouro):
     xpath_logradouro = "/html/body/form/div[3]/div[2]/div/table/tbody/tr[8]/td[2]/select"
-
     clicar_no_elemento(driver, xpath_logradouro)
-
     elemento_logradouro = driver.find_element(By.XPATH, xpath_logradouro)
-
     selecionar_logradouro(elemento_logradouro, logradouro)
 
 
@@ -473,11 +404,8 @@ def preencher_campo_complemento(driver, complemento):
 @handle_exceptions
 def preencher_edificacao(driver, edificacao):
     xpath_edificacao = "/html/body/form/div[3]/div[2]/div/table/tbody/tr[11]/td[2]/select"
-
     clicar_no_elemento(driver, xpath_edificacao)
-
     elemento_edificacao = driver.find_element(By.XPATH, xpath_edificacao)
-
     selecionar_edificacao(elemento_edificacao, edificacao)
 
 
@@ -500,48 +428,32 @@ def preencher_campo_cep(driver, cep):
 @handle_exceptions
 def preencher_uf(driver, uf):
     xpath_uf = "/html/body/form/div[3]/div[2]/div/table/tbody/tr[13]/td[2]/select"
-
     clicar_no_elemento(driver, xpath_uf)
-
     elemento_uf = driver.find_element(By.XPATH, xpath_uf)
-
     selecionar_uf(elemento_uf, uf)
 
 
 @handle_exceptions
 def preencher_uf_2(driver, uf):
     xpath_uf = "/html/body/form/div[3]/div[5]/div[5]/div/div/div/div/div/div[2]/table/tbody/tr[4]/td[2]/select"
-
     clicar_no_elemento(driver, xpath_uf)
-
     elemento_uf = driver.find_element(By.XPATH, xpath_uf)
-
     selecionar_uf(elemento_uf, uf)
 
 
 @handle_exceptions
 def preencher_cidade(driver, uf, cidade):
     xpath_cidade = "/html/body/form/div[3]/div[2]/div/table/tbody/tr[13]/td[4]/select"
-
     clicar_no_elemento(driver, xpath_cidade)
-
-    # Localiza o elemento do dropdown da cidade
     elemento_cidade = driver.find_element(By.XPATH, xpath_cidade)
-
-    # Seleciona a cidade utilizando a nova função
     selecionar_cidade(elemento_cidade, uf, cidade)
 
 
 @handle_exceptions
 def preencher_cidade_2(driver, uf, cidade):
     xpath_cidade = "/html/body/form/div[3]/div[5]/div[5]/div/div/div/div/div/div[2]/table/tbody/tr[4]/td[4]/select"
-
     clicar_no_elemento(driver, xpath_cidade)
-
-    # Localiza o elemento do dropdown da cidade
     elemento_cidade = driver.find_element(By.XPATH, xpath_cidade)
-
-    # Seleciona a cidade utilizando a nova função
     selecionar_cidade(elemento_cidade, uf, cidade)
 
 
@@ -604,12 +516,12 @@ def clicar_salvar_avancar(driver):
                     EC.element_to_be_clickable(
                         (By.ID, "MainContent_btnSalvarAvancar")))
                 botao_salvar_avancar.click()
-                print(
+                logging.info(
                     "Clique no botão 'Salvar e Avançar' realizado com sucesso."
                 )
-                return
+                return True
             except TimeoutException:
-                print(
+                logging.warning(
                     "Botão 'Salvar e Avançar' não encontrado, rolando para baixo..."
                 )
                 driver.execute_script(
@@ -622,13 +534,14 @@ def clicar_salvar_avancar(driver):
             botao_salvar = WebDriverWait(driver, 20).until(
                 EC.element_to_be_clickable((By.ID, "MainContent_btnSalvar")))
             botao_salvar.click()
-            print("Clique no botão 'Salvar' realizado com sucesso.")
-
+            logging.info("Clique no botão 'Salvar' realizado com sucesso.")
+            return True
         except TimeoutException:
-            print("Nenhum botão encontrado após rolagem.")
-
-    except Exception:
-        print("Erro ao clicar nos botões 'Salvar' ou 'Salvar e Avançar'")
+            logging.error("Nenhum botão encontrado após rolagem.")
+            return False
+    except Exception as e:
+        logging.exception("Erro ao clicar nos botões 'Salvar' ou 'Salvar e Avançar'")
+        return False
 
 
 @handle_exceptions
@@ -637,10 +550,11 @@ def clicar_salvar_cliente(driver):
         botao_salvar = WebDriverWait(driver, 20).until(
             EC.element_to_be_clickable((By.ID, "MainContent_btnSalvarNovo")))
         botao_salvar.click()
-        print("Clique no botão 'Salvar' realizado com sucesso.")
-
+        logging.info("Clique no botão 'Salvar' realizado com sucesso.")
+        return True
     except TimeoutException:
-        print("Botão 'Salvar' não encontrado.")
+        logging.error("Botão 'Salvar' não encontrado.")
+        return False
 
 
 @handle_exceptions
@@ -650,17 +564,19 @@ def proximo_status(driver):
         botao_agendamento = WebDriverWait(driver, 20).until(
             EC.element_to_be_clickable((By.ID, "MainContent_rdoItemFase_1")))
         botao_agendamento.click()
-        print("Clique no botão 'Em Agendamento' realizado com sucesso.")
+        logging.info("Clique no botão 'Em Agendamento' realizado com sucesso.")
 
         # Clicar no botão 'OK'
         botao_ok = WebDriverWait(driver, 20).until(
             EC.element_to_be_clickable(
                 (By.ID, "MainContent_btnAplicarNovaFase_FaseStatus")))
         botao_ok.click()
-        print("Clique no botão 'OK' realizado com sucesso.")
+        logging.info("Clique no botão 'OK' realizado com sucesso.")
 
         # Tratar possíveis alertas após clicar no botão 'OK'
         tratar_alerta(driver)
 
-    except Exception:
-        print("Erro ao clicar nos botões")
+        return True
+    except Exception as e:
+        logging.exception("Erro ao clicar nos botões para avançar status")
+        return False

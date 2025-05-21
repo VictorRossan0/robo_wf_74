@@ -1,5 +1,6 @@
 import re
 import time
+import logging
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.common.by import By
@@ -117,107 +118,107 @@ def separar_conta_subconta(cc):
 
 
 def novo_cliente(driver, razao, cliente, cnpj, cc, endereco, cnl, contato):
+    """
+    Cadastra um novo cliente no sistema.
 
-    # Limpa e separa os componentes do endereço
-    endereco_completo = limpar_e_separar_endereco(endereco)
+    Parâmetros:
+    - driver: WebDriver do Selenium.
+    - razao, cliente, cnpj, cc, endereco, cnl, contato: Dados do cliente.
 
-    # Extrai o logradouro do dicionário retornado
-    endereco_modificado = endereco_completo["endereco"]
-    logradouro = endereco_completo["logradouro"]
-    numero = endereco_completo["numero"]
-    cidade = endereco_completo["cidade"]
-    complemento = endereco_completo["complemento"]
-    bairro = endereco_completo["bairro"]
-    uf = endereco_completo["uf"]
-    cep = endereco_completo["cep"]
+    Retorna:
+    - True se cadastro for bem-sucedido, False caso contrário.
+    """
+    try:
+        endereco_completo = limpar_e_separar_endereco(endereco)
+        endereco_modificado = endereco_completo["endereco"]
+        logradouro = endereco_completo["logradouro"]
+        numero = endereco_completo["numero"]
+        cidade = endereco_completo["cidade"]
+        complemento = endereco_completo["complemento"]
+        bairro = endereco_completo["bairro"]
+        uf = endereco_completo["uf"]
+        cep = endereco_completo["cep"]
 
-    # Extrai a conta e a subconta da variável cc
-    conta, subconta = separar_conta_subconta(cc)
+        conta, subconta = separar_conta_subconta(cc)
 
-    # Localiza o botão "Cliente" pelo Selenium
-    button_cliente = driver.find_element(
-        By.XPATH,
-        '//a[contains(text(), "Cliente")]')  # Encontra o botão Cliente
+        button_cliente = driver.find_element(
+            By.XPATH, '//a[contains(text(), "Cliente")]')
+        if button_cliente:
+            button_cliente.click()
+        logging.info("Click em 'Cliente'")
 
-    if button_cliente:
-        button_cliente.click()
-    print("Click em 'Cliente'")
+        espera_gif_carregamento(driver)
 
-    espera_gif_carregamento(driver)  # Espera pelo carregamento do GIF
+        new_cliente = espera_elemento_selecionavel(
+            '//*[@id="MainContent_btnNovoEndereco"]', driver)
+        new_cliente.click()
+        logging.info("Click em 'Novo Cliente'")
 
-    new_cliente = espera_elemento_selecionavel(
-        '//*[@id="MainContent_btnNovoEndereco"]', driver)
-    new_cliente.click()
-    print("Click em 'Novo Cliente'")
+        WebDriverWait(driver, 20).until(
+            EC.presence_of_element_located((By.XPATH, '//*[@id="Form1"]')))
+        logging.info("Página de consulta carregada com sucesso")
 
-    # Aguarda o carregamento da página de consulta
-    WebDriverWait(driver, 20).until(
-        EC.presence_of_element_located((By.XPATH, '//*[@id="Form1"]')))
-    print("Página de consulta carregada com sucesso")
+        logging.info('Preenchendo campo Razão Social')
+        preencher_campo_razao(driver, razao)
 
-    print('Preenchendo campo Razão Social')
-    preencher_campo_razao(driver, razao)
+        logging.info('Preenchendo campo Nome Fantasia')
+        preencher_campo_fantasia(driver, cliente)
 
-    print('Preenchendo campo Nome Fantasia')
-    preencher_campo_fantasia(driver, cliente)
+        logging.info('Preenchendo campo CNPJ')
+        preencher_campo_cnpj(driver, cnpj)
 
-    print('Preenchendo campo CNPJ')
-    preencher_campo_cnpj(driver, cnpj)
+        preencher_logradouro(driver, logradouro)
+        logging.info('Preenchendo campo Tipo de Logradouro')
 
-    time.sleep(3)
+        preencher_endereco(driver, endereco_modificado)
+        logging.info('Preenchendo campo Nome do Logradouro')
 
-    print('Preenchendo campo Tipo de Logradouro')
-    preencher_logradouro(driver, logradouro)
+        preencher_campo_numero(driver, numero)
+        logging.info('Preenchendo campo Numero')
 
-    print('Preenchendo campo Nome do Logradouro')
-    preencher_endereco(driver, endereco_modificado)
+        preencher_campo_complemento(driver, complemento)
+        logging.info('Preenchendo campo Complemento')
 
-    print('Preenchendo campo Numero')
-    preencher_campo_numero(driver, numero)
+        preencher_edificacao(driver, "Prédio")
+        logging.info('Preenchendo campo Edificação')
 
-    print('Preenchendo campo Complemento')
-    preencher_campo_complemento(driver, complemento)
+        preencher_campo_bairro(driver, bairro)
+        logging.info('Preenchendo campo Bairro')
 
-    time.sleep(3)
+        preencher_campo_cep(driver, cep)
+        logging.info('Preenchendo campo CEP')
 
-    print('Preenchendo campo Edificação')
-    preencher_edificacao(driver, "Prédio")
+        preencher_uf(driver, uf)
+        logging.info('Preenchendo campo UF')
 
-    print('Preenchendo campo Bairro')
-    preencher_campo_bairro(driver, bairro)
+        espera_gif_carregamento(driver)
 
-    print('Preenchendo campo CEP')
-    preencher_campo_cep(driver, cep)
+        preencher_cidade(driver, uf, cidade)
+        logging.info('Preenchendo campo Cidade')
 
-    print('Preenchendo campo UF')
-    preencher_uf(driver, uf)
+        preencher_campo_cnl(driver, cnl)
+        logging.info('Preenchendo campo CNL')
 
-    espera_gif_carregamento(driver)
+        preencher_campo_contato(driver, "X")
+        logging.info('Preenchendo campo Nome Contato')
 
-    print('Preenchendo campo Cidade')
-    preencher_cidade(driver, uf, cidade)
+        preencher_campo_tel_cel(driver, contato)
+        logging.info('Preenchendo campo Telefone/Celular')
 
-    print('Preenchendo campo CNL')
-    preencher_campo_cnl(driver, cnl)
+        preencher_campo_conta(driver, conta)
+        logging.info('Preenchendo campo Conta Corrente')
 
-    time.sleep(3)
+        preencher_campo_subconta(driver, subconta)
+        logging.info('Preenchendo campo SubConta')
 
-    print('Preenchendo campo Nome Contato')
-    preencher_campo_contato(driver, "X")
+        clicar_salvar_cliente(driver)
+        logging.info('Clicou em Salvar Cliente')
 
-    print('Preenchendo campo Telefone/Celular')
-    preencher_campo_tel_cel(driver, contato)
+        tratar_alerta(driver)
+        espera_gif_carregamento(driver)
+        logging.info('Cliente cadastrado com sucesso.')
+        return True
 
-    print('Preenchendo campo Conta Corrente')
-    preencher_campo_conta(driver, conta)
-
-    print('Preenchendo campo SubConta')
-    preencher_campo_subconta(driver, subconta)
-
-    time.sleep(3)
-
-    clicar_salvar_cliente(driver)
-
-    tratar_alerta(driver)
-
-    espera_gif_carregamento(driver)
+    except Exception as e:
+        logging.exception(f"Erro ao cadastrar novo cliente: {e}")
+        return False

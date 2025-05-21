@@ -1,10 +1,21 @@
+import logging
 from selenium.webdriver.common.by import By
 from selenium.webdriver.common.keys import Keys
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 
 def selecionar_tecnologia(driver, xpath, tecnologia):
-    # Lista de tecnologias disponíveis
+    """
+    Seleciona uma tecnologia em um campo de formulário via Selenium.
+
+    Parâmetros:
+    - driver: WebDriver do Selenium.
+    - xpath (str): XPath do campo de tecnologia.
+    - tecnologia (str): Tecnologia a ser selecionada.
+
+    Retorno:
+    - True se a tecnologia foi selecionada com sucesso, False caso contrário.
+    """
     tecnologias_disponiveis = {
         "3G/4G": "3G/4G",
         "ACESSO TERCEIROS": "Acesso Terceiro",
@@ -36,31 +47,22 @@ def selecionar_tecnologia(driver, xpath, tecnologia):
         "ACESSO CLIENTE": "Cabo Interno"
     }
 
-    # Verifica se a tecnologia fornecida é válida
     if tecnologia not in tecnologias_disponiveis:
-        print(f"Tecnologia '{tecnologia}' não é válida.")
-        return
+        logging.error(f"Tecnologia '{tecnologia}' não é válida.")
+        return False
 
-    # Obtém a descrição correspondente da tecnologia
     descricao_tecnologia = tecnologias_disponiveis[tecnologia]
 
     try:
-        # Espera até que o campo de entrada esteja clicável
         campo_input = WebDriverWait(driver, 20).until(
             EC.element_to_be_clickable((By.XPATH, xpath))
         )
-
-        # Limpa o campo antes de preencher
         campo_input.clear()
-
-        print(f"Preenchendo o campo com o valor: {descricao_tecnologia}")
-
-        # Preencher com o valor da descrição da tecnologia
+        logging.info(f"Preenchendo o campo com o valor: {descricao_tecnologia}")
         campo_input.send_keys(descricao_tecnologia)
-
-        # Pressiona Enter
         campo_input.send_keys(Keys.ENTER)
-
-        print("Campo preenchido com sucesso.")
-    except Exception:
-        print(f"Erro ao preencher o campo")
+        logging.info("Campo preenchido com sucesso.")
+        return True
+    except Exception as e:
+        logging.exception(f"Erro ao preencher o campo para tecnologia '{tecnologia}': {e}")
+        return False

@@ -22,7 +22,7 @@ def executar_ativacao_completa(
                                     designacao, servico, tecnologia, velocidade, 
                                     cm, pvt, telefone, novaobs, modalidade, razao, cliente, endereco, uf, cidade, agendamento_asta, proprietario_router, unidade_negocio, ots, priorizacao):
 
-    print('Início da lógica do preenchimento da ativação')
+    logging.info('Início da lógica do preenchimento da ativação')
 
     # Chamando a função de pré-ativação
     success_condition_pre, numero_projeto_atualizado = abrir_pre_ativacao(
@@ -31,7 +31,7 @@ def executar_ativacao_completa(
                                     cm, pvt, telefone, novaobs, modalidade, razao, cliente, endereco, uf, cidade, agendamento_asta, proprietario_router, unidade_negocio, ots, priorizacao)
 
     if not success_condition_pre:
-        print("Falha na pré-ativação. Cancelando o processo.")
+        logging.error("Falha na pré-ativação. Cancelando o processo.")
         return False
 
     # Após a pré-ativação, inicia a ativação
@@ -41,7 +41,7 @@ def executar_ativacao_completa(
                                     cm, pvt, telefone, novaobs, modalidade, razao, cliente, endereco, uf, cidade, agendamento_asta, proprietario_router, unidade_negocio, ots, priorizacao)
 
     if not success_condition_ativacao:
-        print("Falha na ativação. Cancelando o processo.")
+        logging.error("Falha na ativação. Cancelando o processo.")
         return False
 
     # Atualiza a observação no banco de dados com os números do projeto
@@ -49,8 +49,8 @@ def executar_ativacao_completa(
     atualizar_observacao(id, novaobs_atualizada)
 
     # Mensagem de confirmação
-    print(f"Números do projeto registrados na observação: {numero_projeto_atualizado} (Pré-Ativação) e {numero_projeto_final} (Ativação).")
-    print('Processo de ativação concluído com sucesso.')
+    logging.info(f"Números do projeto registrados na observação: {numero_projeto_atualizado} (Pré-Ativação) e {numero_projeto_final} (Ativação).")
+    logging.info('Processo de ativação concluído com sucesso.')
 
     return True
 

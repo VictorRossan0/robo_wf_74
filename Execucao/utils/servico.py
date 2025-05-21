@@ -1,11 +1,21 @@
+import logging
 from selenium.webdriver.common.by import By
 from selenium.webdriver.common.keys import Keys
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 
 def selecionar_servico(driver, xpath, servico):
-    
-    # Lista de serviços disponíveis
+    """
+    Seleciona um serviço em um campo de formulário via Selenium.
+
+    Parâmetros:
+    - driver: WebDriver do Selenium.
+    - xpath (str): XPath do campo de serviço.
+    - servico (str): Serviço a ser selecionado.
+
+    Retorno:
+    - True se o serviço foi selecionado com sucesso, False caso contrário.
+    """
     servicos_disponiveis = {
         "300": "300",
         "800": "800",
@@ -38,31 +48,22 @@ def selecionar_servico(driver, xpath, servico):
         "VPE - PABX Virtual - Voz": "VPE - PABX Virtual - Voz"
     }
 
-    # Verifica se o serviço fornecido é válido
     if servico not in servicos_disponiveis:
-        print(f"Serviço '{servico}' não é válido.")
-        return
+        logging.error(f"Serviço '{servico}' não é válido.")
+        return False
 
-    # Obtém o valor correspondente ao serviço fornecido
     descricao_servico = servicos_disponiveis[servico]
 
     try:
-        # Espera até que o campo de entrada esteja clicável
         campo_input = WebDriverWait(driver, 20).until(
             EC.element_to_be_clickable((By.XPATH, xpath))
         )
-
-        # Limpa o campo antes de preencher
         campo_input.clear()
-
-        print(f"Preenchendo o campo com o valor: {descricao_servico}")
-
-        # Preenche o campo com o valor mapeado
+        logging.info(f"Preenchendo o campo com o valor: {descricao_servico}")
         campo_input.send_keys(descricao_servico)
-
-        # Pressiona Enter
         campo_input.send_keys(Keys.ENTER)
-
-        print("Campo preenchido com sucesso.")
-    except Exception:
-        print(f"Erro ao preencher o campo")
+        logging.info("Campo preenchido com sucesso.")
+        return True
+    except Exception as e:
+        logging.exception(f"Erro ao preencher o campo para serviço '{servico}': {e}")
+        return False

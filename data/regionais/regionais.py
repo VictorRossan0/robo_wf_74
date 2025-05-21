@@ -1,28 +1,35 @@
-# Criando um dicionário onde a chave é o estado e o valor é a regional correspondente
+import unicodedata
+
+# Dicionário com chaves em minúsculo e sem acento
 regional_por_estado = {
-    'Acre': 'RCO', 'Amazonas': 'RCO', 'Roraima': 'RCO', 'Rondônia': 'RCO',
-    'Pará': 'RCO', 'Amapá': 'RCO', 'Maranhão': 'RCO', 'Mato Grosso': 'RCO',
-    'Goiás': 'RCO', 'Distrito Federal': 'RCO', 'Mato Grosso Do Sul': 'RCO',
-    'Tocantins': 'RCO', 'Norte': 'RCO', 'Centro Oeste': 'RCO',
+    'acre': 'RCO', 'amazonas': 'RCO', 'roraima': 'RCO', 'rondonia': 'RCO',
+    'para': 'RCO', 'amapa': 'RCO', 'maranhao': 'RCO', 'mato grosso': 'RCO',
+    'goias': 'RCO', 'distrito federal': 'RCO', 'mato grosso do sul': 'RCO',
+    'tocantins': 'RCO', 'norte': 'RCO', 'centro oeste': 'RCO',
 
-    'Rio Grande Do Sul': 'RRS',
+    'rio grande do sul': 'RRS',
 
-    'Bahia E Sergipe': 'RBS',
+    'bahia e sergipe': 'RBS',
 
-    'Piauí': 'RNE', 'Ceará': 'RNE', 'Rio Grande Do Norte': 'RNE', 'Paraíba': 'RNE',
-    'Pernambuco': 'RNE', 'Alagoas': 'RNE', 'Nordeste': 'RNE',
+    'piaui': 'RNE', 'ceara': 'RNE', 'rio grande do norte': 'RNE', 'paraiba': 'RNE',
+    'pernambuco': 'RNE', 'alagoas': 'RNE', 'nordeste': 'RNE',
 
-    'Paraná': 'RPS', 'Santa Catarina': 'RPS',
+    'parana': 'RPS', 'santa catarina': 'RPS',
 
-    'Minas Gerais': 'RMG',
+    'minas gerais': 'RMG',
 
-    'Rio De Janeiro E Espírito Santo': 'RRE',
+    'rio de janeiro e espirito santo': 'RRE',
 
-    'São Paulo Metro': 'RSC',
-    'São Paulo Interior': 'RSI'
+    'sao paulo metro': 'RSC',
+    'sao paulo interior': 'RSI'
 }
 
+def normalizar(texto):
+    texto = texto.strip().lower()
+    texto = unicodedata.normalize('NFKD', texto)
+    texto = ''.join([c for c in texto if not unicodedata.combining(c)])
+    return texto
+
 def obter_regional(estado):
-    estado = estado.strip().title()  # Remove espaços extras e padroniza maiúsculas/minúsculas
-    print(estado)
-    return regional_por_estado.get(estado, "Desconhecida")  # Retorna a regional ou "Desconhecida" se não existir
+    estado_norm = normalizar(estado)
+    return regional_por_estado.get(estado_norm, "Desconhecida")
