@@ -59,12 +59,16 @@ def processar_linha(driver, linha):
         novaobs = "WF já antigo prosseguir para o próximo"
         atualizar_observacao(id, novaobs)
         return
-    
+
+    # Se tecnologia vier como None ou vazio, define como 'ACESSO CLIENTE'
+    if not tecnologia:
+        tecnologia = 'ACESSO CLIENTE'
+
     if tecnologia == 'BL TERCEIRO':
         tecnologia = 'ACESSO TERCEIROS'
     elif tecnologia == 'BLC + CPE' or tecnologia == 'BLC COM INFRA':
         tecnologia = 'BLC'
-    
+
     if cliente == 'AEC CENTRO' and not tecnologia:
         tecnologia = 'ACESSO CLIENTE'
     
