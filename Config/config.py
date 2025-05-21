@@ -95,7 +95,7 @@ def atualizar_observacao(id, novaobs):
         return
 
     try:
-        query = "UPDATE relatorios74 SET obs = %s WHERE id = %s"
+        query = "UPDATE relatorios74 SET obs = %s, data_atualizacao = NOW() WHERE id = %s"
         valores = (novaobs, id)
 
         cursor.execute(query, valores)
