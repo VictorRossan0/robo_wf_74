@@ -1,4 +1,4 @@
-from Execucao.limpeza import limpar_diretorio, limpar_pycache
+from Execucao.limpeza import limpar_diretorio, limpar_todos_pycache
 from Execucao.login import preencher_captcha_e_enviar
 from Execucao.consulta import fazer_consulta
 from selenium import webdriver
@@ -36,7 +36,7 @@ def main():
     driver = None
     try:
         driver = iniciar_driver()
-        limpar_pycache()
+        limpar_todos_pycache()
         limpar_diretorio('Images')
         driver = preencher_captcha_e_enviar(driver, os.getenv('LOGIN_WF'), os.getenv('SENHA_WF'))
         fazer_consulta(driver)
