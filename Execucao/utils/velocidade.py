@@ -164,6 +164,6 @@ def selecionar_velocidade(driver, xpath, velocidade):
         campo_input.send_keys(Keys.ENTER)
         logging.info("Campo preenchido com sucesso.")
         return True
-    except Exception as e:
-        logging.exception(f"Erro ao preencher o campo para velocidade '{velocidade}': {e}")
+    except Exception:
+        logging.exception(f"Erro ao preencher o campo para velocidade '{velocidade}'")
         return False

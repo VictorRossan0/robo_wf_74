@@ -36,8 +36,8 @@ def obter_valor_cidade(uf, cidade):
     except FileNotFoundError:
         logging.error(f"Arquivo para a UF '{uf}' não encontrado.")
         return None
-    except Exception as e:
-        logging.exception(f"Erro ao abrir o arquivo de cidades para UF '{uf}': {e}")
+    except Exception:
+        logging.exception(f"Erro ao abrir o arquivo de cidades para UF '{uf}'")
         return None
 
     cidade_normalizada = normalizar_texto(cidade)
@@ -64,7 +64,7 @@ def selecionar_cidade(elemento_cidade, uf, cidade):
             select_cidade = Select(elemento_cidade)
             select_cidade.select_by_value(cidade_value)
             logging.info(f"Cidade '{cidade}' selecionada com sucesso.")
-        except Exception as e:
-            logging.exception(f"Erro ao selecionar a cidade '{cidade}': {e}")
+        except Exception:
+            logging.exception(f"Erro ao selecionar a cidade '{cidade}'")
     else:
         logging.error(f"Não foi possível encontrar o valor para a cidade '{cidade}' na UF '{uf}'.")

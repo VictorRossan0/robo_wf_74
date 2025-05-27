@@ -12,8 +12,8 @@ def espera_gif_carregamento(driver):
             EC.presence_of_element_located((By.XPATH, '//*[@id="loaderBackGround2"]'))
         )
         logging.info("Gif de carregamento concluído")
-    except Exception as e:
-        logging.warning(f"Timeout ou erro ao esperar o gif de carregamento desaparecer: {e}")
+    except Exception:
+        logging.warning(f"Timeout ou erro ao esperar o gif de carregamento desaparecer")
 
 def espera_elemento_selecionavel(xpath, driver):
     """
@@ -31,8 +31,8 @@ def espera_elemento_selecionavel(xpath, driver):
             EC.element_to_be_clickable((By.XPATH, xpath))
         )
         return elemento
-    except Exception as e:
-        logging.error(f"Erro ao esperar elemento selecionável ({xpath}): {e}")
+    except Exception:
+        logging.error(f"Erro ao esperar elemento selecionável ({xpath})")
         return None
 
 def remover_overlay_js(driver):
@@ -49,5 +49,5 @@ def remover_overlay_js(driver):
             }
         """)
         logging.info("Overlay removido via JavaScript.")
-    except Exception as e:
-        logging.error(f"Erro ao remover o overlay: {e}")
+    except Exception:
+        logging.error(f"Erro ao remover o overlay")

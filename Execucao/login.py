@@ -19,8 +19,8 @@ def iniciar_driver(edge_driver_path):
         driver = webdriver.Edge(edge_driver_path)
         logging.info("Driver Edge iniciado com sucesso.")
         return driver
-    except Exception as e:
-        logging.exception(f"Erro ao iniciar o driver Edge: {e}")
+    except Exception:
+        logging.exception(f"Erro ao iniciar o driver Edge")
         return None
 
 def preencher_captcha_e_enviar(driver, login, senha):
@@ -88,11 +88,11 @@ def preencher_captcha_e_enviar(driver, login, senha):
             element_botao_login.click()
             print("Tentativa de login enviada mesmo sem captcha.")
 
-    except NoSuchElementException as e:
-        print(f"Elemento não encontrado: {e}")
-    except WebDriverException as e:
-        print(f"Erro no WebDriver: {e}")
-    except Exception as e:
-        print(f"Erro inesperado: {e}")
+    except NoSuchElementException:
+        print(f"Elemento não encontrado")
+    except WebDriverException:
+        print(f"Erro no WebDriver")
+    except Exception:
+        print(f"Erro inesperado")
 
     return driver

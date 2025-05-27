@@ -82,8 +82,8 @@ def selecionar_logradouro(elemento_logradouro, logradouro):
             select_logradouro.select_by_visible_text(logradouro_formatado)
             logging.info(f"Selecionando o Logradouro: {logradouro_formatado}")
             return True
-        except Exception as e:
-            logging.exception(f"Erro ao selecionar o Logradouro '{logradouro_formatado}': {e}")
+        except Exception:
+            logging.exception(f"Erro ao selecionar o Logradouro '{logradouro_formatado}'")
             return False
     else:
         logging.error(f"Logradouro '{logradouro_formatado}' não encontrado nas opções.")

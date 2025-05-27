@@ -50,8 +50,8 @@ def selecionar_uf(elemento_uf, uf):
             select_uf.select_by_visible_text(uf)
             logging.info(f"Selecionando o UF: {uf}")
             return True
-        except Exception as e:
-            logging.exception(f"Erro ao selecionar o UF '{uf}': {e}")
+        except Exception:
+            logging.exception(f"Erro ao selecionar o UF '{uf}'")
             return False
     else:
         logging.error(f"UF '{uf}' não encontrado nas opções.")

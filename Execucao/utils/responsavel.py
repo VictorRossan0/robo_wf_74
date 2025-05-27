@@ -38,6 +38,6 @@ def selecionar_responsavel(driver, xpath, responsavel):
         campo_input.send_keys(Keys.ENTER)
         logging.info("Campo preenchido com sucesso.")
         return True
-    except Exception as e:
-        logging.exception(f"Erro ao preencher o campo para responsável '{responsavel}': {e}")
+    except Exception:
+        logging.exception(f"Erro ao preencher o campo para responsável '{responsavel}'")
         return False

@@ -64,6 +64,6 @@ def selecionar_servico(driver, xpath, servico):
         campo_input.send_keys(Keys.ENTER)
         logging.info("Campo preenchido com sucesso.")
         return True
-    except Exception as e:
-        logging.exception(f"Erro ao preencher o campo para serviço '{servico}': {e}")
+    except Exception:
+        logging.exception(f"Erro ao preencher o campo para serviço '{servico}'")
         return False

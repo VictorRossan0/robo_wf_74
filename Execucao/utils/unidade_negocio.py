@@ -38,6 +38,6 @@ def selecionar_unidade_negocio(driver, xpath, unidade_negocio):
         campo_input.send_keys(Keys.ENTER)
         logging.info("Campo preenchido com sucesso.")
         return True
-    except Exception as e:
-        logging.exception(f"Erro ao preencher o campo para unidade de negócio '{unidade_negocio}': {e}")
+    except Exception:
+        logging.exception(f"Erro ao preencher o campo para unidade de negócio '{unidade_negocio}'")
         return False

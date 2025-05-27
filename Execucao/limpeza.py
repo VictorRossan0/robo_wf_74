@@ -15,8 +15,8 @@ def limpar_diretorio(caminho_diretorio):
             if os.path.isfile(caminho_arquivo):
                 os.unlink(caminho_arquivo)
                 logging.info(f"Arquivo removido: {caminho_arquivo}")
-        except Exception as e:
-            logging.error(f"Erro ao excluir {caminho_arquivo}: {e}")
+        except Exception:
+            logging.error(f"Erro ao excluir {caminho_arquivo}")
 
 def limpar_todos_pycache(diretorio_inicial='.'):
     """
@@ -32,5 +32,5 @@ def limpar_todos_pycache(diretorio_inicial='.'):
                 try:
                     shutil.rmtree(caminho_pycache)  # Remove o diretório e todo o seu conteúdo
                     print(f"Removido: {caminho_pycache}")
-                except Exception as e:
-                    print(f"Erro ao remover {caminho_pycache}: {e}")
+                except Exception:
+                    print(f"Erro ao remover {caminho_pycache}")

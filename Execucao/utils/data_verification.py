@@ -29,5 +29,5 @@ def verificar_data(cursor, conexao, data_str, id):
             cursor.execute(consulta_sql, valores)
             conexao.commit()
             logging.info(f"Observação atualizada para o ID {id}.")
-        except Exception as e:
-            logging.exception(f"Erro ao atualizar observação para o ID {id}: {e}")
+        except Exception:
+            logging.exception(f"Erro ao atualizar observação para o ID {id}")

@@ -97,7 +97,7 @@ def processar_linha(driver, linha):
             novaobs = "Não necessita de WF - Feito um único WF"
             atualizar_observacao(id, novaobs)
             return
-        except Exception as e:
+        except Exception:
             logging.exception(f"ID {id}: Erro ao atualizar o banco de dados para CREFISA/SDWAN TERCEIRO")
             return
 
@@ -143,7 +143,7 @@ def processar_linha(driver, linha):
                     consulta = "nenhum resultado encontrado"
                 else:
                     logging.info(f"ID {id}: Elemento para nenhum resultado não encontrado na página.")
-            except Exception as e:
+            except Exception:
                 logging.exception(f"ID {id}: Erro ao verificar a existência do projeto")
 
             aberturaNovoProjeto = False
@@ -209,8 +209,8 @@ def processar_linha(driver, linha):
             novaobs = "Alerta inesperado detectado"
             atualizar_observacao(id, novaobs)
             return
-        except Exception as e:
-            novaobs = f"Erro na execução: {e}"
+        except Exception:
+            novaobs = f"Erro na execução"
             atualizar_observacao(id, novaobs)
             logging.exception(f"ID {id}: Erro na execução da consulta interna")
             return
@@ -223,7 +223,7 @@ def processar_linha(driver, linha):
         novaobs = 'Alerta não previsto'
         atualizar_observacao(id, novaobs)
         tratar_alerta(driver)
-    except Exception as e:
+    except Exception:
         logging.exception(f"ID {id}: Erro durante a execução da consulta")
         novaobs = 'Alerta não previsto'
         atualizar_observacao(id, novaobs)
@@ -245,8 +245,8 @@ def fazer_consulta(driver):
     for linha in dados:
         try:
             processar_linha(driver, linha)
-        except Exception as e:
-            logging.exception(f"Erro ao processar linha ID {linha.get('id')}: {e}")
+        except Exception:
+            logging.exception(f"Erro ao processar linha ID {linha.get('id')}")
             atualizar_observacao(linha.get('id'), "Alerta não previsto")
             continue
 

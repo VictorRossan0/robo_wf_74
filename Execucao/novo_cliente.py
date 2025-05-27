@@ -219,6 +219,6 @@ def novo_cliente(driver, razao, cliente, cnpj, cc, endereco, cnl, contato):
         logging.info('Cliente cadastrado com sucesso.')
         return True
 
-    except Exception as e:
-        logging.exception(f"Erro ao cadastrar novo cliente: {e}")
+    except Exception:
+        logging.exception(f"Erro ao cadastrar novo cliente")
         return False

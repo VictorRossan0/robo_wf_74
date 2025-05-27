@@ -20,7 +20,7 @@ def corrigir_data(data_str):
             data_str += " 00:00:00"
             data = datetime.strptime(data_str, "%Y-%m-%d %H:%M:%S")
             data += timedelta(days=1)
-        except Exception as e:
-            logging.exception(f"Erro ao corrigir data '{data_str}': {e}")
+        except Exception:
+            logging.exception(f"Erro ao corrigir data '{data_str}'")
             return None
     return data

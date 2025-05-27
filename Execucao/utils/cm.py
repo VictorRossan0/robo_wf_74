@@ -123,6 +123,6 @@ def selecionar_cm(driver, xpath, cm):
         campo_input.send_keys(Keys.ENTER)
         logging.info("Campo preenchido com sucesso.")
         return True
-    except Exception as e:
-        logging.exception(f"Erro ao preencher o campo para CM '{cm}': {e}")
+    except Exception:
+        logging.exception(f"Erro ao preencher o campo para CM '{cm}'")
         return False

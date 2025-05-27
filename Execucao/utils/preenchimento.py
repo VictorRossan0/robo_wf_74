@@ -5,6 +5,11 @@ from selenium.webdriver.common.keys import Keys
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.common.exceptions import TimeoutException, UnexpectedAlertPresentException
+from selenium.common.exceptions import (
+    ElementNotInteractableException,
+    StaleElementReferenceException,
+    InvalidElementStateException,
+)
 from Execucao.services.tratar_alerta import tratar_alerta
 from Execucao.utils.acao import selecionar_acao
 from Execucao.utils.atividade import selecionar_atividade
@@ -21,15 +26,19 @@ from Execucao.utils.unidade_negocio import selecionar_unidade_negocio
 from Execucao.utils.velocidade import selecionar_velocidade
 
 
-# Decorator para tratamento de exceções
 def handle_exceptions(func):
-
     def wrapper(driver, *args, **kwargs):
         try:
             return func(driver, *args, **kwargs)
-        except Exception as e:
-            logging.exception(f"Erro na função {func.__name__}: {e}")
-            return None
+        except ElementNotInteractableException:
+            logging.error(f"O elemento na função {func.__name__} não está interativo. Verifique se está visível.")
+        except StaleElementReferenceException:
+            logging.error(f"O elemento na função {func.__name__} não está mais disponível no DOM.")
+        except InvalidElementStateException:
+            logging.error(f"Estado inválido do elemento na função {func.__name__}. Verifique se ele está habilitado.")
+        except Exception:
+            logging.exception(f"Erro inesperado na função {func.__name__}")
+        return None  # Retorna explicitamente para não continuar com execução errada
 
     return wrapper
 
@@ -109,38 +118,29 @@ def preencher_campo_cir(driver, cod_cir):
         "/html/body/form/div[3]/div[5]/div[2]/table/tbody/tr[2]/td/div/div/table/tbody/tr[2]/td[2]/input",
         cod_cir)
 
-
-# @handle_exceptions
-# def preencher_ponta(driver, ponta):
-#     if ponta.lower() == 'a':
-#         selecionar_opcao(driver, "//input[@type='radio' and @value='A']", 'A')
-#     else:
-#         selecionar_opcao(driver, "//input[@type='radio' and @value='B']", 'B')
-
 @handle_exceptions
 def preencher_ponta(driver, ponta):
     try:
         # Selecionar a opção baseada no valor de 'ponta'
         if ponta.lower() == 'a':
-            selecionar_opcao(driver, "//input[@type='radio' and @value='A']", 'A')
+            selecionar_opcao(driver, "/html/body/form/div[3]/div[5]/div[2]/table/tbody/tr[2]/td/div/div/table/tbody/tr[2]/td[4]/span[1]/span[1]/input", 'A')
         else:
-            selecionar_opcao(driver, "//input[@type='radio' and @value='B']", 'B')
+            selecionar_opcao(driver, "/html/body/form/div[3]/div[5]/div[2]/table/tbody/tr[2]/td/div/div/table/tbody/tr[2]/td[4]/span[1]/span[2]/input", 'B')
 
         # Verificar e lidar com possíveis pop-ups após a seleção
         try:
             # Aguarda o alerta por 5 segundos
-            WebDriverWait(driver, 5).until(EC.alert_is_present())
+            WebDriverWait(driver, 15).until(EC.alert_is_present())
             alert = driver.switch_to.alert  # Alterna para o alerta
-            alert_text = alert.text  # Captura o texto do alerta
-            logging.warning(f"Alerta detectado: {alert_text}")
+            logging.warning(f"Alerta detectado")
             alert.accept()  # Aceita o alerta clicando em "OK"
             logging.info("Pop-up fechado com sucesso. Clique em 'OK' realizado.")
         except TimeoutException:
             logging.debug("Nenhum alerta detectado dentro do tempo limite.")
-        except UnexpectedAlertPresentException as e:
-            logging.exception(f"Erro inesperado ao lidar com alerta: {e}")
-    except Exception as e:
-        logging.exception(f"Erro ao preencher a ponta '{ponta}': {e}")
+        except UnexpectedAlertPresentException:
+            logging.exception(f"Erro inesperado ao lidar com alerta")
+    except Exception:
+        logging.exception(f"Erro ao preencher a ponta '{ponta}'")
 
 
 @handle_exceptions
@@ -539,7 +539,7 @@ def clicar_salvar_avancar(driver):
         except TimeoutException:
             logging.error("Nenhum botão encontrado após rolagem.")
             return False
-    except Exception as e:
+    except Exception:
         logging.exception("Erro ao clicar nos botões 'Salvar' ou 'Salvar e Avançar'")
         return False
 
@@ -577,6 +577,6 @@ def proximo_status(driver):
         tratar_alerta(driver)
 
         return True
-    except Exception as e:
+    except Exception:
         logging.exception("Erro ao clicar nos botões para avançar status")
         return False

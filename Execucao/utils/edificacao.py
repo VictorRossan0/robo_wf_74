@@ -33,8 +33,8 @@ def selecionar_edificacao(elemento_edificacao, edificacao):
             select_edificacao.select_by_visible_text(edificacao)
             logging.info(f"Selecionando o Edificacao: {edificacao}")
             return True
-        except Exception as e:
-            logging.exception(f"Erro ao selecionar o Edificacao '{edificacao}': {e}")
+        except Exception:
+            logging.exception(f"Erro ao selecionar o Edificacao '{edificacao}'")
             return False
     else:
         logging.error(f"Edificacao '{edificacao}' não encontrado nas opções.")

@@ -15,7 +15,7 @@ def tratar_alerta(driver):
     while True:
         try:
             # Aguarda até que um alerta esteja presente
-            alert = WebDriverWait(driver, 5).until(EC.alert_is_present())
+            alert = WebDriverWait(driver, 15).until(EC.alert_is_present())
 
             # Exibe o texto do alerta
             alert_text = alert.text

@@ -85,7 +85,7 @@ def abrir_ativacao(driver, aberturaNovoProjeto, cursor, conexao, id, cir, ponta,
                 logging.error('Não foi possível encontrar o botão Executar Mux')
         else:
             logging.info('Projeto antigo, ignorando a interação com "Executar Mux".')
-    except Exception as e:
+    except Exception:
         logging.exception('Erro no início da ativação: %s', e)
     
     # Validação se está aberto ou não
@@ -335,6 +335,6 @@ def abrir_ativacao(driver, aberturaNovoProjeto, cursor, conexao, id, cir, ponta,
                 time.sleep(2)
             except Exception:
                 logging.error(f'Erro no preenchimento')
-    except Exception as e:
+    except Exception:
         logging.exception('Erro na verificação do status do projeto: %s', e)
         return

@@ -63,6 +63,6 @@ def selecionar_tecnologia(driver, xpath, tecnologia):
         campo_input.send_keys(Keys.ENTER)
         logging.info("Campo preenchido com sucesso.")
         return True
-    except Exception as e:
-        logging.exception(f"Erro ao preencher o campo para tecnologia '{tecnologia}': {e}")
+    except Exception:
+        logging.exception(f"Erro ao preencher o campo para tecnologia '{tecnologia}'")
         return False

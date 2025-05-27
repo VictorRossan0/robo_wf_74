@@ -25,8 +25,8 @@ def esperar_pela_imagem(caminho_imagem, confidence=0.8, intervalo_espera=1, tent
             if posicao:
                 logging.info(f"Imagem encontrada na tentativa {tentativas + 1}.")
                 return posicao
-        except Exception as e:
-            logging.warning(f"Erro ao procurar imagem: {e}")
+        except Exception:
+            logging.warning(f"Erro ao procurar imagem")
 
         time.sleep(intervalo_espera)
         tentativas += 1

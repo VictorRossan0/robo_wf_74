@@ -26,6 +26,6 @@ def converter_para_G(valor):
             return f"{numero}{unidade}"
         else:
             return valor
-    except Exception as e:
-        logging.exception(f"Erro ao converter valor '{valor}' para G: {e}")
+    except Exception:
+        logging.exception(f"Erro ao converter valor '{valor}' para G")
         return valor

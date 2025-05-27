@@ -42,6 +42,6 @@ def selecionar_priorizacao(driver, xpath, priorizacao):
         campo_input.send_keys(Keys.ENTER)
         logging.info("Campo preenchido com sucesso.")
         return True
-    except Exception as e:
-        logging.exception(f"Erro ao preencher o campo de priorização: {e}")
+    except Exception:
+        logging.exception(f"Erro ao preencher o campo de priorização")
         return False
