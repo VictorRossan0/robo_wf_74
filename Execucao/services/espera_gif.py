@@ -8,7 +8,7 @@ def espera_gif_carregamento(driver):
     Aguarda o desaparecimento do gif de carregamento identificado pelo id 'loaderBackGround2'.
     """
     try:
-        WebDriverWait(driver, 30).until_not(
+        WebDriverWait(driver, 60).until_not(
             EC.presence_of_element_located((By.XPATH, '//*[@id="loaderBackGround2"]'))
         )
         logging.info("Gif de carregamento concluído")
@@ -27,7 +27,7 @@ def espera_elemento_selecionavel(xpath, driver):
     - elemento Selenium WebElement.
     """
     try:
-        elemento = WebDriverWait(driver, 30).until(
+        elemento = WebDriverWait(driver, 60).until(
             EC.element_to_be_clickable((By.XPATH, xpath))
         )
         return elemento

@@ -110,9 +110,13 @@ def processar_linha(driver, linha):
         remover_overlay_js(driver)
         
         elemento_consulta = espera_elemento_selecionavel('//*[@id="NavigationMenu"]/ul/li[5]/a', driver)
-        elemento_consulta.click()
-        logging.info(f"ID {id}: Click em Consulta")
-
+        time.sleep(5)
+        if elemento_consulta:
+            elemento_consulta.click()
+            logging.info(f"ID {id}: Click em Consulta")
+        else:
+            logging.error(f"Elemento consulta não encontrado ({id}).")
+                
         WebDriverWait(driver, 20).until(
             EC.presence_of_element_located((By.XPATH, '//*[@id="Form1"]'))
         )
