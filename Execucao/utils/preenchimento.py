@@ -46,7 +46,7 @@ def handle_exceptions(func):
 # Função auxiliar para preencher campos de texto
 @handle_exceptions
 def preencher_campo(driver, xpath, valor):
-    campo_input = WebDriverWait(driver, 20).until(
+    campo_input = WebDriverWait(driver, 30).until(
         EC.element_to_be_clickable((By.XPATH, xpath)))
     campo_input.clear()
     logging.info(f"Preenchendo o campo com o valor: {valor}")
@@ -57,7 +57,7 @@ def preencher_campo(driver, xpath, valor):
 # Função auxiliar para preencher campos de texto
 @handle_exceptions
 def preencher_campo_ctrl_a(driver, xpath, valor):
-    campo_input = WebDriverWait(driver, 20).until(
+    campo_input = WebDriverWait(driver, 30).until(
         EC.element_to_be_clickable((By.XPATH, xpath)))
     campo_input.click()
     campo_input.send_keys(Keys.CONTROL, 'a')
@@ -70,7 +70,7 @@ def preencher_campo_ctrl_a(driver, xpath, valor):
 # Função auxiliar para clicar em um elemento
 @handle_exceptions
 def clicar_no_elemento(driver, xpath):
-    elemento = WebDriverWait(driver, 20).until(
+    elemento = WebDriverWait(driver, 30).until(
         EC.element_to_be_clickable((By.XPATH, xpath)))
     elemento.click()
     logging.info(f"Clique no elemento com XPath '{xpath}' realizado com sucesso.")
@@ -80,7 +80,7 @@ def clicar_no_elemento(driver, xpath):
 # Função auxiliar para selecionar opções (dropdowns, radio buttons)
 @handle_exceptions
 def selecionar_opcao(driver, xpath, valor):
-    opcao_input = WebDriverWait(driver, 20).until(
+    opcao_input = WebDriverWait(driver, 30).until(
         EC.element_to_be_clickable((By.XPATH, xpath)))
     opcao_input.click()
     logging.info(f"Abrindo menu para selecionar a opção: {valor}")
@@ -92,7 +92,7 @@ def selecionar_opcao(driver, xpath, valor):
 
 @handle_exceptions
 def selecionar_opcao_radio(driver, xpath, valor):
-    opcao_radio = WebDriverWait(driver, 20).until(
+    opcao_radio = WebDriverWait(driver, 30).until(
         EC.element_to_be_clickable((By.XPATH, xpath))
     )
     opcao_radio.click()
@@ -103,7 +103,7 @@ def selecionar_opcao_radio(driver, xpath, valor):
 
 @handle_exceptions
 def selecionar_opcao_radio_por_label_no_td(driver, td_xpath, label_text):
-    label = WebDriverWait(driver, 20).until(
+    label = WebDriverWait(driver, 30).until(
         EC.element_to_be_clickable((By.XPATH, f"{td_xpath}//label[text()='{label_text}']"))
     )
     label.click()
@@ -182,7 +182,7 @@ def preencher_priorizacao(driver):
 @handle_exceptions
 def preencher_designacao(driver, designacao, servico):
     # Localiza o campo de input para a designação
-    designacao_input = WebDriverWait(driver, 20).until(
+    designacao_input = WebDriverWait(driver, 30).until(
         EC.element_to_be_clickable((
             By.XPATH,
             "/html/body/form/div[3]/div[5]/div[2]/table/tbody/tr[2]/td/div/div/table/tbody/tr[3]/td[6]/input"
@@ -501,7 +501,7 @@ def preencher_campo_subconta(driver, subconta):
 def clicar_salvar_avancar(driver):
     try:
         # Aguarde a invisibilidade de qualquer modal ou overlay
-        WebDriverWait(driver, 20).until(
+        WebDriverWait(driver, 30).until(
             EC.invisibility_of_element_located(
                 (By.CLASS_NAME, "fancybox-wrap")))
 
@@ -512,7 +512,7 @@ def clicar_salvar_avancar(driver):
         while attempts < max_attempts:
             try:
                 # Tente encontrar o botão 'Salvar e Avançar'
-                botao_salvar_avancar = WebDriverWait(driver, 20).until(
+                botao_salvar_avancar = WebDriverWait(driver, 30).until(
                     EC.element_to_be_clickable(
                         (By.ID, "MainContent_btnSalvarAvancar")))
                 botao_salvar_avancar.click()
@@ -531,7 +531,7 @@ def clicar_salvar_avancar(driver):
 
         # Se não encontrar o botão 'Salvar e Avançar', tente clicar no botão 'Salvar'
         try:
-            botao_salvar = WebDriverWait(driver, 20).until(
+            botao_salvar = WebDriverWait(driver, 30).until(
                 EC.element_to_be_clickable((By.ID, "MainContent_btnSalvar")))
             botao_salvar.click()
             logging.info("Clique no botão 'Salvar' realizado com sucesso.")
@@ -547,7 +547,7 @@ def clicar_salvar_avancar(driver):
 @handle_exceptions
 def clicar_salvar_cliente(driver):
     try:
-        botao_salvar = WebDriverWait(driver, 20).until(
+        botao_salvar = WebDriverWait(driver, 30).until(
             EC.element_to_be_clickable((By.ID, "MainContent_btnSalvarNovo")))
         botao_salvar.click()
         logging.info("Clique no botão 'Salvar' realizado com sucesso.")
@@ -561,13 +561,13 @@ def clicar_salvar_cliente(driver):
 def proximo_status(driver):
     try:
         # Clicar no botão 'Em Agendamento'
-        botao_agendamento = WebDriverWait(driver, 20).until(
+        botao_agendamento = WebDriverWait(driver, 30).until(
             EC.element_to_be_clickable((By.ID, "MainContent_rdoItemFase_1")))
         botao_agendamento.click()
         logging.info("Clique no botão 'Em Agendamento' realizado com sucesso.")
 
         # Clicar no botão 'OK'
-        botao_ok = WebDriverWait(driver, 20).until(
+        botao_ok = WebDriverWait(driver, 30).until(
             EC.element_to_be_clickable(
                 (By.ID, "MainContent_btnAplicarNovaFase_FaseStatus")))
         botao_ok.click()
