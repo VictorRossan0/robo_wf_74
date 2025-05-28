@@ -16,7 +16,7 @@ logging.basicConfig(
     level=logging.DEBUG,
     format="%(asctime)s - %(levelname)s - %(message)s",
     handlers=[
-        logging.FileHandler(log_file_path, mode='a'),
+        logging.FileHandler(log_file_path, mode='w'),
         logging.StreamHandler()
     ]
 )
