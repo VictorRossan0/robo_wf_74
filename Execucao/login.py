@@ -1,3 +1,4 @@
+import logging
 from selenium import webdriver
 from selenium.webdriver.common.by import By
 import time
@@ -11,17 +12,33 @@ from selenium.common.exceptions import TimeoutException, NoSuchElementException,
 edge_driver_path = 'C:/Users/Hitss/robo_wf_74/Drivers/msedgedriver.exe'
 
 def iniciar_driver(edge_driver_path):
-    driver = webdriver.Edge(edge_driver_path)
-    return driver
-
+    """
+    Inicializa o driver do Edge.
+    """
+    try:
+        driver = webdriver.Edge(edge_driver_path)
+        logging.info("Driver Edge iniciado com sucesso.")
+        return driver
+    except Exception:
+        logging.exception(f"Erro ao iniciar o driver Edge")
+        return None
 
 def preencher_captcha_e_enviar(driver, login, senha):
-    print("Abrindo o navegador")
-    
+    """
+    Realiza o login no sistema, preenchendo login, senha e captcha.
+
+    Parâmetros:
+    - driver: WebDriver do Selenium.
+    - login (str): Usuário.
+    - senha (str): Senha.
+
+    Retorna:
+    - driver: WebDriver após tentativa de login.
+    """
+    logging.info("Abrindo o navegador e acessando a página de login.")
     try:
         driver.get('https://secure.embratel.com.br/wfep/NovoLogin.aspx')
-        print("Navegador aberto")
-        time.sleep(3)
+        WebDriverWait(driver, 10).until(EC.presence_of_element_located((By.ID, 'Login1')))
 
         # Preencher login e senha
         element_login = driver.find_element(By.ID, 'Login1')
@@ -71,11 +88,11 @@ def preencher_captcha_e_enviar(driver, login, senha):
             element_botao_login.click()
             print("Tentativa de login enviada mesmo sem captcha.")
 
-    except NoSuchElementException as e:
-        print(f"Elemento não encontrado: {e}")
-    except WebDriverException as e:
-        print(f"Erro no WebDriver: {e}")
-    except Exception as e:
-        print(f"Erro inesperado: {e}")
+    except NoSuchElementException:
+        print(f"Elemento não encontrado")
+    except WebDriverException:
+        print(f"Erro no WebDriver")
+    except Exception:
+        print(f"Erro inesperado")
 
     return driver

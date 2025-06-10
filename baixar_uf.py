@@ -97,8 +97,8 @@ def extrair_cidades_para_json(driver, uf, nome_uf):
 
         print(f"Cidades de {nome_uf} extraídas e salvas em '{output_dir}/cidades_{nome_uf}.json' com sucesso.")
 
-    except Exception as e:
-        print(f"Erro ao extrair cidades de {nome_uf}: {e}")
+    except Exception:
+        print(f"Erro ao extrair cidades de {nome_uf}")
 
 def main():
     # Inicializa o driver uma vez

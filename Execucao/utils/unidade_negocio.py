@@ -1,41 +1,43 @@
+import logging
 from selenium.webdriver.common.by import By
 from selenium.webdriver.common.keys import Keys
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 
 def selecionar_unidade_negocio(driver, xpath, unidade_negocio):
-    # Lista de unidades de negócio disponíveis
+    """
+    Seleciona a unidade de negócio em um campo de formulário via Selenium.
+
+    Parâmetros:
+    - driver: WebDriver do Selenium.
+    - xpath (str): XPath do campo de unidade de negócio.
+    - unidade_negocio (str): Unidade de negócio a ser selecionada.
+
+    Retorno:
+    - True se a unidade foi selecionada com sucesso, False caso contrário.
+    """
     unidade_negocios_disponiveis = {
         "Empresarial": "Empresarial",
         "Pessoal": "Pessoal",
         "TELMEX": "TELMEX"
     }
 
-    # Verifica se a unidade de negócio fornecida é válida
     if unidade_negocio not in unidade_negocios_disponiveis:
-        print(f"Unidade de Negócio '{unidade_negocio}' não é válida.")
-        return
+        logging.error(f"Unidade de Negócio '{unidade_negocio}' não é válida.")
+        return False
 
-    # Obtém o valor correspondente à unidade de negócio fornecida
     descricao_unidade = unidade_negocios_disponiveis[unidade_negocio]
 
     try:
-        # Espera até que o campo de entrada esteja clicável
         campo_input = WebDriverWait(driver, 20).until(
             EC.element_to_be_clickable((By.XPATH, xpath))
         )
-
-        # Limpa o campo antes de preencher
         campo_input.clear()
-
-        print(f"Preenchendo o campo com o valor: {descricao_unidade}")
-
-        # Preenche o campo com o valor mapeado
+        logging.info(f"Preenchendo o campo com o valor: {descricao_unidade}")
         campo_input.send_keys(descricao_unidade)
-
-        # Pressiona Enter
         campo_input.send_keys(Keys.ENTER)
-
-        print("Campo preenchido com sucesso.")
+        logging.info("Campo preenchido com sucesso.")
+        return True
     except Exception:
-        print(f"Erro ao preencher o campo")
+        logging.exception(f"Erro ao preencher o campo para unidade de negócio '{unidade_negocio}'")
+        return False

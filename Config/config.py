@@ -2,7 +2,6 @@ import os
 import mysql.connector
 from dotenv import load_dotenv
 import logging
-import mysql.connector
 
 # Configuração do logger
 logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s")
@@ -31,32 +30,31 @@ def conectar_bd():
         cursor = conexao.cursor(dictionary=True)
         return conexao, cursor
     except mysql.connector.Error as err:
-        print(f"Erro ao conectar ao banco de dados: {err}")
+        logging.error(f"Erro ao conectar ao banco de dados: {err}")
         return None, None
 
-def obter_dados(obs_filtros=None):
+def obter_dados(obs_filtros=None, limite=10):
     """
-    Obtém os dados da tabela relatorios74 do banco de dados, com filtragem específica.
-    
+    Obtém os dados da tabela relatorios74 do banco de dados, com filtragem específica e limite de registros.
+
     Parâmetros:
     - obs_filtros (list): Lista de valores para filtrar o campo 'obs'. 
-                        Exemplo: ['Faltando dado', 'Alerta não previsto'].
-                        Se None, utiliza os valores padrão.
+                          Exemplo: ['Faltando dado', 'Alerta não previsto'].
+                          Se None, utiliza os valores padrão.
+    - limite (int): Número máximo de registros a serem retornados. Default é 10.
 
     Retorna:
     - Uma lista de registros encontrados ou uma lista vazia em caso de erro.
     """
     obs_filtros = obs_filtros or ['Faltando dado', 'Alerta não previsto']
-    
+
     conexao, cursor = None, None
     try:
-        # Conecta ao banco de dados
         conexao, cursor = conectar_bd()
         if not conexao or not cursor:
             logging.error("Erro ao conectar ao banco de dados.")
             return []
-        
-        # Cria a query SQL com filtros adicionais
+
         query = f"""
             SELECT id, cod_cir_ponta, regional, cm, tecnologia, servico, 
                 designacao, obs, solid, 
@@ -64,10 +62,11 @@ def obter_dados(obs_filtros=None):
                 cc, cnl, contato, endereco, created_at 
             FROM relatorios74
             WHERE (obs IS NULL OR obs IN ({', '.join(['%s'] * len(obs_filtros))}))
+            LIMIT %s
         """
-        
-        # Executa a query com os filtros
-        cursor.execute(query, obs_filtros)  # Apenas obs_filtros é usado
+
+        # Adiciona o limite como último parâmetro da query
+        cursor.execute(query, obs_filtros + [limite])
         dados = cursor.fetchall()
         logging.info(f"{len(dados)} registros encontrados.")
         return dados
@@ -79,7 +78,6 @@ def obter_dados(obs_filtros=None):
         logging.exception(f"Erro inesperado: {err}")
         return []
     finally:
-        # Fecha recursos
         if cursor:
             cursor.close()
         if conexao:
@@ -87,24 +85,35 @@ def obter_dados(obs_filtros=None):
 
 
 def atualizar_observacao(id, novaobs):
-    """Atualiza a observação de um registro no banco de dados."""
-    conexao, cursor = conectar_bd()
+    """
+    Atualiza a observação de um registro no banco de dados.
 
+    Parâmetros:
+    - id (int): ID do registro a ser atualizado.
+    - novaobs (str): Novo texto da observação.
+
+    Exemplo:
+        atualizar_observacao(123, "Processo finalizado com sucesso.")
+    """
+    if not id:
+        logging.error("ID inválido para atualização da observação.")
+        return
+
+    conexao, cursor = conectar_bd()
     if not conexao or not cursor:
-        print("Erro: conexão inválida.")
+        logging.error("Erro: conexão inválida.")
         return
 
     try:
         query = "UPDATE relatorios74 SET obs = %s, data_atualizacao = NOW() WHERE id = %s"
         valores = (novaobs, id)
-
         cursor.execute(query, valores)
         conexao.commit()
-
-        print(f"Observação do ID {id} atualizada para: {novaobs}")
-
+        logging.info(f"Observação do ID {id} atualizada para: {novaobs}")
     except mysql.connector.Error as erro:
-        print(f"Erro ao atualizar observação: {erro}")
+        logging.error(f"Erro ao atualizar observação: {erro}")
+    except Exception as erro:
+        logging.exception(f"Erro inesperado ao atualizar observação: {erro}")
     finally:
         cursor.close()
         conexao.close()

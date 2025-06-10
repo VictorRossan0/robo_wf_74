@@ -1,25 +1,41 @@
+import logging
 from selenium.webdriver.support.ui import Select
 
 
 def selecionar_edificacao(elemento_edificacao, edificacao):
+    """
+    Seleciona o tipo de edificação em um campo dropdown via Selenium.
+
+    Parâmetros:
+    - elemento_edificacao: elemento Select do Selenium.
+    - edificacao (str): Tipo de edificação a ser selecionado.
+
+    Retorno:
+    - True se a edificação foi selecionada com sucesso, False caso contrário.
+    """
     select_edificacao = Select(elemento_edificacao)
 
-    # Lista de edificacaos disponíveis
     edificacaos_disponiveis = {
-        "Aeroporto":"Aeroporto",
-        "Box":"Box",
-        "Casa":"Casa",
-        "Container":"Container",
-        "Centro Empresarial":"Centro Empresarial",
-        "Edifício Comercial":"Edifício Comercial",
-        "Galpão":"Galpão",
-        "Prédio":"Prédio",
-        "Posto de Gasolina":"Posto de Gasolina",
-        "Shopping":"Shopping"
+        "Aeroporto": "Aeroporto",
+        "Box": "Box",
+        "Casa": "Casa",
+        "Container": "Container",
+        "Centro Empresarial": "Centro Empresarial",
+        "Edifício Comercial": "Edifício Comercial",
+        "Galpão": "Galpão",
+        "Prédio": "Prédio",
+        "Posto de Gasolina": "Posto de Gasolina",
+        "Shopping": "Shopping"
     }
 
     if edificacao in edificacaos_disponiveis:
-        select_edificacao.select_by_visible_text(edificacao)
-        print(f"Selecionando o Edificacao: {edificacao}")
+        try:
+            select_edificacao.select_by_visible_text(edificacao)
+            logging.info(f"Selecionando o Edificacao: {edificacao}")
+            return True
+        except Exception:
+            logging.exception(f"Erro ao selecionar o Edificacao '{edificacao}'")
+            return False
     else:
-        print(f"Edificacao '{edificacao}' não encontrado nas opções.")
+        logging.error(f"Edificacao '{edificacao}' não encontrado nas opções.")
+        return False

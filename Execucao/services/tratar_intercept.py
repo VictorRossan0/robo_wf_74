@@ -5,6 +5,13 @@ from selenium.common.exceptions import ElementClickInterceptedException
 def tratar_interceptacao_de_clique(driver, elemento):
     """
     Função para lidar com a interceptação de cliques em elementos.
+
+    Parâmetros:
+    - driver: WebDriver do Selenium.
+    - elemento: localizador do elemento (ex: (By.XPATH, '...')).
+
+    Retorno:
+    - None
     """
     while True:
         try:

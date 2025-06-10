@@ -1,10 +1,21 @@
+import logging
 from selenium.webdriver.common.by import By
 from selenium.webdriver.common.keys import Keys
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 
 def selecionar_acao(driver, xpath, acao):
-    # Lista de ações disponíveis (para referência)
+    """
+    Seleciona uma ação em um campo de formulário via Selenium.
+
+    Parâmetros:
+    - driver: WebDriver do Selenium.
+    - xpath (str): XPath do campo de ação.
+    - acao (str): Ação a ser selecionada. Deve ser uma das: 'Alterar', 'Ativar', 'Desativar', 'Migrar'.
+
+    Retorno:
+    - True se a ação foi selecionada com sucesso, False caso contrário.
+    """
     acoes_disponiveis = {
         "Alterar": "Alterar",
         "Ativar": "Ativar",
@@ -12,31 +23,22 @@ def selecionar_acao(driver, xpath, acao):
         "Migrar": "Migrar"
     }
 
-    # Verifica se a ação fornecida é válida
     if acao not in acoes_disponiveis:
-        print(f"Ação '{acao}' não é válida.")
-        return
+        logging.error(f"Ação '{acao}' não é válida.")
+        return False
 
-    # Obtém o valor correspondente à ação fornecida
     descricao_acao = acoes_disponiveis[acao]
 
     try:
-        # Espera até que o campo de entrada esteja clicável
         campo_input = WebDriverWait(driver, 20).until(
             EC.element_to_be_clickable((By.XPATH, xpath))
         )
-
-        # Limpa o campo antes de preencher
         campo_input.clear()
-
-        print(f"Preenchendo o campo com o valor: {descricao_acao}")
-
-        # Preenche o campo com o valor mapeado
+        logging.info(f"Preenchendo o campo com o valor: {descricao_acao}")
         campo_input.send_keys(descricao_acao)
-
-        # Pressiona Enter
         campo_input.send_keys(Keys.ENTER)
-
-        print("Campo preenchido com sucesso.")
+        logging.info("Campo preenchido com sucesso.")
+        return True
     except Exception:
-        print(f"Erro ao preencher o campo")
+        logging.exception(f"Erro ao preencher o campo para ação '{acao}'")
+        return False
