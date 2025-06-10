@@ -33,20 +33,18 @@ def conectar_bd():
         logging.error(f"Erro ao conectar ao banco de dados: {err}")
         return None, None
 
-def obter_dados(obs_filtros=None):
+def obter_dados(obs_filtros=None, limite=10):
     """
-    Obtém os dados da tabela relatorios74 do banco de dados, com filtragem específica.
+    Obtém os dados da tabela relatorios74 do banco de dados, com filtragem específica e limite de registros.
 
     Parâmetros:
     - obs_filtros (list): Lista de valores para filtrar o campo 'obs'. 
                           Exemplo: ['Faltando dado', 'Alerta não previsto'].
                           Se None, utiliza os valores padrão.
+    - limite (int): Número máximo de registros a serem retornados. Default é 10.
 
     Retorna:
     - Uma lista de registros encontrados ou uma lista vazia em caso de erro.
-
-    Exemplo:
-        dados = obter_dados(['Faltando dado'])
     """
     obs_filtros = obs_filtros or ['Faltando dado', 'Alerta não previsto']
 
@@ -64,9 +62,11 @@ def obter_dados(obs_filtros=None):
                 cc, cnl, contato, endereco, created_at 
             FROM relatorios74
             WHERE (obs IS NULL OR obs IN ({', '.join(['%s'] * len(obs_filtros))}))
+            LIMIT %s
         """
 
-        cursor.execute(query, obs_filtros)
+        # Adiciona o limite como último parâmetro da query
+        cursor.execute(query, obs_filtros + [limite])
         dados = cursor.fetchall()
         logging.info(f"{len(dados)} registros encontrados.")
         return dados
@@ -82,6 +82,7 @@ def obter_dados(obs_filtros=None):
             cursor.close()
         if conexao:
             conexao.close()
+
 
 def atualizar_observacao(id, novaobs):
     """

@@ -242,7 +242,7 @@ def fazer_consulta(driver):
     Retorno:
     - None. Atualiza observações no banco conforme o processamento.
     """
-    dados = obter_dados()
+    dados = obter_dados(limite=10)
     logging.info(f"{len(dados)} registros encontrados para processar.")
     # pprint(dados)  # Descomente se quiser ver os dados no log
 
