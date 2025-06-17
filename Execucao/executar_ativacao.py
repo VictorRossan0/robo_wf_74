@@ -247,7 +247,7 @@ def abrir_pre_ativacao(
                 # Tratar Dados do Cliente criados antes mesmo de abrir uma nova ficha
                 dados_cliente(driver, razao, cliente, endereco, uf, cidade)
 
-                time.sleep(2)
+                time.sleep(5)
 
                 print('Preenchendo campo SOLID')
                 preencher_campo_solid(driver, solid)  # Preenche o campo SOLID

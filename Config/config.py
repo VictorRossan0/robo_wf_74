@@ -33,7 +33,7 @@ def conectar_bd():
         logging.error(f"Erro ao conectar ao banco de dados: {err}")
         return None, None
 
-def obter_dados(obs_filtros=None, limite=10):
+def obter_dados(obs_filtros=None, limite=20):
     """
     Obtém os dados da tabela relatorios74 do banco de dados, com filtragem específica e limite de registros.
 

@@ -92,6 +92,9 @@ def processar_linha(driver, linha):
         atualizar_observacao(id, novaobs)
         return
     
+    if servico == "SDWAN TERCEIRO":
+        servico = '300'
+    
     if cliente == "CREFISA" and servico == "SDWAN TERCEIRO":
         try:
             novaobs = "Não necessita de WF - Feito um único WF"
@@ -203,11 +206,15 @@ def processar_linha(driver, linha):
             
             remover_overlay_js(driver)
 
-            executar_ativacao_completa(driver, aberturaNovoProjeto, id=id, cod_cir=cod_cir, ponta=ponta, solid=solid, oe=oe, 
-                                designacao=designacao, servico=servico, tecnologia=tecnologia, velocidade=velocidade, 
-                                cm=cm, pvt=pvt, telefone=telefone, novaobs=obs, modalidade=modalidade, razao=razao, cliente=cliente, endereco=endereco, 
-                                uf='', cidade='', agendamento_asta='', proprietario_router='', unidade_negocio='',ots='', priorizacao='')
-        
+            executar_ativacao_completa(
+                driver, aberturaNovoProjeto=aberturaNovoProjeto, id=id, cod_cir=cod_cir, 
+                ponta=ponta, solid=solid, oe=oe, designacao=designacao, servico=servico, 
+                tecnologia=tecnologia, velocidade=velocidade, cm=cm, pvt=pvt, telefone=telefone, 
+                novaobs=obs, modalidade=modalidade, razao=razao, cliente=cliente, endereco=endereco, 
+                uf='', cidade='', agendamento_asta='', proprietario_router='', unidade_negocio='', 
+                ots='', priorizacao=''
+            )
+
         except UnexpectedAlertPresentException:
             tratar_alerta(driver)
             novaobs = "Alerta inesperado detectado"
@@ -242,7 +249,7 @@ def fazer_consulta(driver):
     Retorno:
     - None. Atualiza observações no banco conforme o processamento.
     """
-    dados = obter_dados(limite=10)
+    dados = obter_dados(limite=20)
     logging.info(f"{len(dados)} registros encontrados para processar.")
     # pprint(dados)  # Descomente se quiser ver os dados no log
 

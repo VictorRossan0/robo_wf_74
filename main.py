@@ -57,26 +57,15 @@ def main():
         driver = iniciar_driver()
         limpar_todos_pycache()
         limpar_diretorio('Images')
+        
+        # Login no sistema
         driver = preencher_captcha_e_enviar(driver, os.getenv('LOGIN_WF'), os.getenv('SENHA_WF'))
+        
+        # Realiza consulta e processos relacionados
         fazer_consulta(driver)
-        dados = obter_dados()
-        if not dados:
-            logging.warning("Nenhum dado encontrado para processar.")
-            return
-
-        for registro in dados:
-            try:
-                logging.info(f"Processando registro ID {registro['id']}")
-                resultado = executar_ativacao_completa(...)
-                if resultado:
-                    logging.info(f"Registro {registro['id']} processado com sucesso.")
-                else:
-                    logging.error(f"Falha ao processar registro {registro['id']}")
-            except Exception:
-                logging.exception(f"Erro ao processar registro {registro['id']}")
 
     except Exception:
-        logging.exception(f"Erro inesperado no fluxo principal")
+        logging.exception("Erro inesperado no fluxo principal")
 
     finally:
         logging.info("Processamento finalizado.")

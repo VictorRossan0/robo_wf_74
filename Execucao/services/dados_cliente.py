@@ -1,3 +1,4 @@
+import time
 from selenium.webdriver.common.by import By
 from Execucao.novo_cliente import limpar_e_separar_endereco
 from Execucao.services.espera_gif import espera_gif_carregamento
@@ -57,6 +58,7 @@ def dados_cliente(driver, razao, cliente, endereco, uf, cidade):
         botao_pesquisar.click()
 
         espera_gif_carregamento(driver)
+        time.sleep(5)
 
         try:
             mensagem_tabela = driver.find_element(

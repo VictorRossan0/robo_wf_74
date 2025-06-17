@@ -31,13 +31,13 @@ def handle_exceptions(func):
         try:
             return func(driver, *args, **kwargs)
         except ElementNotInteractableException:
-            logging.error(f"O elemento na função {func.__name__} não está interativo. Verifique se está visível.")
+            logging.error(f"O elemento na função não está interativo. Verifique se está visível.")
         except StaleElementReferenceException:
-            logging.error(f"O elemento na função {func.__name__} não está mais disponível no DOM.")
+            logging.error(f"O elemento na função não está mais disponível no DOM.")
         except InvalidElementStateException:
-            logging.error(f"Estado inválido do elemento na função {func.__name__}. Verifique se ele está habilitado.")
+            logging.error(f"Estado inválido do elemento na função . Verifique se ele está habilitado.")
         except Exception:
-            logging.exception(f"Erro inesperado na função {func.__name__}")
+            logging.exception(f"Erro inesperado na função.")
         return None  # Retorna explicitamente para não continuar com execução errada
 
     return wrapper
