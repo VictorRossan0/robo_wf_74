@@ -11,9 +11,11 @@ def preencher_pesquisa(driver, cod_cir):
     - driver: WebDriver do Selenium.
     - cod_cir (str): Código CIR a ser pesquisado.
     """
-    # Preenchimento dos campos para pesquisa
     elemento_pesquisar = espera_elemento_selecionavel(
         '//*[@id="MainContent_ddlCampoPesquisa_0"]', driver)
+    if elemento_pesquisar is None:
+        logging.error("Erro ao esperar elemento selecionável (//*[@id=\"MainContent_ddlCampoPesquisa_0\"])")
+        return False
 
     elemento_pesquisar.click()
     logging.info("Click em 'Pesquisar Por'")
@@ -26,20 +28,24 @@ def preencher_pesquisa(driver, cod_cir):
 
     elemento_input = espera_elemento_selecionavel(
         '//*[@id="MainContent_txtValor_0"]', driver)
+    if elemento_input is None:
+        logging.error("Erro ao esperar elemento selecionável (//*[@id=\"MainContent_txtValor_0\"])")
+        return False
 
     elemento_input.click()
     logging.info("Click em 'Input'")
 
-    # Enviar informações para o campo de entrada
     elemento_input.clear()
     elemento_input.send_keys(str(cod_cir))
 
     pesquisar = espera_elemento_selecionavel(
         '//*[@id="MainContent_btnPesquisarBS"]', driver)
+    if pesquisar is None:
+        logging.error("Erro ao esperar elemento selecionável (//*[@id=\"MainContent_btnPesquisarBS\"])")
+        return False
+
     pesquisar.click()
     logging.info("Click em 'Pesquisar'")
 
     espera_gif_carregamento(driver)
-
-    # Evite usar sleep fixo, prefira waits explícitos.
-    # time.sleep(5)
+    return True

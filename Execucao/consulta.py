@@ -136,11 +136,22 @@ def processar_linha(driver, linha):
                 selecionar_regional(elemento_regional, regional_obtida)
             else:
                 logging.error(f"ID {id}: Regional não foi determinada corretamente.")
+                novaobs = "Regional não determinada"
+                atualizar_observacao(id, novaobs)
+                return
         else:
             logging.error(f"ID {id}: Elemento de seleção de regional não encontrado.")
+            novaobs = "Elemento de seleção de regional não encontrado"
+            atualizar_observacao(id, novaobs)
+            return
 
         espera_gif_carregamento(driver)
-        preencher_pesquisa(driver, cod_cir)
+        pesquisa_ok = preencher_pesquisa(driver, cod_cir)
+        if not pesquisa_ok:
+            logging.error(f"ID {id}: Erro durante a execução da pesquisa")
+            novaobs = "Erro durante a execução da pesquisa"
+            atualizar_observacao(id, novaobs)
+            return
 
         try:
             consulta = ''
