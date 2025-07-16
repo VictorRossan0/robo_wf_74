@@ -112,7 +112,7 @@ def processar_linha(driver, linha):
         start_time = time.time()
         remover_overlay_js(driver)
         
-        elemento_consulta = espera_elemento_selecionavel('//*[@id="NavigationMenu"]', driver)
+        elemento_consulta = espera_elemento_selecionavel('/html/body/form/div[3]/div[1]/div[3]/div[1]/ul/li[5]/a', driver)
         time.sleep(5)
         if elemento_consulta:
             elemento_consulta.click()
@@ -125,7 +125,7 @@ def processar_linha(driver, linha):
         )
         logging.info(f"ID {id}: Página de consulta carregada com sucesso")
 
-        elemento_regional = espera_elemento_selecionavel('//*[@id="MainContent_ddlRegional"]', driver) 
+        elemento_regional = espera_elemento_selecionavel('/html/body/form/div[3]/div[2]/div[5]/table/tbody/tr[1]/td[2]/select', driver) 
 
         if elemento_regional:
             elemento_regional.click()
@@ -145,7 +145,7 @@ def processar_linha(driver, linha):
         try:
             consulta = ''
             try:
-                imagem_nenhum_resultado = driver.find_elements(By.XPATH, '//*[@id="MainContent_grdResultadoPesquisa"]//td[contains(text(), "Nenhum resultado encontrado")]')
+                imagem_nenhum_resultado = driver.find_elements(By.XPATH, '/html/body/form/div[3]/div[2]/div[5]/table/tbody/tr[4]/td[2]/div/table/tbody/tr/td[2]/select//td[contains(text(), "Nenhum resultado encontrado")]')
                 if imagem_nenhum_resultado:
                     consulta = "nenhum resultado encontrado"
                 else:
