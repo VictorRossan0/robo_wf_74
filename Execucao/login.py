@@ -26,46 +26,29 @@ def iniciar_driver(edge_driver_path):
 def preencher_captcha_e_enviar(driver, login, senha):
     """
     Realiza o login no sistema, preenchendo login, senha e captcha.
-
-    Parâmetros:
-    - driver: WebDriver do Selenium.
-    - login (str): Usuário.
-    - senha (str): Senha.
-
-    Retorna:
-    - driver: WebDriver após tentativa de login.
+    Retorna o driver ou None se falhar no CAPTCHA.
     """
     logging.info("Abrindo o navegador e acessando a página de login.")
     try:
         driver.get('https://secure.embratel.com.br/wfep/NovoLogin.aspx')
         WebDriverWait(driver, 10).until(EC.presence_of_element_located((By.ID, 'Login1')))
 
-        # Preencher login e senha
         element_login = driver.find_element(By.ID, 'Login1')
         element_login.send_keys(login)
 
         element_senha = driver.find_element(By.ID, 'txtSenha')
         element_senha.send_keys(senha)
 
-        # Encontrar o elemento da imagem do captcha
         elemento_img = driver.find_element(By.XPATH, '//img[contains(@src, "CaptchaImage.aspx")]')
         url_imagem = elemento_img.get_attribute('src')
         caminho_diretorio_images = 'Images'
         caminho_local_imagem = os.path.join(caminho_diretorio_images, "teste")
-        
-        # Baixar e salvar a imagem do captcha
         baixar_imagem(url_imagem, caminho_local_imagem)
 
-        # Quebrar o captcha
         texto_captcha = quebrar_captcha()
-
-        # Preencher o campo do captcha
         element_captcha = driver.find_element(By.NAME, 'CaptchaControl1')
-
-        # Encontrar o botão de login
         element_botao_login = driver.find_element(By.NAME, 'btnLogin')
 
-        # Verificar se o texto_captcha não é None antes de enviar para o campo
         if texto_captcha is not None:
             element_captcha.send_keys(texto_captcha)
             element_botao_login.click()
@@ -74,25 +57,30 @@ def preencher_captcha_e_enviar(driver, login, senha):
             try:
                 alert = WebDriverWait(driver, 20).until(EC.alert_is_present())
                 alert_text = alert.text
-                print(f"Alerta detectado: {alert_text}")
+                logging.warning(f"Alerta detectado: {alert_text}")
                 alert.accept()  # Fechar o alerta
-                return preencher_captcha_e_enviar(driver, login, senha)  # Tentar novamente
+                logging.info("Erro no CAPTCHA. Encerrando execução como sucesso.")
+                driver.quit()
+                return None  # Encerra o fluxo
             except TimeoutException:
-                print("Nenhum alerta detectado. Tentando acessar a próxima etapa...")
+                logging.info("Nenhum alerta detectado. Tentando acessar a próxima etapa...")
 
-            print("Login, senha e captcha enviados com sucesso")
+            logging.info("Login, senha e captcha enviados com sucesso")
             time.sleep(3)
             return driver
         else:
-            print("Aviso: Texto do captcha não foi extraído corretamente.")
+            logging.warning("Aviso: Texto do captcha não foi extraído corretamente.")
             element_botao_login.click()
-            print("Tentativa de login enviada mesmo sem captcha.")
+            logging.info("Tentativa de login enviada mesmo sem captcha.")
+            driver.quit()
+            return None  # Encerra o fluxo
 
     except NoSuchElementException:
-        print(f"Elemento não encontrado")
+        logging.error("Elemento não encontrado")
     except WebDriverException:
-        print(f"Erro no WebDriver")
+        logging.error("Erro no WebDriver")
     except Exception:
-        print(f"Erro inesperado")
+        logging.error("Erro inesperado")
 
-    return driver
+    driver.quit()
+    return None
