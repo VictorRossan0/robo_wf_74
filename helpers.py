@@ -1,40 +1,34 @@
 import imutils
 import cv2
+import numpy as np
 
 
 def resize_to_fit(image, width, height):
     """
-    A helper function to resize an image to fit within a given size
-    :param image: image to resize
-    :param width: desired width in pixels
-    :param height: desired height in pixels
-    :return: the resized image
+    Redimensiona uma imagem para caber em um tamanho específico, mantendo proporção e preenchendo bordas.
+    :param image: imagem a ser redimensionada (np.ndarray)
+    :param width: largura desejada em pixels
+    :param height: altura desejada em pixels
+    :return: imagem redimensionada
     """
+    try:
+        if not isinstance(image, np.ndarray):
+            raise ValueError("A entrada não é uma imagem válida (np.ndarray).")
 
-    # grab the dimensions of the image, then initialize
-    # the padding values
-    (h, w) = image.shape[:2]
+        (h, w) = image.shape[:2]
 
-    # if the width is greater than the height then resize along
-    # the width
-    if w > h:
-        image = imutils.resize(image, width=width)
+        if w > h:
+            image = imutils.resize(image, width=width)
+        else:
+            image = imutils.resize(image, height=height)
 
-    # otherwise, the height is greater than the width so resize
-    # along the height
-    else:
-        image = imutils.resize(image, height=height)
+        padW = int((width - image.shape[1]) / 2.0)
+        padH = int((height - image.shape[0]) / 2.0)
 
-    # determine the padding values for the width and height to
-    # obtain the target dimensions
-    padW = int((width - image.shape[1]) / 2.0)
-    padH = int((height - image.shape[0]) / 2.0)
+        image = cv2.copyMakeBorder(image, padH, padH, padW, padW, cv2.BORDER_REPLICATE)
+        image = cv2.resize(image, (width, height))
 
-    # pad the image then apply one more resizing to handle any
-    # rounding issues
-    image = cv2.copyMakeBorder(image, padH, padH, padW, padW,
-        cv2.BORDER_REPLICATE)
-    image = cv2.resize(image, (width, height))
-
-    # return the pre-processed image
-    return image
+        return image
+    except Exception as e:
+        print(f"Erro ao redimensionar imagem: {e}")
+        return None
