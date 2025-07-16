@@ -112,7 +112,7 @@ def processar_linha(driver, linha):
         start_time = time.time()
         remover_overlay_js(driver)
         
-        elemento_consulta = espera_elemento_selecionavel('//*[@id="NavigationMenu"]/ul/li[5]/a', driver)
+        elemento_consulta = espera_elemento_selecionavel('//*[@id="NavigationMenu"]', driver)
         time.sleep(5)
         if elemento_consulta:
             elemento_consulta.click()

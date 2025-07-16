@@ -62,6 +62,7 @@ def obter_dados(obs_filtros=None, limite=20):
                 cc, cnl, contato, endereco, created_at 
             FROM relatorios74
             WHERE (obs IS NULL OR obs IN ({', '.join(['%s'] * len(obs_filtros))}))
+            AND cliente != 'BCO BRASIL'
             LIMIT %s
         """
 
