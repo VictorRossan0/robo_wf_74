@@ -60,6 +60,7 @@ def preencher_captcha_e_enviar(driver, login, senha):
                 logging.warning(f"Alerta detectado: {alert_text}")
                 alert.accept()  # Fechar o alerta
                 logging.info("Erro no CAPTCHA. Encerrando execução como sucesso.")
+                time.sleep(3)
                 driver.quit()
                 return None  # Encerra o fluxo
             except TimeoutException:

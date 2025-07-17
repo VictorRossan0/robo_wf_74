@@ -13,7 +13,7 @@ from helpers import resize_to_fit
 
 dados = []
 rotulos = []
-pasta_base_imagens = "IA/base_numeros_letras"
+pasta_base_imagens = os.path.abspath("IA/base_numeros_letras")
 
 imagens = list(paths.list_images(pasta_base_imagens))
 
@@ -81,3 +81,6 @@ modelo.fit(X_train, Y_train, validation_data=(X_test, Y_test), batch_size=26, ep
 
 # salvar o modelo em um arquivo
 modelo.save("Database/modelo_treinado.hdf5")
+
+print("Caminho usado:", pasta_base_imagens)
+print("Existe?", os.path.exists(pasta_base_imagens))

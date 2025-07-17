@@ -1,3 +1,7 @@
+import os
+os.environ["TF_ENABLE_ONEDNN_OPTS"] = "0"
+os.environ['TF_CPP_MIN_LOG_LEVEL'] = '2'  # Opcional
+
 import logging
 from Execucao.limpeza import limpar_diretorio, limpar_todos_pycache
 from Execucao.login import preencher_captcha_e_enviar
@@ -5,24 +9,13 @@ from Execucao.consulta import fazer_consulta
 from selenium import webdriver
 from selenium.webdriver.edge.service import Service
 from dotenv import load_dotenv
-import os
-from Config.config import obter_dados
-from Execucao.executar_ativacao import executar_ativacao_completa
-
-# Configurar logging para console e arquivo
-log_file_path = "log_execucao.txt"
-
-logging.basicConfig(
-    level=logging.DEBUG,
-    format="%(asctime)s - %(levelname)s - %(message)s",
-    handlers=[
-        logging.FileHandler(log_file_path, mode='w'),
-        logging.StreamHandler()
-    ]
-)
+import tensorflow as tf
+import warnings
 
 # Load environment variables from the .env file (if present)
 load_dotenv()
+
+warnings.filterwarnings("ignore", category=UserWarning, module="keras")
 
 def configurar_opcoes_edge():
     options = webdriver.EdgeOptions()
@@ -61,8 +54,11 @@ def main():
         # Login no sistema
         driver = preencher_captcha_e_enviar(driver, os.getenv('LOGIN_WF'), os.getenv('SENHA_WF'))
         
-        # Realiza consulta e processos relacionados
-        fazer_consulta(driver)
+        # Só continua se o login foi bem-sucedido
+        if driver is not None:
+            fazer_consulta(driver)
+        else:
+            logging.info("Login falhou ou CAPTCHA inválido. Encerrando execução.")
 
     except Exception:
         logging.exception("Erro inesperado no fluxo principal")

@@ -1,8 +1,0 @@
-Abrindo o navegador
-Navegador aberto
-Imagem salva em: Images\teste1107.png
-Contornos1 (106, 21, 19, 24)
-Contornos2 (156, 18, 20, 21)
-Contornos3 (59, 14, 22, 24)
-Contornos4 (12, 10, 22, 26)
-Contornos5 (205, 8, 20, 23)
