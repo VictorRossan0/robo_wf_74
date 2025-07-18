@@ -1,1 +1,9 @@
 Erro ao treinar modelo 
+Mapeamento rótulo para número: {'2': 0, '3': 1, '4': 2, '6': 3, '7': 4, '8': 5, '9': 6, 'A': 7, 'C': 8, 'D': 9, 'E': 10, 'F': 11, 'G': 12, 'H': 13, 'J': 14, 'K': 15, 'L': 16, 'N': 17, 'P': 18, 'Q': 19, 'R': 20, 'T': 21, 'U': 22, 'V': 23, 'X': 24, 'Y': 25, 'Z': 26}
+Training the model:
+X_train shape: (2608, 20, 20, 1)
+Y_train shape: (2608, 27)
+X_test shape: (870, 20, 20, 1)
+Y_test shape: (870, 27)
+Epoch 1/10
+Erro ao treinar modelo 

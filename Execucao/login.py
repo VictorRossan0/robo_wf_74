@@ -36,8 +36,14 @@ def preencher_captcha_e_enviar(driver, login, senha):
         element_login = driver.find_element(By.ID, 'Login1')
         element_login.send_keys(login)
 
+        logging.info("Login preenchido com sucesso.")
+        time.sleep(2)
+        
         element_senha = driver.find_element(By.ID, 'txtSenha')
         element_senha.send_keys(senha)
+        
+        logging.info("Senha preenchida com sucesso.")
+        time.sleep(2)
 
         elemento_img = driver.find_element(By.XPATH, '//img[contains(@src, "CaptchaImage.aspx")]')
         url_imagem = elemento_img.get_attribute('src')

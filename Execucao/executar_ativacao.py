@@ -280,58 +280,38 @@ def abrir_pre_ativacao(
                 print('Preenchendo campo Priorização')
                 preencher_priorizacao(driver)  # Preenche o campo Priorização
 
-                time.sleep(2)
-
                 print('Preenchendo campo Designação')
                 preencher_designacao(driver, designacao,
                                     servico)  # Preenche o campo Designação
 
-                time.sleep(2)
-
                 print('Preenchendo campo Order Entry')
                 preencher_oe(driver, oe)  # Preenche o campo Order Entry
 
-                time.sleep(2)
-
                 print('Preenchendo campo OTS')
                 preencher_ots(driver)  # Preenche o campo OTS
-
-                time.sleep(2)
 
                 print('Preenchendo campo Atividade')
                 preencher_atividade(
                     driver,
                     'Alteração de Acesso')  # Preenche o campo Atividade
 
-                time.sleep(2)
-
                 print('Preenchendo campo Serviço')
                 preencher_servico(driver, servico,
                                 modalidade)  # Preenche o campo Serviço
 
-                time.sleep(2)
-
                 print('Preenchendo campo Ação')
                 preencher_acao(driver, 'Alterar')  # Preenche o campo Ação
-
-                time.sleep(2)
 
                 print('Preenchendo campo Tecnologia')
                 preencher_tecnologia(driver,
                                     tecnologia)  # Preenche o campo Tecnologia
 
-                time.sleep(2)
-
                 print('Preenchendo campo Velocidade')
                 preencher_velocidade(driver,
                                     velocidade)  # Preenche o campo Velocidade
 
-                time.sleep(2)
-
                 print('Preenchendo campo CM')
                 preencher_cm(driver, cm)  # Preenche o campo CM
-
-                time.sleep(2)
 
                 print('Preenchendo campo Agendamento com ASTA')
                 preencher_agendamento_asta(
