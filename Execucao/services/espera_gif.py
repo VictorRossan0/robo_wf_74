@@ -1,58 +1,75 @@
-from selenium.webdriver.support.ui import WebDriverWait
-from selenium.webdriver.support import expected_conditions as EC
-from selenium.webdriver.common.by import By
-from selenium.common.exceptions import TimeoutException
+import asyncio
+from playwright.async_api import Page
 import logging
 
-def espera_gif_carregamento(driver, timeout=60):
+async def espera_gif_carregamento(page: Page, timeout: int = 60):
     """
     Aguarda o desaparecimento do gif de carregamento identificado pelo id 'loaderBackGround2'.
 
     Parâmetros:
-    - driver: WebDriver do Selenium.
+    - page: Page do Playwright.
     - timeout (int): Tempo máximo de espera em segundos. Padrão é 60 segundos.
 
     """
     try:
-        WebDriverWait(driver, timeout).until_not(
-            EC.presence_of_element_located((By.XPATH, '//*[@id="loaderBackGround2"]'))
-        )
+        # Aguarda até que o elemento não esteja mais presente ou visível
+        await page.wait_for_selector('#loaderBackGround2', state='hidden', timeout=timeout * 1000)
         logging.info("Gif de carregamento concluído")
-    except TimeoutException:
-        logging.warning("Timeout ao esperar o gif de carregamento desaparecer")
     except Exception as e:
-        logging.warning(f"Erro ao esperar o gif de carregamento desaparecer: {e}")
+        # Se o elemento não existir, isso também é considerado sucesso
+        try:
+            # Verifica se o elemento existe
+            elemento = await page.query_selector('#loaderBackGround2')
+            if elemento:
+                # Se existe, aguarda desaparecer
+                await page.wait_for_selector('#loaderBackGround2', state='detached', timeout=timeout * 1000)
+                logging.info("Gif de carregamento concluído (detached)")
+            else:
+                # Se não existe, considera como já carregado
+                logging.info("Gif de carregamento não encontrado (já concluído)")
+        except Exception as inner_e:
+            logging.warning(f"Timeout ou erro ao esperar o gif de carregamento desaparecer: {inner_e}")
 
-def espera_elemento_selecionavel(xpath, driver, timeout=60):
+async def espera_elemento_selecionavel(page: Page, xpath: str, timeout: int = 60):
     """
     Aguarda até que o elemento identificado pelo xpath esteja clicável.
 
     Parâmetros:
+    - page: Page do Playwright.
     - xpath (str): XPath do elemento.
-    - driver: WebDriver do Selenium.
     - timeout (int): Tempo máximo de espera em segundos. Padrão é 60 segundos.
 
     Retorno:
-    - elemento Selenium WebElement.
+    - elemento Playwright ElementHandle ou None se não encontrado.
     """
     try:
-        elemento = WebDriverWait(driver, timeout).until(
-            EC.element_to_be_clickable((By.XPATH, xpath))
-        )
-        return elemento
-    except TimeoutException:
-        logging.error(f"Timeout ao esperar elemento selecionável ({xpath})")
+        # Aguarda o elemento estar visível e habilitado (clicável)
+        elemento = await page.wait_for_selector(f'xpath={xpath}', state='visible', timeout=timeout * 1000)
+        
+        # Verifica se o elemento está habilitado
+        if elemento and await elemento.is_enabled():
+            return elemento
+        else:
+            logging.warning(f"Elemento encontrado mas não está habilitado ({xpath})")
+            return None
+            
     except Exception as e:
         logging.error(f"Erro ao esperar elemento selecionável ({xpath}): {e}")
-    return None
+        return None
 
-def remover_overlay_js(driver):
+async def remover_overlay_js(page: Page):
     """
     Remove overlays via JavaScript.
     Remove o elemento com a classe 'v-overlay--active', caso ele esteja presente na página.
+
+    Parâmetros:
+    - page: Page do Playwright.
+
+    Retorno:
+    - bool: True se sucesso, False se erro.
     """
     try:
-        driver.execute_script("""
+        await page.evaluate("""
             var overlay = document.querySelector('.v-overlay--active');
             if (overlay) {
                 overlay.style.display = 'none';
@@ -63,4 +80,81 @@ def remover_overlay_js(driver):
         return True
     except Exception as e:
         logging.error(f"Erro ao remover o overlay: {e}")
+        return False
+
+async def espera_elemento_visivel(page: Page, selector: str, timeout: int = 30):
+    """
+    Aguarda até que o elemento esteja visível na página.
+
+    Parâmetros:
+    - page: Page do Playwright.
+    - selector (str): Seletor do elemento (CSS ou xpath=...).
+    - timeout (int): Tempo máximo de espera em segundos. Padrão é 30 segundos.
+
+    Retorno:
+    - elemento Playwright ElementHandle ou None se não encontrado.
+    """
+    try:
+        elemento = await page.wait_for_selector(selector, state='visible', timeout=timeout * 1000)
+        return elemento
+    except Exception as e:
+        logging.error(f"Erro ao esperar elemento visível ({selector}): {e}")
+        return None
+
+async def espera_elemento_presente(page: Page, selector: str, timeout: int = 30):
+    """
+    Aguarda até que o elemento esteja presente no DOM (mesmo que não visível).
+
+    Parâmetros:
+    - page: Page do Playwright.
+    - selector (str): Seletor do elemento (CSS ou xpath=...).
+    - timeout (int): Tempo máximo de espera em segundos. Padrão é 30 segundos.
+
+    Retorno:
+    - elemento Playwright ElementHandle ou None se não encontrado.
+    """
+    try:
+        elemento = await page.wait_for_selector(selector, state='attached', timeout=timeout * 1000)
+        return elemento
+    except Exception as e:
+        logging.error(f"Erro ao esperar elemento presente ({selector}): {e}")
+        return None
+
+async def espera_elemento_ausente(page: Page, selector: str, timeout: int = 30):
+    """
+    Aguarda até que o elemento não esteja mais presente no DOM.
+
+    Parâmetros:
+    - page: Page do Playwright.
+    - selector (str): Seletor do elemento (CSS ou xpath=...).
+    - timeout (int): Tempo máximo de espera em segundos. Padrão é 30 segundos.
+
+    Retorno:
+    - bool: True se elemento desapareceu, False se timeout.
+    """
+    try:
+        await page.wait_for_selector(selector, state='detached', timeout=timeout * 1000)
+        return True
+    except Exception as e:
+        logging.error(f"Erro ao esperar elemento ausente ({selector}): {e}")
+        return False
+
+async def espera_carregamento_completo(page: Page, timeout: int = 30):
+    """
+    Aguarda até que a página esteja completamente carregada.
+
+    Parâmetros:
+    - page: Page do Playwright.
+    - timeout (int): Tempo máximo de espera em segundos. Padrão é 30 segundos.
+
+    Retorno:
+    - bool: True se carregou, False se timeout.
+    """
+    try:
+        # Aguarda o estado 'networkidle' (sem requisições de rede por 500ms)
+        await page.wait_for_load_state('networkidle', timeout=timeout * 1000)
+        logging.info("Página carregada completamente")
+        return True
+    except Exception as e:
+        logging.warning(f"Timeout ou erro ao aguardar carregamento completo: {e}")
         return False

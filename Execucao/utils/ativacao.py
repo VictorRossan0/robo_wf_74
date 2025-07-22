@@ -1,9 +1,6 @@
 import time
 import logging
-from selenium.webdriver.common.by import By
-from selenium.webdriver.support.ui import WebDriverWait
-from selenium.webdriver.support import expected_conditions as EC
-from selenium.webdriver.common.action_chains import ActionChains
+import asyncio
 from Execucao.services.espera_gif import espera_elemento_selecionavel, espera_gif_carregamento
 from Execucao.utils.preenchimento import (
     preencher_acao,
@@ -28,13 +25,13 @@ from Execucao.utils.preenchimento import (
     proximo_status
 )
 
-def abrir_ativacao(driver, aberturaNovoProjeto, cursor, conexao, id, cir, ponta, solid, oe, ots, priorizacao, designacao, servico, tecnologia, velocidade, cm, pvt, telefone, agendamento_asta,
+async def abrir_ativacao(page, aberturaNovoProjeto, cursor, conexao, id, cir, ponta, solid, oe, ots, priorizacao, designacao, servico, tecnologia, velocidade, cm, pvt, telefone, agendamento_asta,
                     proprietario_router, unidade_negocio, atividade_remota, pcl, novaobs, caminho_arquivo, numero_projeto, workbook, sheet, novaLinha, modalidade):
     """
-    Realiza o fluxo de abertura de ativação no sistema via Selenium.
+    Realiza o fluxo de abertura de ativação no sistema via Playwright.
 
     Parâmetros:
-    - driver: WebDriver do Selenium.
+    - page: Página do Playwright.
     - aberturaNovoProjeto: bool, indica se é novo projeto.
     - cursor, conexao: objetos de banco de dados.
     - id, cir, ponta, ...: dados do projeto.
@@ -48,32 +45,28 @@ def abrir_ativacao(driver, aberturaNovoProjeto, cursor, conexao, id, cir, ponta,
         if aberturaNovoProjeto:
             logging.info('Buscando o botão Executar Mux para novos projetos...')
             try:
-                botao_executar_mux_novo = driver.find_element(By.XPATH, "//a[contains(text(), 'Executar Mux e Ativar Serviço')]")
+                botao_executar_mux_novo = await page.wait_for_selector('xpath=//a[contains(text(), "Executar Mux e Ativar Serviço")]', timeout=20000)
                 if botao_executar_mux_novo:
                     logging.info("Botão 'Executar Mux' novo encontrado.")
-                    actions = ActionChains(driver)
-                    actions.move_to_element(botao_executar_mux_novo).perform()
+                    await botao_executar_mux_novo.hover()
                     logging.info("Mouse movido sobre o botão 'Executar Mux e Ativar Serviço'.")
-                    time.sleep(2)
-                    pre_ativacao_novo = driver.find_element(By.XPATH, "//a[contains(text(), 'Pré-Ativação')]")
-                    actions_pre = ActionChains(driver)
-                    actions_pre.move_to_element(pre_ativacao_novo).perform()
+                    await asyncio.sleep(2)
+                    pre_ativacao_novo = await page.wait_for_selector('xpath=//a[contains(text(), "Pré-Ativação")]', timeout=20000)
+                    await pre_ativacao_novo.hover()
                     logging.info("Mouse movido sobre o botão 'Pré-Ativação'.")
-                    time.sleep(2)
+                    await asyncio.sleep(2)
                     try:
-                        ativacao_element = WebDriverWait(driver, 20).until(
-                            EC.element_to_be_clickable((By.XPATH, "/html/body/form/div[3]/div[4]/div/table/tbody/tr/td[1]/div[1]/ul/li/ul/li[2]/ul/li/a/table/tbody/tr/td[2]/a"))
-                        )
-                        ativacao_element.click()
+                        ativacao_element = await page.wait_for_selector('xpath=/html/body/form/div[3]/div[4]/div/table/tbody/tr/td[1]/div[1]/ul/li/ul/li[2]/ul/li/a/table/tbody/tr/td[2]/a', state='visible', timeout=20000)
+                        await ativacao_element.click()
                         logging.info("Clicou na opção 'Ativação'.")
                     except Exception:
                         logging.error("Erro ao clicar em 'Ativação'")
-                    time.sleep(3)
-                    espera_gif_carregamento(driver)
+                    await asyncio.sleep(3)
+                    await espera_gif_carregamento(page)
                     try:
-                        iniciarItem = espera_elemento_selecionavel('//*[@id="MainContent_btnStart"]', driver)
+                        iniciarItem = await espera_elemento_selecionavel(page, '//*[@id="MainContent_btnStart"]')
                         if iniciarItem:
-                            iniciarItem.click()
+                            await iniciarItem.click()
                             logging.info('Botão "Iniciar" clicado com sucesso.')
                         else:
                             logging.warning('Elemento "Iniciar" não encontrado.')
@@ -85,25 +78,21 @@ def abrir_ativacao(driver, aberturaNovoProjeto, cursor, conexao, id, cir, ponta,
                 logging.error('Não foi possível encontrar o botão Executar Mux')
         else:
             logging.info('Projeto antigo, ignorando a interação com "Executar Mux".')
-    except Exception:
+    except Exception as e:
         logging.exception('Erro no início da ativação: %s', e)
     
     # Validação se está aberto ou não
     try:
         # Aguarda até que o status do projeto esteja visível
-        status_element = WebDriverWait(driver, 20).until(
-            EC.presence_of_element_located((By.XPATH, '//*[@id="MainContent_pnlCampos"]/span[2]'))
-        )
+        status_element = await page.wait_for_selector('xpath=//*[@id="MainContent_pnlCampos"]/span[2]', timeout=20000)
         
-        validacaoPreAtivacao = status_element.text  # Obtém o texto do status
+        validacaoPreAtivacao = await status_element.text_content()  # Obtém o texto do status
         logging.info(f"Status do projeto: {validacaoPreAtivacao}")
         
         # Obtém informações adicionais sobre o projeto
-        dados_element = WebDriverWait(driver, 20).until(
-            EC.presence_of_element_located((By.XPATH, '//*[@id="MainContent_pnlCampos"]/span[1]'))
-        )
+        dados_element = await page.wait_for_selector('xpath=//*[@id="MainContent_pnlCampos"]/span[1]', timeout=20000)
         
-        numero_projeto = dados_element.text
+        numero_projeto = await dados_element.text_content()
         logging.info("Dados do Projeto", numero_projeto)
         
         # Verificando se a ativação está finalizada
@@ -130,72 +119,58 @@ def abrir_ativacao(driver, aberturaNovoProjeto, cursor, conexao, id, cir, ponta,
             logging.info("Replicar a ficha, pois o status é diferente de 'aberto' ou 'agendamento'.")
 
             # Esperar pelo botão de replicar
-            botao_replicar = WebDriverWait(driver, 20).until(
-                EC.presence_of_element_located((By.XPATH, "//*[@id='MainContent_imgReplicar']"))
-            )
-            botao_replicar.click()  # Clica no botão de replicar
+            botao_replicar = await page.wait_for_selector('xpath=//*[@id="MainContent_imgReplicar"]', timeout=20000)
+            await botao_replicar.click()  # Clica no botão de replicar
             logging.info("Botão de replicar clicado.")
 
             # Aguardar até que o novo item replicado apareça
-            botao_replicar_atributes = WebDriverWait(driver, 20).until(
-                EC.presence_of_element_located((By.XPATH, "//*[@id='MainContent_chkReplicarDados']"))
-            )
-            botao_replicar_atributes.click()  # Clica para replicar atributos
+            botao_replicar_atributes = await page.wait_for_selector('xpath=//*[@id="MainContent_chkReplicarDados"]', timeout=20000)
+            await botao_replicar_atributes.click()  # Clica para replicar atributos
             logging.info("Botão de replicar atributos clicado.")
             
             # Esperar até que o botão "OK" de replicar item esteja visível e clicável
-            botao_ok_replicar_item = WebDriverWait(driver, 20).until(
-                EC.element_to_be_clickable((By.XPATH, "//*[@id='MainContent_btnOKReplicarItem']"))
-            )
-            botao_ok_replicar_item.click()  # Clica no botão 'OK' para confirmar a replicação
+            botao_ok_replicar_item = await page.wait_for_selector('xpath=//*[@id="MainContent_btnOKReplicarItem"]', state='visible', timeout=20000)
+            await botao_ok_replicar_item.click()  # Clica no botão 'OK' para confirmar a replicação
             logging.info("Botão 'OK' de Replicar Item clicado.")
 
             # Esperar até que o botão "OK" esteja visível e clicável
-            botao_ok = WebDriverWait(driver, 20).until(
-                EC.element_to_be_clickable((By.XPATH, "//span[text()='OK']/parent::button"))
-            )
-            botao_ok.click()  # Clica no botão 'OK' para confirmar a ação
+            botao_ok = await page.wait_for_selector('xpath=//span[text()="OK"]/parent::button', state='visible', timeout=20000)
+            await botao_ok.click()  # Clica no botão 'OK' para confirmar a ação
             logging.info("Botão 'OK' clicado.")
 
             # Entrando na ativação replicada
             logging.info('Começo de entrada da ativação nova')
-            botao_executar_mux = WebDriverWait(driver, 20).until(
-                EC.element_to_be_clickable((By.XPATH, "//a[contains(text(), 'Executar Mux e Ativar Serviço')]"))
-            )
-            actions = ActionChains(driver)
-            actions.move_to_element(botao_executar_mux).perform()  # Move o mouse para o botão de ativação
+            botao_executar_mux = await page.wait_for_selector('xpath=//a[contains(text(), "Executar Mux e Ativar Serviço")]', state='visible', timeout=20000)
+            await botao_executar_mux.hover()  # Move o mouse para o botão de ativação
             logging.info('Está entrando na ativação replicada!')
             
-            time.sleep(2)
+            await asyncio.sleep(2)
 
             # Acessa a pré-ativação
-            pre_ativacao_novo = driver.find_element(By.XPATH, "//a[contains(text(), 'Pré-Ativação')]")
-            actions_pre = ActionChains(driver)
-            actions_pre.move_to_element(pre_ativacao_novo).perform()  # Move o mouse para a pré-ativação
+            pre_ativacao_novo = await page.wait_for_selector('xpath=//a[contains(text(), "Pré-Ativação")]', timeout=20000)
+            await pre_ativacao_novo.hover()  # Move o mouse para a pré-ativação
             logging.info("Mouse movido sobre o botão 'Pré-Ativação'.")
 
             # Localizar e clicar no último ativação amarela
-            lista_ativacao = WebDriverWait(driver, 20).until(
-                EC.presence_of_all_elements_located((By.XPATH, "//a[contains(text(), 'Ativação')]"))
-            )
+            lista_ativacao = await page.query_selector_all('xpath=//a[contains(text(), "Ativação")]')
             
             if lista_ativacao:
                 ultima_pre_ativacao = lista_ativacao[-1]  # Seleciona a última ativação encontrada
-                ultima_pre_ativacao.click()  # Clica na última ativação
+                await ultima_pre_ativacao.click()  # Clica na última ativação
                 logging.info('Clicou na última ativação amarela.')
-                espera_gif_carregamento(driver)
+                await espera_gif_carregamento(page)
             else:
                 logging.warning('Nenhuma ativação encontrada.')
                 return
-            time.sleep(3)
+            await asyncio.sleep(3)
 
-            espera_gif_carregamento(driver)
+            await espera_gif_carregamento(page)
             
             # Conferindo se tem o botão iniciar
             try:
-                iniciarItem = espera_elemento_selecionavel('//*[@id="MainContent_btnStart"]', driver)
+                iniciarItem = await espera_elemento_selecionavel(page, '//*[@id="MainContent_btnStart"]')
                 if iniciarItem:  
-                    iniciarItem.click()  # Clica no botão "Iniciar"
+                    await iniciarItem.click()  # Clica no botão "Iniciar"
                     logging.info('Botão "Iniciar" clicado com sucesso.')
                 else:
                     logging.warning('Elemento "Iniciar" não encontrado.')
@@ -206,135 +181,135 @@ def abrir_ativacao(driver, aberturaNovoProjeto, cursor, conexao, id, cir, ponta,
             try:
                 # Preenchimentos dos campos
                 logging.info('Preenchendo campo Cod. CIR 1')
-                preencher_campo_cir(driver, cir)  # Preenche o campo CIR
+                await preencher_campo_cir(page, cir)  # Preenche o campo CIR
                 
-                time.sleep(2)
+                await asyncio.sleep(2)
                 
                 logging.info('Preenchendo campo Ponta')
-                preencher_ponta(driver, ponta)  # Preenche o campo Ponta  
+                await preencher_ponta(page, ponta)  # Preenche o campo Ponta  
                 
-                espera_gif_carregamento(driver)
+                await espera_gif_carregamento(page)
                 
                 logging.info('Preenchendo campo SOLID')
-                preencher_campo_solid(driver, solid)  # Preenche o campo SOLID
+                await preencher_campo_solid(page, solid)  # Preenche o campo SOLID
                 
                 try:
                     # Esperar até que o botão 'Cancelar Replicar Item' esteja visível e clicável
-                    btnCancelarReplicarItem = espera_elemento_selecionavel('//*[@id="MainContent_btnCancelarReplicarItem"]', driver)
+                    btnCancelarReplicarItem = await espera_elemento_selecionavel(page, '//*[@id="MainContent_btnCancelarReplicarItem"]')
                     
                     # Verificar se o botão está visível antes de clicar
-                    if btnCancelarReplicarItem.is_displayed() and btnCancelarReplicarItem.is_enabled():
-                        btnCancelarReplicarItem.click()  # Clica no botão 'Cancelar Replicar Item'
+                    if btnCancelarReplicarItem and await btnCancelarReplicarItem.is_visible() and await btnCancelarReplicarItem.is_enabled():
+                        await btnCancelarReplicarItem.click()  # Clica no botão 'Cancelar Replicar Item'
                         logging.info("Clique no botão 'Cancelar Replicar Item' realizado com sucesso.")
                     else:
                         logging.warning("Botão 'Cancelar Replicar Item' não está visível ou não é clicável.")
                 except Exception:
                     logging.error("Erro ao tentar clicar no botão 'Cancelar Replicar Item'")
                 
-                time.sleep(2)
+                await asyncio.sleep(2)
                 
                 logging.info('Preenchendo campo Priorização')
-                preencher_priorizacao(driver)  # Preenche o campo Priorização  
+                await preencher_priorizacao(page)  # Preenche o campo Priorização  
                 
-                time.sleep(2)
+                await asyncio.sleep(2)
                 
                 logging.info('Preenchendo campo Designação')
-                preencher_designacao(driver, designacao, servico)  # Preenche o campo Designação
+                await preencher_designacao(page, designacao, servico)  # Preenche o campo Designação
                 
-                time.sleep(2)
+                await asyncio.sleep(2)
                 
                 logging.info('Preenchendo campo Order Entry')
-                preencher_oe(driver, oe)  # Preenche o campo Order Entry  
+                await preencher_oe(page, oe)  # Preenche o campo Order Entry  
                 
-                time.sleep(2)
+                await asyncio.sleep(2)
                 
                 logging.info('Preenchendo campo OTS')
-                preencher_ots(driver)  # Preenche o campo OTS
+                await preencher_ots(page)  # Preenche o campo OTS
                 
-                time.sleep(2)
+                await asyncio.sleep(2)
                 
                 logging.info('Preenchendo campo Atividade')
-                preencher_atividade(driver, 'Alteração de Acesso')  # Preenche o campo Atividade
+                await preencher_atividade(page, 'Alteração de Acesso')  # Preenche o campo Atividade
                 
-                time.sleep(2)
+                await asyncio.sleep(2)
                 
                 logging.info('Preenchendo campo Serviço')
-                preencher_servico(driver, servico, modalidade)  # Preenche o campo Serviço  
+                await preencher_servico(page, servico, modalidade)  # Preenche o campo Serviço  
                 
-                time.sleep(2)
+                await asyncio.sleep(2)
                 
                 logging.info('Preenchendo campo Ação')
-                preencher_acao(driver, 'Alterar')  # Preenche o campo Ação
+                await preencher_acao(page, 'Alterar')  # Preenche o campo Ação
                 
-                time.sleep(2)
+                await asyncio.sleep(2)
                 
                 logging.info('Preenchendo campo Tecnologia')
-                preencher_tecnologia(driver, tecnologia)  # Preenche o campo Tecnologia  
+                await preencher_tecnologia(page, tecnologia)  # Preenche o campo Tecnologia  
                 
-                time.sleep(2)
+                await asyncio.sleep(2)
                 
                 logging.info('Preenchendo campo Velocidade')
-                preencher_velocidade(driver, velocidade)  # Preenche o campo Velocidade  
+                await preencher_velocidade(page, velocidade)  # Preenche o campo Velocidade  
                 
-                time.sleep(2)
+                await asyncio.sleep(2)
                 
                 logging.info('Preenchendo campo CM')
-                preencher_cm(driver, cm)  # Preenche o campo CM  
+                await preencher_cm(page, cm)  # Preenche o campo CM  
                 
-                time.sleep(2)
+                await asyncio.sleep(2)
                 
                 logging.info('Preenchendo campo Agendamento com ASTA')
-                preencher_agendamento_asta(driver, servico)  # Preenche o campo Agendamento com ASTA
+                await preencher_agendamento_asta(page, servico)  # Preenche o campo Agendamento com ASTA
                 
-                espera_gif_carregamento(driver)
+                await espera_gif_carregamento(page)
                 
                 try:
                     # Esperar até que o botão 'Cancelar Replicar Item' esteja visível e clicável
-                    btnCancelarReplicarItem = espera_elemento_selecionavel('//*[@id="MainContent_btnCancelarReplicarItem"]', driver)
+                    btnCancelarReplicarItem = await espera_elemento_selecionavel(page, '//*[@id="MainContent_btnCancelarReplicarItem"]')
                     
                     # Verificar se o botão está visível antes de clicar
-                    if btnCancelarReplicarItem.is_displayed() and btnCancelarReplicarItem.is_enabled():
-                        btnCancelarReplicarItem.click()  # Clica no botão 'Cancelar Replicar Item'
+                    if btnCancelarReplicarItem and await btnCancelarReplicarItem.is_visible() and await btnCancelarReplicarItem.is_enabled():
+                        await btnCancelarReplicarItem.click()  # Clica no botão 'Cancelar Replicar Item'
                         logging.info("Clique no botão 'Cancelar Replicar Item' realizado com sucesso.")
                     else:
                         logging.warning("Botão 'Cancelar Replicar Item' não está visível ou não é clicável.")
                 except Exception:
                     logging.error("Erro ao tentar clicar no botão 'Cancelar Replicar Item'")
                 
-                espera_gif_carregamento(driver)
+                await espera_gif_carregamento(page)
                 
                 logging.info('Preenchendo campo Proprietário do PABX')
-                preencher_pabx(driver, 'Cliente')  # Preenche o campo Proprietário do PABX
+                await preencher_pabx(page, 'Cliente')  # Preenche o campo Proprietário do PABX
                 
-                time.sleep(2)
+                await asyncio.sleep(2)
                 
                 logging.info('Preenchendo campo Proprietário do Roteador')
-                preencher_proprietario(driver, 'Embratel')  # Preenche o campo Proprietário do Roteador
+                await preencher_proprietario(page, 'Embratel')  # Preenche o campo Proprietário do Roteador
                 
-                time.sleep(2)
+                await asyncio.sleep(2)
                 
                 logging.info('Preenchendo campo Responsável pelo Agendamento')
-                preencher_responsavel(driver, 'Agendamento')  # Preenche o campo Responsável pelo Agendamento
+                await preencher_responsavel(page, 'Agendamento')  # Preenche o campo Responsável pelo Agendamento
                 
                 logging.info('Preenchendo campo Unidade de Negócio')
-                preencher_unidade_negocio(driver, 'Empresarial')  # Preenche o campo Unidade de Negócio
+                await preencher_unidade_negocio(page, 'Empresarial')  # Preenche o campo Unidade de Negócio
 
-                time.sleep(2)
+                await asyncio.sleep(2)
                 
                 logging.info('Preenchimentos realizados com sucesso.')
                 
-                espera_gif_carregamento(driver)
+                await espera_gif_carregamento(page)
                 
                 # Clicando em Salvar e Avançar
-                clicar_salvar_avancar(driver)  
+                await clicar_salvar_avancar(page)  
                 
-                espera_gif_carregamento(driver)  # Aguarda o carregamento após salvar
+                await espera_gif_carregamento(page)  # Aguarda o carregamento após salvar
                 
-                espera_gif_carregamento(driver)  # Aguarda o carregamento após salvar
+                await espera_gif_carregamento(page)  # Aguarda o carregamento após salvar
                 
-                time.sleep(2)
-            except Exception:
-                logging.error(f'Erro no preenchimento')
-    except Exception:
+                await asyncio.sleep(2)
+            except Exception as e:
+                logging.error(f'Erro no preenchimento: {e}')
+    except Exception as e:
         logging.exception('Erro na verificação do status do projeto: %s', e)
         return

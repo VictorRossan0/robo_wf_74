@@ -1,15 +1,12 @@
 import logging
-from selenium.webdriver.common.by import By
-from selenium.webdriver.common.keys import Keys
-from selenium.webdriver.support.ui import WebDriverWait
-from selenium.webdriver.support import expected_conditions as EC
+import asyncio
 
-def selecionar_tecnologia(driver, xpath, tecnologia):
+async def selecionar_tecnologia(page, xpath, tecnologia):
     """
-    Seleciona uma tecnologia em um campo de formulário via Selenium.
+    Seleciona uma tecnologia em um campo de formulário via Playwright.
 
     Parâmetros:
-    - driver: WebDriver do Selenium.
+    - page: Página do Playwright.
     - xpath (str): XPath do campo de tecnologia.
     - tecnologia (str): Tecnologia a ser selecionada.
 
@@ -54,13 +51,11 @@ def selecionar_tecnologia(driver, xpath, tecnologia):
     descricao_tecnologia = tecnologias_disponiveis[tecnologia]
 
     try:
-        campo_input = WebDriverWait(driver, 20).until(
-            EC.element_to_be_clickable((By.XPATH, xpath))
-        )
-        campo_input.clear()
+        campo_input = await page.wait_for_selector(f"xpath={xpath}")
+        await campo_input.clear()
         logging.info(f"Preenchendo o campo com o valor: {descricao_tecnologia}")
-        campo_input.send_keys(descricao_tecnologia)
-        campo_input.send_keys(Keys.ENTER)
+        await campo_input.fill(descricao_tecnologia)
+        await campo_input.press("Enter")
         logging.info("Campo preenchido com sucesso.")
         return True
     except Exception:

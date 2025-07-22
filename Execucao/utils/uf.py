@@ -1,18 +1,17 @@
 import logging
-from selenium.webdriver.support.ui import Select
+import asyncio
 
-def selecionar_uf(elemento_uf, uf):
+async def selecionar_uf(elemento_uf, uf):
     """
-    Seleciona a UF no dropdown do Selenium.
+    Seleciona a UF no dropdown do Playwright.
 
     Parâmetros:
-    - elemento_uf: elemento Select do Selenium.
+    - elemento_uf: elemento Playwright.
     - uf (str): Sigla da UF a ser selecionada.
 
     Retorno:
     - True se a UF foi selecionada com sucesso, False caso contrário.
     """
-    select_uf = Select(elemento_uf)
 
     # Lista de ufs disponíveis
     ufs_disponiveis = {
@@ -47,7 +46,7 @@ def selecionar_uf(elemento_uf, uf):
 
     if uf in ufs_disponiveis:
         try:
-            select_uf.select_by_visible_text(uf)
+            await elemento_uf.select_option(label=uf)
             logging.info(f"Selecionando o UF: {uf}")
             return True
         except Exception:

@@ -1,19 +1,18 @@
 import logging
-from selenium.webdriver.support.ui import Select
+import asyncio
 
 
-def selecionar_edificacao(elemento_edificacao, edificacao):
+async def selecionar_edificacao(elemento_edificacao, edificacao):
     """
-    Seleciona o tipo de edificação em um campo dropdown via Selenium.
+    Seleciona o tipo de edificação em um campo dropdown via Playwright.
 
     Parâmetros:
-    - elemento_edificacao: elemento Select do Selenium.
+    - elemento_edificacao: elemento Playwright.
     - edificacao (str): Tipo de edificação a ser selecionado.
 
     Retorno:
     - True se a edificação foi selecionada com sucesso, False caso contrário.
     """
-    select_edificacao = Select(elemento_edificacao)
 
     edificacaos_disponiveis = {
         "Aeroporto": "Aeroporto",
@@ -30,7 +29,7 @@ def selecionar_edificacao(elemento_edificacao, edificacao):
 
     if edificacao in edificacaos_disponiveis:
         try:
-            select_edificacao.select_by_visible_text(edificacao)
+            await elemento_edificacao.select_option(label=edificacao)
             logging.info(f"Selecionando o Edificacao: {edificacao}")
             return True
         except Exception:

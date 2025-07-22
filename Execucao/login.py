@@ -1,93 +1,81 @@
 import logging
-from selenium import webdriver
-from selenium.webdriver.common.by import By
-import time
+import asyncio
 import os
 from Models.resolver_captcha import quebrar_captcha
 from Models.baixar_imagem import baixar_imagem
-from selenium.webdriver.support.ui import WebDriverWait
-from selenium.webdriver.support import expected_conditions as EC
-from selenium.common.exceptions import TimeoutException, NoSuchElementException, WebDriverException
 
-edge_driver_path = 'C:/Users/Hitss/robo_wf_74/Drivers/msedgedriver.exe'
-
-def iniciar_driver(edge_driver_path):
-    """
-    Inicializa o driver do Edge.
-    """
-    try:
-        driver = webdriver.Edge(edge_driver_path)
-        logging.info("Driver Edge iniciado com sucesso.")
-        return driver
-    except Exception:
-        logging.exception(f"Erro ao iniciar o driver Edge")
-        return None
-
-def preencher_captcha_e_enviar(driver, login, senha):
+async def preencher_captcha_e_enviar(page, login, senha):
     """
     Realiza o login no sistema, preenchendo login, senha e captcha.
-    Retorna o driver ou None se falhar no CAPTCHA.
+    Retorna True se login for bem-sucedido, False caso contrário.
     """
     logging.info("Abrindo o navegador e acessando a página de login.")
     try:
-        driver.get('https://secure.embratel.com.br/wfep/NovoLogin.aspx')
-        WebDriverWait(driver, 10).until(EC.presence_of_element_located((By.ID, 'Login1')))
+        await page.goto('https://secure.embratel.com.br/wfep/NovoLogin.aspx')
+        await page.wait_for_selector('#Login1', timeout=10000)
 
-        element_login = driver.find_element(By.ID, 'Login1')
-        element_login.send_keys(login)
+        element_login = await page.wait_for_selector('#Login1')
+        await element_login.fill(login)
 
         logging.info("Login preenchido com sucesso.")
-        time.sleep(2)
+        await asyncio.sleep(2)
         
-        element_senha = driver.find_element(By.ID, 'txtSenha')
-        element_senha.send_keys(senha)
+        element_senha = await page.wait_for_selector('#txtSenha')
+        await element_senha.fill(senha)
         
         logging.info("Senha preenchida com sucesso.")
-        time.sleep(2)
+        await asyncio.sleep(2)
 
-        elemento_img = driver.find_element(By.XPATH, '//img[contains(@src, "CaptchaImage.aspx")]')
-        url_imagem = elemento_img.get_attribute('src')
+        elemento_img = await page.wait_for_selector('xpath=//img[contains(@src, "CaptchaImage.aspx")]')
+        url_imagem = await elemento_img.get_attribute('src')
+        
+        # Verificar se a URL é relativa e converter para absoluta
+        if not url_imagem.startswith('http'):
+            base_url = 'https://secure.embratel.com.br/wfep/'
+            url_imagem = base_url + url_imagem
+            
         caminho_diretorio_images = 'Images'
         caminho_local_imagem = os.path.join(caminho_diretorio_images, "teste")
         baixar_imagem(url_imagem, caminho_local_imagem)
 
         texto_captcha = quebrar_captcha()
-        element_captcha = driver.find_element(By.NAME, 'CaptchaControl1')
-        element_botao_login = driver.find_element(By.NAME, 'btnLogin')
+        element_captcha = await page.wait_for_selector('[name="CaptchaControl1"]')
+        element_botao_login = await page.wait_for_selector('[name="btnLogin"]')
 
         if texto_captcha is not None:
-            element_captcha.send_keys(texto_captcha)
-            element_botao_login.click()
+            await element_captcha.fill(texto_captcha)
+            await element_botao_login.click()
 
             # Verificar se há alerta após o envio
             try:
-                alert = WebDriverWait(driver, 20).until(EC.alert_is_present())
-                alert_text = alert.text
-                logging.warning(f"Alerta detectado: {alert_text}")
-                alert.accept()  # Fechar o alerta
-                logging.info("Erro no CAPTCHA. Encerrando execução como sucesso.")
-                time.sleep(3)
-                driver.quit()
-                return None  # Encerra o fluxo
-            except TimeoutException:
-                logging.info("Nenhum alerta detectado. Tentando acessar a próxima etapa...")
+                # Aguarda por alerta por 20 segundos
+                page.on("dialog", lambda dialog: asyncio.create_task(handle_dialog(dialog)))
+                await page.wait_for_timeout(20000)  # Aguarda 20s para ver se aparece alerta
+                
+                logging.info("Nenhum alerta detectado. Login realizado com sucesso!")
+                await asyncio.sleep(3)
+                return True
+                
+            except Exception as e:
+                logging.warning(f"Possível erro no CAPTCHA: {e}")
+                return False
 
-            logging.info("Login, senha e captcha enviados com sucesso")
-            time.sleep(3)
-            return driver
         else:
             logging.warning("Aviso: Texto do captcha não foi extraído corretamente.")
-            element_botao_login.click()
+            await element_botao_login.click()
             logging.info("Tentativa de login enviada mesmo sem captcha.")
-            driver.quit()
-            return None  # Encerra o fluxo
+            return False
 
-    except NoSuchElementException:
-        logging.error("Elemento não encontrado")
-    except WebDriverException:
-        logging.error("Erro no WebDriver")
-    except Exception:
-        logging.error("Erro inesperado")
+    except Exception as e:
+        logging.error(f"Erro durante o login: {e}")
+        return False
 
-    driver.quit()
-    return None
+async def handle_dialog(dialog):
+    """
+    Manipula alertas/dialogs que aparecem na página
+    """
+    alert_text = dialog.message
+    logging.warning(f"Alerta detectado: {alert_text}")
+    await dialog.accept()  # Fechar o alerta
+    logging.info("Erro no CAPTCHA detectado via alerta.")
+    return False

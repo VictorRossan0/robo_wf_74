@@ -1,15 +1,12 @@
 import logging
-from selenium.webdriver.common.by import By
-from selenium.webdriver.common.keys import Keys
-from selenium.webdriver.support.ui import WebDriverWait
-from selenium.webdriver.support import expected_conditions as EC
+import asyncio
 
-def selecionar_cm(driver, xpath, cm):
+async def selecionar_cm(page, xpath, cm):
     """
-    Seleciona um CM em um campo de formulário via Selenium.
+    Seleciona um CM em um campo de formulário via Playwright.
 
     Parâmetros:
-    - driver: WebDriver do Selenium.
+    - page: Página do Playwright.
     - xpath (str): XPath do campo de CM.
     - cm (str): Código do CM a ser selecionado.
 
@@ -114,13 +111,11 @@ def selecionar_cm(driver, xpath, cm):
     descricao_cm = cms_disponiveis[cm]
 
     try:
-        campo_input = WebDriverWait(driver, 20).until(
-            EC.element_to_be_clickable((By.XPATH, xpath))
-        )
-        campo_input.clear()
+        campo_input = await page.wait_for_selector(f"xpath={xpath}")
+        await campo_input.clear()
         logging.info(f"Preenchendo o campo com o valor: {descricao_cm}")
-        campo_input.send_keys(descricao_cm)
-        campo_input.send_keys(Keys.ENTER)
+        await campo_input.fill(descricao_cm)
+        await campo_input.press("Enter")
         logging.info("Campo preenchido com sucesso.")
         return True
     except Exception:

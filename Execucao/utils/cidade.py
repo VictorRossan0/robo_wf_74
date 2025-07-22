@@ -2,7 +2,7 @@ import json
 import os
 import unicodedata
 import logging
-from selenium.webdriver.support.ui import Select  # Usado para manipular dropdowns no Selenium
+import asyncio
 
 def normalizar_texto(texto):
     """
@@ -48,12 +48,12 @@ def obter_valor_cidade(uf, cidade):
     logging.warning(f"Não foi possível encontrar o valor para a cidade '{cidade}' na UF '{uf}'.")
     return None
 
-def selecionar_cidade(elemento_cidade, uf, cidade):
+async def selecionar_cidade(elemento_cidade, uf, cidade):
     """
-    Seleciona a cidade no elemento dropdown do Selenium, se possível.
+    Seleciona a cidade no elemento dropdown via Playwright.
 
     Parâmetros:
-    - elemento_cidade: elemento Select do Selenium.
+    - elemento_cidade: elemento Playwright.
     - uf (str): Unidade Federativa.
     - cidade (str): Nome da cidade.
     """
@@ -61,8 +61,7 @@ def selecionar_cidade(elemento_cidade, uf, cidade):
 
     if cidade_value:
         try:
-            select_cidade = Select(elemento_cidade)
-            select_cidade.select_by_value(cidade_value)
+            await elemento_cidade.select_option(value=cidade_value)
             logging.info(f"Cidade '{cidade}' selecionada com sucesso.")
         except Exception:
             logging.exception(f"Erro ao selecionar a cidade '{cidade}'")

@@ -1,9 +1,6 @@
 import re
-import time
+import asyncio
 import logging
-from selenium.webdriver.support.ui import WebDriverWait
-from selenium.webdriver.support import expected_conditions as EC
-from selenium.webdriver.common.by import By
 from Execucao.services.espera_gif import espera_elemento_selecionavel, espera_gif_carregamento
 from Execucao.services.tratar_alerta import tratar_alerta
 from Execucao.utils.preenchimento import (
@@ -117,12 +114,12 @@ def separar_conta_subconta(cc):
     return conta, subconta
 
 
-def novo_cliente(driver, razao, cliente, cnpj, cc, endereco, cnl, contato):
+async def novo_cliente(page, razao, cliente, cnpj, cc, endereco, cnl, contato):
     """
     Cadastra um novo cliente no sistema.
 
     Parâmetros:
-    - driver: WebDriver do Selenium.
+    - page: Page do Playwright.
     - razao, cliente, cnpj, cc, endereco, cnl, contato: Dados do cliente.
 
     Retorna:
@@ -141,81 +138,79 @@ def novo_cliente(driver, razao, cliente, cnpj, cc, endereco, cnl, contato):
 
         conta, subconta = separar_conta_subconta(cc)
 
-        button_cliente = driver.find_element(
-            By.XPATH, '//a[contains(text(), "Cliente")]')
+        button_cliente = await page.wait_for_selector('xpath=//a[contains(text(), "Cliente")]')
         if button_cliente:
-            button_cliente.click()
+            await button_cliente.click()
         logging.info("Click em 'Cliente'")
 
-        espera_gif_carregamento(driver)
+        await espera_gif_carregamento(page)
 
-        new_cliente = espera_elemento_selecionavel(
-            '//*[@id="MainContent_btnNovoEndereco"]', driver)
-        new_cliente.click()
+        new_cliente = await espera_elemento_selecionavel(
+            page, 'xpath=//*[@id="MainContent_btnNovoEndereco"]')
+        await new_cliente.click()
         logging.info("Click em 'Novo Cliente'")
 
-        WebDriverWait(driver, 20).until(
-            EC.presence_of_element_located((By.XPATH, '//*[@id="Form1"]')))
+        await page.wait_for_selector('xpath=//*[@id="Form1"]', timeout=20000)
         logging.info("Página de consulta carregada com sucesso")
 
         logging.info('Preenchendo campo Razão Social')
-        preencher_campo_razao(driver, razao)
+        await preencher_campo_razao(page, razao)
 
         logging.info('Preenchendo campo Nome Fantasia')
-        preencher_campo_fantasia(driver, cliente)
+        await preencher_campo_fantasia(page, cliente)
 
         logging.info('Preenchendo campo CNPJ')
-        preencher_campo_cnpj(driver, cnpj)
+        await preencher_campo_cnpj(page, cnpj)
 
-        preencher_logradouro(driver, logradouro)
+        await preencher_logradouro(page, logradouro)
         logging.info('Preenchendo campo Tipo de Logradouro')
 
-        preencher_endereco(driver, endereco_modificado)
+        await preencher_endereco(page, endereco_modificado)
         logging.info('Preenchendo campo Nome do Logradouro')
 
-        preencher_campo_numero(driver, numero)
+        await preencher_campo_numero(page, numero)
         logging.info('Preenchendo campo Numero')
 
-        preencher_campo_complemento(driver, complemento)
+        await preencher_campo_complemento(page, complemento)
         logging.info('Preenchendo campo Complemento')
 
-        preencher_edificacao(driver, "Prédio")
+        await preencher_edificacao(page, "Prédio")
         logging.info('Preenchendo campo Edificação')
 
-        preencher_campo_bairro(driver, bairro)
+        await preencher_campo_bairro(page, bairro)
         logging.info('Preenchendo campo Bairro')
 
-        preencher_campo_cep(driver, cep)
+        await preencher_campo_cep(page, cep)
         logging.info('Preenchendo campo CEP')
 
-        preencher_uf(driver, uf)
+        await preencher_uf(page, uf)
         logging.info('Preenchendo campo UF')
 
-        espera_gif_carregamento(driver)
+        await espera_gif_carregamento(page)
 
-        preencher_cidade(driver, uf, cidade)
+        await preencher_cidade(page, uf, cidade)
         logging.info('Preenchendo campo Cidade')
 
-        preencher_campo_cnl(driver, cnl)
+        await preencher_campo_cnl(page, cnl)
         logging.info('Preenchendo campo CNL')
 
-        preencher_campo_contato(driver, "X")
+        await preencher_campo_contato(page, "X")
         logging.info('Preenchendo campo Nome Contato')
 
-        preencher_campo_tel_cel(driver, contato)
+        await preencher_campo_tel_cel(page, contato)
         logging.info('Preenchendo campo Telefone/Celular')
 
-        preencher_campo_conta(driver, conta)
+        await preencher_campo_conta(page, conta)
         logging.info('Preenchendo campo Conta Corrente')
 
-        preencher_campo_subconta(driver, subconta)
+        await preencher_campo_subconta(page, subconta)
         logging.info('Preenchendo campo SubConta')
 
-        clicar_salvar_cliente(driver)
+        await clicar_salvar_cliente(page)
         logging.info('Clicou em Salvar Cliente')
 
-        tratar_alerta(driver)
-        espera_gif_carregamento(driver)
+        await tratar_alerta(page)
+        await espera_gif_carregamento(page)
         logging.info('Cliente cadastrado com sucesso.')
         return True
 

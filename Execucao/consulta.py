@@ -1,11 +1,7 @@
 import logging
 from pprint import pprint
-import time
+import asyncio
 from datetime import datetime
-from selenium.webdriver.support.ui import WebDriverWait
-from selenium.webdriver.support import expected_conditions as EC
-from selenium.webdriver.common.by import By
-from selenium.common.exceptions import UnexpectedAlertPresentException
 from Execucao.executar_ativacao import executar_ativacao_completa
 from Execucao.novo_cliente import novo_cliente
 from Execucao.services.tratar_alerta import tratar_alerta
@@ -18,7 +14,7 @@ from Config.config import atualizar_observacao, obter_dados
 from data.regionais.regionais import obter_regional
 
 
-def processar_linha(driver, linha):
+async def processar_linha(page, linha):
     """
     Processa uma linha de dados do banco, realizando as validações e execuções necessárias.
     """
@@ -115,32 +111,29 @@ def processar_linha(driver, linha):
 
     logging.info(f"ID {id}: Iniciando consulta")
     try:
-        start_time = time.time()
-        remover_overlay_js(driver)
+        start_time = asyncio.get_event_loop().time()
+        await remover_overlay_js(page)
 
-        elemento_consulta = espera_elemento_selecionavel(
-            '//*[@id="NavigationMenu"]/ul/li[5]/a', driver)
-        time.sleep(5)
+        elemento_consulta = await espera_elemento_selecionavel(page, 'xpath=//*[@id="NavigationMenu"]/ul/li[5]/a')
+        await asyncio.sleep(5)
         if elemento_consulta:
-            elemento_consulta.click()
+            await elemento_consulta.click()
             logging.info(f"ID {id}: Click em Consulta")
         else:
             logging.error(f"Elemento consulta não encontrado ({id}).")
 
-        WebDriverWait(driver, 20).until(
-            EC.presence_of_element_located((By.XPATH, '//*[@id="Form1"]')))
+        await page.wait_for_selector('xpath=//*[@id="Form1"]', timeout=20000)
         logging.info(f"ID {id}: Página de consulta carregada com sucesso")
 
-        elemento_regional = espera_elemento_selecionavel(
-            '//*[@id="MainContent_ddlRegional"]', driver)
+        elemento_regional = await espera_elemento_selecionavel(page, 'xpath=//*[@id="MainContent_ddlRegional"]')
 
         if elemento_regional:
-            elemento_regional.click()
+            await elemento_regional.click()
             logging.info(f"ID {id}: Click em 'Regional'")
-            espera_gif_carregamento(driver)
+            await espera_gif_carregamento(page)
             regional_obtida = obter_regional(regional)
             if regional_obtida:
-                selecionar_regional(elemento_regional, regional_obtida)
+                await selecionar_regional(elemento_regional, regional_obtida)
             else:
                 logging.error(
                     f"ID {id}: Regional não foi determinada corretamente.")
@@ -154,8 +147,8 @@ def processar_linha(driver, linha):
             atualizar_observacao(id, novaobs)
             return
 
-        espera_gif_carregamento(driver)
-        pesquisa_ok = preencher_pesquisa(driver, cod_cir)
+        await espera_gif_carregamento(page)
+        pesquisa_ok = await preencher_pesquisa(page, cod_cir)
         if not pesquisa_ok:
             logging.error(f"ID {id}: Erro durante a execução da pesquisa")
             novaobs = "Erro durante a execução da pesquisa"
@@ -165,9 +158,9 @@ def processar_linha(driver, linha):
         try:
             consulta = ''
             try:
-                imagem_nenhum_resultado = driver.find_elements(
-                    By.XPATH,
-                    '//*[@id="MainContent_grdResultadoPesquisa"]//td[contains(text(), "Nenhum resultado encontrado")]'
+                # Verifica se existe a mensagem "Nenhum resultado encontrado"
+                imagem_nenhum_resultado = await page.query_selector_all(
+                    'xpath=//*[@id="MainContent_grdResultadoPesquisa"]//td[contains(text(), "Nenhum resultado encontrado")]'
                 )
                 if imagem_nenhum_resultado:
                     consulta = "nenhum resultado encontrado"
@@ -184,8 +177,8 @@ def processar_linha(driver, linha):
             if 'nenhum' in consulta.lower():
                 logging.info(f"ID {id}: Início novo projeto")
                 aberturaNovoProjeto = True
-                remover_overlay_js(driver)
-                novo_cliente(driver,
+                await remover_overlay_js(page)
+                await novo_cliente(page,
                              razao=razao,
                              cliente=cliente,
                              cnpj=cnpj,
@@ -193,47 +186,46 @@ def processar_linha(driver, linha):
                              endereco=endereco,
                              cnl=cnl,
                              contato=contato)
-                novo_projeto_botao = driver.find_element(
-                    By.XPATH, '//a[contains(text(), "Novo Projeto")]')
+                
+                novo_projeto_botao = await page.query_selector('xpath=//a[contains(text(), "Novo Projeto")]')
 
                 if novo_projeto_botao:
-                    remover_overlay_js(driver)
-                    novo_projeto_botao.click()
-                    espera_gif_carregamento(driver)
-                    regional_select_element = espera_elemento_selecionavel(
-                        '//*[@id="MainContent_cboRegional"]', driver)
-                    regional_select_element.click()
+                    await remover_overlay_js(page)
+                    await novo_projeto_botao.click()
+                    await espera_gif_carregamento(page)
+                    regional_select_element = await espera_elemento_selecionavel(
+                        page, 'xpath=//*[@id="MainContent_cboRegional"]')
+                    await regional_select_element.click()
                     regional_obtida = obter_regional(regional)
-                    selecionar_regional(regional_select_element,
-                                        regional_obtida)
+                    await selecionar_regional(regional_select_element, regional_obtida)
                     logging.info(f"ID {id}: Click em 'Regional'")
-                    espera_gif_carregamento(driver)
-                    projeto_modelo_select = espera_elemento_selecionavel(
-                        '//*[@id="MainContent_cboProjetoModelo"]', driver)
-                    projeto_modelo_select.click()
+                    await espera_gif_carregamento(page)
+                    projeto_modelo_select = await espera_elemento_selecionavel(
+                        page, 'xpath=//*[@id="MainContent_cboProjetoModelo"]')
+                    await projeto_modelo_select.click()
                     logging.info(f"ID {id}: Click em 'Projeto Modelo'")
-                    espera_gif_carregamento(driver)
-                    option_executar_mux = projeto_modelo_select.find_element(
-                        By.XPATH,
-                        './/option[contains(text(), "Executar Mux e Ativar Serviço")]'
+                    await espera_gif_carregamento(page)
+                    
+                    option_executar_mux = await page.query_selector(
+                        'xpath=//*[@id="MainContent_cboProjetoModelo"]//option[contains(text(), "Executar Mux e Ativar Serviço")]'
                     )
-                    option_executar_mux.click()
+                    await option_executar_mux.click()
                     logging.info(
                         f"ID {id}: Click em 'Executar Mux e Ativar Serviço'")
-                    espera_gif_carregamento(driver)
-                    botao_criar = espera_elemento_selecionavel(
-                        '//*[@id="MainContent_btnSalvar"]', driver)
-                    botao_criar.click()
-                    tratar_alerta(driver)
+                    await espera_gif_carregamento(page)
+                    botao_criar = await espera_elemento_selecionavel(
+                        page, 'xpath=//*[@id="MainContent_btnSalvar"]')
+                    await botao_criar.click()
+                    await tratar_alerta(page)
                     logging.info(f"ID {id}: Novo projeto salvo com sucesso")
-                    espera_gif_carregamento(driver)
+                    await espera_gif_carregamento(page)
                 else:
-                    regional_element = espera_elemento_selecionavel(
-                        '//*[@id="MainContent_grdResultadoPesquisa"]/tbody/tr[2]/td[1]',
-                        driver)
+                    regional_element = await page.query_selector_all(
+                        'xpath=//*[@id="MainContent_grdResultadoPesquisa"]/tbody/tr[2]/td[1]'
+                    )
                     if regional_element:
-                        regional_element[0].click()
-                        espera_gif_carregamento(driver)
+                        await regional_element[0].click()
+                        await espera_gif_carregamento(page)
                         logging.info(
                             f"ID {id}: Elemento encontrado na tabela de regionais"
                         )
@@ -246,22 +238,22 @@ def processar_linha(driver, linha):
                     f"ID {id}: Projeto já existe, prosseguindo com a execução."
                 )
 
-            regional_element = driver.find_elements(
-                By.XPATH,
-                '//*[@id="MainContent_grdResultadoPesquisa"]/tbody/tr[2]/td[1]'
+            # Verifica se existe linha de resultado para clicar
+            regional_element = await page.query_selector_all(
+                'xpath=//*[@id="MainContent_grdResultadoPesquisa"]/tbody/tr[2]/td[1]'
             )
             if regional_element:
-                regional_element[0].click()
-                espera_gif_carregamento(driver)
+                await regional_element[0].click()
+                await espera_gif_carregamento(page)
                 logging.info(
                     f"ID {id}: Elemento encontrado na tabela de regionais")
             else:
                 logging.error(
                     f"ID {id}: Elemento não encontrado na tabela de regionais")
 
-            remover_overlay_js(driver)
+            await remover_overlay_js(page)
 
-            executar_ativacao_completa(driver,
+            await executar_ativacao_completa(page,
                                        aberturaNovoProjeto=aberturaNovoProjeto,
                                        id=id,
                                        cod_cir=cod_cir,
@@ -288,40 +280,35 @@ def processar_linha(driver, linha):
                                        ots='',
                                        priorizacao='')
 
-        except UnexpectedAlertPresentException:
-            tratar_alerta(driver)
+        except Exception as e:
+            logging.warning(f"ID {id}: Erro detectado: {e}")
+            await tratar_alerta(page)
             novaobs = "Alerta inesperado detectado"
             atualizar_observacao(id, novaobs)
             return
-        except Exception:
-            novaobs = f"Erro na execução"
-            atualizar_observacao(id, novaobs)
-            logging.exception(f"ID {id}: Erro na execução da consulta interna")
-            return
 
-        end_time = time.time()
+        end_time = asyncio.get_event_loop().time()
         execution_time = end_time - start_time
         logging.info(
             f"ID {id}: Tempo de execução da abertura do WF para o dado {cod_cir_ponta}: {execution_time:.2f} segundos"
         )
-    except UnexpectedAlertPresentException:
-        logging.warning(
-            f"ID {id}: Alerta inesperado detectado. Tratando o alerta.")
+    except Exception as e:
+        logging.warning(f"ID {id}: Alerta inesperado detectado: {e}")
         novaobs = 'Alerta não previsto'
         atualizar_observacao(id, novaobs)
-        tratar_alerta(driver)
+        await tratar_alerta(page)
     except Exception:
         logging.exception(f"ID {id}: Erro durante a execução da consulta")
         novaobs = 'Alerta não previsto'
         atualizar_observacao(id, novaobs)
 
 
-def fazer_consulta(driver):
+async def fazer_consulta(page):
     """
-    Executa a consulta e processamento dos dados do banco, interagindo com o sistema via Selenium.
+    Executa a consulta e processamento dos dados do banco, interagindo com o sistema via Playwright.
 
     Parâmetros:
-    - driver: WebDriver do Selenium já autenticado e pronto para uso.
+    - page: Page do Playwright já autenticado e pronto para uso.
 
     Retorno:
     - None. Atualiza observações no banco conforme o processamento.
@@ -332,11 +319,11 @@ def fazer_consulta(driver):
 
     for linha in dados:
         try:
-            processar_linha(driver, linha)
+            await processar_linha(page, linha)
         except Exception:
             logging.exception(f"Erro ao processar linha ID {linha.get('id')}")
             atualizar_observacao(linha.get('id'), "Alerta não previsto")
             continue
 
-    time.sleep(3)
+    await asyncio.sleep(3)
     logging.info("Consulta concluída")

@@ -1,18 +1,17 @@
 import logging
-from selenium.webdriver.support.ui import Select
+import asyncio
 
-def selecionar_logradouro(elemento_logradouro, logradouro):
+async def selecionar_logradouro(elemento_logradouro, logradouro):
     """
-    Seleciona o tipo de logradouro em um campo dropdown via Selenium.
+    Seleciona o tipo de logradouro em um campo dropdown via Playwright.
 
     Parâmetros:
-    - elemento_logradouro: elemento Select do Selenium.
+    - elemento_logradouro: elemento Playwright.
     - logradouro (str): Tipo de logradouro a ser selecionado.
 
     Retorno:
     - True se o logradouro foi selecionado com sucesso, False caso contrário.
     """
-    select_logradouro = Select(elemento_logradouro)
 
     # Lista de logradouros disponíveis
     logradouros_disponiveis = {
@@ -79,7 +78,7 @@ def selecionar_logradouro(elemento_logradouro, logradouro):
     
     if logradouro_formatado in logradouros_disponiveis.values():
         try:
-            select_logradouro.select_by_visible_text(logradouro_formatado)
+            await elemento_logradouro.select_option(label=logradouro_formatado)
             logging.info(f"Selecionando o Logradouro: {logradouro_formatado}")
             return True
         except Exception:
