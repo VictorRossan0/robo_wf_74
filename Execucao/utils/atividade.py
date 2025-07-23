@@ -66,7 +66,7 @@ async def selecionar_atividade(page, xpath, atividade):
     descricao_atividade = atividades_disponiveis[atividade]
 
     try:
-        campo_input = await page.wait_for_selector(f'xpath={xpath}', state='visible', timeout=20000)
+        campo_input = await page.wait_for_selector(f'{xpath}', state='visible', timeout=20000)
         await campo_input.fill("")
         logging.info(f"Preenchendo o campo com o valor: {descricao_atividade}")
         await campo_input.fill(descricao_atividade)

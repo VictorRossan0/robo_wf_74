@@ -54,6 +54,7 @@ class TestConversaoSeleniumPlaywright:
             assert "Select(" not in module_source
 
     @pytest.mark.playwright
+    @pytest.mark.asyncio
     async def test_mock_page_funcionando(self):
         """Testa se podemos criar mocks de página do Playwright"""
         # Mock de uma página do Playwright
@@ -67,14 +68,15 @@ class TestConversaoSeleniumPlaywright:
         mock_element.press.return_value = None
         
         # Testar se o mock funciona
-        element = await mock_page.wait_for_selector("xpath=//select")
+        element = await mock_page.wait_for_selector("//select")
         await element.select_option(value="test")
         
         # Verificar se as chamadas foram feitas
-        mock_page.wait_for_selector.assert_called_once_with("xpath=//select")
+        mock_page.wait_for_selector.assert_called_once_with("//select")
         mock_element.select_option.assert_called_once_with(value="test")
 
     @pytest.mark.integration
+    @pytest.mark.asyncio
     async def test_playwright_browser_launch(self):
         """Testa se conseguimos lançar um navegador Playwright"""
         async with async_playwright() as p:
@@ -92,8 +94,9 @@ class TestConversaoSeleniumPlaywright:
             assert title == ""  # Páginas data: não têm título
 
     @pytest.mark.selenium_converted
+    @pytest.mark.asyncio
     async def test_xpath_prefixo_adicionado(self):
-        """Verifica se XPaths têm o prefixo xpath= conforme necessário no Playwright"""
+        """Verifica se XPaths têm o prefixo  conforme necessário no Playwright"""
         from Execucao.utils.pesquisa import preencher_pesquisa
         
         # Mock da página
@@ -102,7 +105,7 @@ class TestConversaoSeleniumPlaywright:
         
         # Configurar mocks para espera de elementos
         async def mock_espera_elemento(xpath, page):
-            if xpath.startswith('xpath='):
+            if xpath.startswith(''):
                 return mock_element
             return None
         
@@ -119,8 +122,8 @@ class TestConversaoSeleniumPlaywright:
             assert True
         except Exception as e:
             # Verificar se o erro é relacionado a XPath sem prefixo
-            if "xpath=" in str(e):
-                pytest.fail("XPath sem prefixo xpath= encontrado")
+            if "" in str(e):
+                pytest.fail("XPath sem prefixo  encontrado")
         finally:
             # Restaurar função original
             espera_gif.espera_elemento_selecionavel = original_espera

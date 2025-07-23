@@ -2,6 +2,7 @@
 Testes para as funções utilitárias convertidas do Selenium para Playwright
 """
 import pytest
+import pytest_asyncio
 from playwright.async_api import async_playwright
 from Execucao.utils.uf import selecionar_uf
 from Execucao.utils.cidade import selecionar_cidade
@@ -11,7 +12,7 @@ from Execucao.utils.velocidade import processar_velocidade, selecionar_velocidad
 class TestUtilidadesPlaywright:
     """Testes para funções utilitárias convertidas para Playwright"""
     
-    @pytest.fixture
+    @pytest_asyncio.fixture
     async def browser_context(self):
         """Fixture para criar contexto do navegador"""
         async with async_playwright() as p:
@@ -24,6 +25,7 @@ class TestUtilidadesPlaywright:
 
     @pytest.mark.playwright
     @pytest.mark.selenium_converted
+    @pytest.mark.asyncio
     async def test_selecionar_uf_valida(self, browser_context):
         """Testa seleção de UF válida"""
         page = browser_context
@@ -51,6 +53,7 @@ class TestUtilidadesPlaywright:
 
     @pytest.mark.playwright 
     @pytest.mark.selenium_converted
+    @pytest.mark.asyncio
     async def test_selecionar_uf_invalida(self, browser_context):
         """Testa seleção de UF inválida"""
         page = browser_context
@@ -87,6 +90,7 @@ class TestUtilidadesPlaywright:
 
     @pytest.mark.playwright
     @pytest.mark.selenium_converted
+    @pytest.mark.asyncio
     async def test_selecionar_velocidade(self, browser_context):
         """Testa seleção de velocidade"""
         page = browser_context

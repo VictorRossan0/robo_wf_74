@@ -44,7 +44,7 @@ async def espera_elemento_selecionavel(page: Page, xpath: str, timeout: int = 60
     """
     try:
         # Aguarda o elemento estar visível e habilitado (clicável)
-        elemento = await page.wait_for_selector(f'xpath={xpath}', state='visible', timeout=timeout * 1000)
+        elemento = await page.wait_for_selector(f'{xpath}', state='visible', timeout=timeout * 1000)
         
         # Verifica se o elemento está habilitado
         if elemento and await elemento.is_enabled():

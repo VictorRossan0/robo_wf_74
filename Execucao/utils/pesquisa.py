@@ -12,9 +12,9 @@ async def preencher_pesquisa(page, cod_cir):
     - cod_cir (str): Código CIR a ser pesquisado.
     """
     elemento_pesquisar = await espera_elemento_selecionavel(
-        'xpath=//*[@id="MainContent_ddlCampoPesquisa_0"]', page)
+        page, '//*[@id="MainContent_ddlCampoPesquisa_0"]')
     if elemento_pesquisar is None:
-        logging.error("Erro ao esperar elemento selecionável (xpath=//*[@id=\"MainContent_ddlCampoPesquisa_0\"])")
+        logging.error("Erro ao esperar elemento selecionável (//*[@id=\"MainContent_ddlCampoPesquisa_0\"])")
         return False
 
     await elemento_pesquisar.click()
@@ -26,21 +26,21 @@ async def preencher_pesquisa(page, cod_cir):
     await espera_gif_carregamento(page)
 
     elemento_input = await espera_elemento_selecionavel(
-        'xpath=//*[@id="MainContent_txtValor_0"]', page)
+        page, '//*[@id="MainContent_txtValor_0"]')
     if elemento_input is None:
-        logging.error("Erro ao esperar elemento selecionável (xpath=//*[@id=\"MainContent_txtValor_0\"])")
+        logging.error("Erro ao esperar elemento selecionável (//*[@id=\"MainContent_txtValor_0\"])")
         return False
 
     await elemento_input.click()
     logging.info("Click em 'Input'")
 
-    await elemento_input.clear()
+    await elemento_input.fill("")  # Limpar campo
     await elemento_input.fill(str(cod_cir))
 
     pesquisar = await espera_elemento_selecionavel(
-        'xpath=//*[@id="MainContent_btnPesquisarBS"]', page)
+        page, '//*[@id="MainContent_btnPesquisarBS"]')
     if pesquisar is None:
-        logging.error("Erro ao esperar elemento selecionável (xpath=//*[@id=\"MainContent_btnPesquisarBS\"])")
+        logging.error("Erro ao esperar elemento selecionável (//*[@id=\"MainContent_btnPesquisarBS\"])")
         return False
 
     await pesquisar.click()

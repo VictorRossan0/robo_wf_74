@@ -116,7 +116,8 @@ def separar_conta_subconta(cc):
 
 async def novo_cliente(page, razao, cliente, cnpj, cc, endereco, cnl, contato):
     """
-    Cadastra um novo cliente no sistema.
+    Preenche os dados de um novo cliente no sistema.
+    Assume que já está na página correta de cadastro de cliente.
 
     Parâmetros:
     - page: Page do Playwright.
@@ -138,21 +139,49 @@ async def novo_cliente(page, razao, cliente, cnpj, cc, endereco, cnl, contato):
 
         conta, subconta = separar_conta_subconta(cc)
 
-        button_cliente = await page.wait_for_selector('xpath=//a[contains(text(), "Cliente")]')
-        if button_cliente:
-            await button_cliente.click()
-        logging.info("Click em 'Cliente'")
+        # 3º Passo: Clicar no botão "Novo Cliente"
+        try:
+            # Aguardar a página estar carregada após o clique em "Cliente"
+            await page.wait_for_load_state('networkidle', timeout=15000)
+            await asyncio.sleep(2)
+            
+            # Múltiplos seletores para encontrar o botão "Novo Cliente"
+            seletores_novo_cliente = [
+                '//*[@id="MainContent_btnNovoEndereco"]',  # Seletor ID correto
+                '//input[@name="ctl00$MainContent$btnNovoEndereco"]',  # Seletor por name
+                '//input[@value="Novo Cliente"]',  # Seletor por value
+                '/html/body/form/div[3]/div[2]/div[1]/table/tbody/tr[10]/td/input[2]',  # XPath absoluto
+                '//input[@type="submit"][contains(@value, "Novo Cliente")]'  # Seletor por tipo e valor
+            ]
+            
+            novo_cliente_botao = None
+            for seletor in seletores_novo_cliente:
+                try:
+                    novo_cliente_botao = await page.wait_for_selector(seletor, timeout=10000)
+                    if novo_cliente_botao:
+                        logging.info(f"Botão 'Novo Cliente' encontrado com seletor: {seletor}")
+                        break
+                except Exception as e:
+                    logging.debug(f"Seletor {seletor} para Novo Cliente falhou: {e}")
+                    continue
+            
+            if novo_cliente_botao:
+                await novo_cliente_botao.click()
+                logging.info("Click em 'Novo Cliente'")
+                await espera_gif_carregamento(page)
+                
+                # Aguardar a página de cadastro carregar
+                await page.wait_for_selector('//*[@id="Form1"]', timeout=20000)
+                logging.info("Página de cadastro de cliente carregada")
+            else:
+                logging.error("Botão 'Novo Cliente' não encontrado")
+                return False
+                
+        except Exception as e:
+            logging.error(f"Erro ao clicar no botão 'Novo Cliente': {e}")
+            return False
 
-        await espera_gif_carregamento(page)
-
-        new_cliente = await espera_elemento_selecionavel(
-            page, 'xpath=//*[@id="MainContent_btnNovoEndereco"]')
-        await new_cliente.click()
-        logging.info("Click em 'Novo Cliente'")
-
-        await page.wait_for_selector('xpath=//*[@id="Form1"]', timeout=20000)
-        logging.info("Página de consulta carregada com sucesso")
-
+        # 4º Passo: Preencher todos os campos
         logging.info('Preenchendo campo Razão Social')
         await preencher_campo_razao(page, razao)
 

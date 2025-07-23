@@ -45,18 +45,18 @@ async def abrir_ativacao(page, aberturaNovoProjeto, cursor, conexao, id, cir, po
         if aberturaNovoProjeto:
             logging.info('Buscando o botão Executar Mux para novos projetos...')
             try:
-                botao_executar_mux_novo = await page.wait_for_selector('xpath=//a[contains(text(), "Executar Mux e Ativar Serviço")]', timeout=20000)
+                botao_executar_mux_novo = await page.wait_for_selector('//a[contains(text(), "Executar Mux e Ativar Serviço")]', timeout=20000)
                 if botao_executar_mux_novo:
                     logging.info("Botão 'Executar Mux' novo encontrado.")
                     await botao_executar_mux_novo.hover()
                     logging.info("Mouse movido sobre o botão 'Executar Mux e Ativar Serviço'.")
                     await asyncio.sleep(2)
-                    pre_ativacao_novo = await page.wait_for_selector('xpath=//a[contains(text(), "Pré-Ativação")]', timeout=20000)
+                    pre_ativacao_novo = await page.wait_for_selector('//a[contains(text(), "Pré-Ativação")]', timeout=20000)
                     await pre_ativacao_novo.hover()
                     logging.info("Mouse movido sobre o botão 'Pré-Ativação'.")
                     await asyncio.sleep(2)
                     try:
-                        ativacao_element = await page.wait_for_selector('xpath=/html/body/form/div[3]/div[4]/div/table/tbody/tr/td[1]/div[1]/ul/li/ul/li[2]/ul/li/a/table/tbody/tr/td[2]/a', state='visible', timeout=20000)
+                        ativacao_element = await page.wait_for_selector('div[3]/div[4]/div/table/tbody/tr/td[1]/div[1]/ul/li/ul/li[2]/ul/li/a/table/tbody/tr/td[2]/a', state='visible', timeout=20000)
                         await ativacao_element.click()
                         logging.info("Clicou na opção 'Ativação'.")
                     except Exception:
@@ -84,13 +84,13 @@ async def abrir_ativacao(page, aberturaNovoProjeto, cursor, conexao, id, cir, po
     # Validação se está aberto ou não
     try:
         # Aguarda até que o status do projeto esteja visível
-        status_element = await page.wait_for_selector('xpath=//*[@id="MainContent_pnlCampos"]/span[2]', timeout=20000)
+        status_element = await page.wait_for_selector('//*[@id="MainContent_pnlCampos"]/span[2]', timeout=20000)
         
         validacaoPreAtivacao = await status_element.text_content()  # Obtém o texto do status
         logging.info(f"Status do projeto: {validacaoPreAtivacao}")
         
         # Obtém informações adicionais sobre o projeto
-        dados_element = await page.wait_for_selector('xpath=//*[@id="MainContent_pnlCampos"]/span[1]', timeout=20000)
+        dados_element = await page.wait_for_selector('//*[@id="MainContent_pnlCampos"]/span[1]', timeout=20000)
         
         numero_projeto = await dados_element.text_content()
         logging.info("Dados do Projeto", numero_projeto)
@@ -119,40 +119,40 @@ async def abrir_ativacao(page, aberturaNovoProjeto, cursor, conexao, id, cir, po
             logging.info("Replicar a ficha, pois o status é diferente de 'aberto' ou 'agendamento'.")
 
             # Esperar pelo botão de replicar
-            botao_replicar = await page.wait_for_selector('xpath=//*[@id="MainContent_imgReplicar"]', timeout=20000)
+            botao_replicar = await page.wait_for_selector('//*[@id="MainContent_imgReplicar"]', timeout=20000)
             await botao_replicar.click()  # Clica no botão de replicar
             logging.info("Botão de replicar clicado.")
 
             # Aguardar até que o novo item replicado apareça
-            botao_replicar_atributes = await page.wait_for_selector('xpath=//*[@id="MainContent_chkReplicarDados"]', timeout=20000)
+            botao_replicar_atributes = await page.wait_for_selector('//*[@id="MainContent_chkReplicarDados"]', timeout=20000)
             await botao_replicar_atributes.click()  # Clica para replicar atributos
             logging.info("Botão de replicar atributos clicado.")
             
             # Esperar até que o botão "OK" de replicar item esteja visível e clicável
-            botao_ok_replicar_item = await page.wait_for_selector('xpath=//*[@id="MainContent_btnOKReplicarItem"]', state='visible', timeout=20000)
+            botao_ok_replicar_item = await page.wait_for_selector('//*[@id="MainContent_btnOKReplicarItem"]', state='visible', timeout=20000)
             await botao_ok_replicar_item.click()  # Clica no botão 'OK' para confirmar a replicação
             logging.info("Botão 'OK' de Replicar Item clicado.")
 
             # Esperar até que o botão "OK" esteja visível e clicável
-            botao_ok = await page.wait_for_selector('xpath=//span[text()="OK"]/parent::button', state='visible', timeout=20000)
+            botao_ok = await page.wait_for_selector('//span[text()="OK"]/parent::button', state='visible', timeout=20000)
             await botao_ok.click()  # Clica no botão 'OK' para confirmar a ação
             logging.info("Botão 'OK' clicado.")
 
             # Entrando na ativação replicada
             logging.info('Começo de entrada da ativação nova')
-            botao_executar_mux = await page.wait_for_selector('xpath=//a[contains(text(), "Executar Mux e Ativar Serviço")]', state='visible', timeout=20000)
+            botao_executar_mux = await page.wait_for_selector('//a[contains(text(), "Executar Mux e Ativar Serviço")]', state='visible', timeout=20000)
             await botao_executar_mux.hover()  # Move o mouse para o botão de ativação
             logging.info('Está entrando na ativação replicada!')
             
             await asyncio.sleep(2)
 
             # Acessa a pré-ativação
-            pre_ativacao_novo = await page.wait_for_selector('xpath=//a[contains(text(), "Pré-Ativação")]', timeout=20000)
+            pre_ativacao_novo = await page.wait_for_selector('//a[contains(text(), "Pré-Ativação")]', timeout=20000)
             await pre_ativacao_novo.hover()  # Move o mouse para a pré-ativação
             logging.info("Mouse movido sobre o botão 'Pré-Ativação'.")
 
             # Localizar e clicar no último ativação amarela
-            lista_ativacao = await page.query_selector_all('xpath=//a[contains(text(), "Ativação")]')
+            lista_ativacao = await page.query_selector_all('//a[contains(text(), "Ativação")]')
             
             if lista_ativacao:
                 ultima_pre_ativacao = lista_ativacao[-1]  # Seleciona a última ativação encontrada

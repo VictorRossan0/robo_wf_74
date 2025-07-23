@@ -59,9 +59,15 @@ async def processar_linha(page, linha):
         atualizar_observacao(id, novaobs)
         return
 
-    # Se tecnologia vier como None ou vazio, define como 'ACESSO CLIENTE'
+    if tecnologia == "ACESSO CLIENTE":
+        tecnologia = '3G/4G'
+    
+    if tecnologia == "ACESSO TERCEIROS":
+        tecnologia = 'ACESSO TERCEIRO'
+
+    # Se tecnologia vier como None ou vazio, define como '3G/4G'
     if not tecnologia:
-        tecnologia = 'ACESSO CLIENTE'
+        tecnologia = '3G/4G'
 
     if tecnologia == 'BL TERCEIRO':
         tecnologia = 'ACESSO TERCEIROS'
@@ -69,7 +75,7 @@ async def processar_linha(page, linha):
         tecnologia = 'BLC'
 
     if cliente == 'AEC CENTRO' and not tecnologia:
-        tecnologia = 'ACESSO CLIENTE'
+        tecnologia = '3G/4G'
 
     # Condição para verificar se algum dado está faltando
     if (not designacao or not solid or not oe or not modalidade or not razao
@@ -112,20 +118,129 @@ async def processar_linha(page, linha):
     logging.info(f"ID {id}: Iniciando consulta")
     try:
         start_time = asyncio.get_event_loop().time()
+
+        # Aguardar carregamento completo da página antes de qualquer interação
+        await page.wait_for_load_state('networkidle', timeout=30000)
+        await asyncio.sleep(2)
+
+        # Remover possíveis overlays JavaScript
         await remover_overlay_js(page)
 
-        elemento_consulta = await espera_elemento_selecionavel(page, 'xpath=//*[@id="NavigationMenu"]/ul/li[5]/a')
-        await asyncio.sleep(5)
+        # Aguardar jQuery carregar (comum em sistemas antigos)
+        await page.wait_for_function("typeof jQuery !== 'undefined'",
+                                     timeout=10000)
+        await asyncio.sleep(1)
+
+        # Aguardar controles ASP.NET e jQuery serem inicializados
+        try:
+            await page.wait_for_function("""
+                () => {
+                    // Verificar se jQuery está carregado e pronto
+                    if (typeof $ !== 'undefined' && $.isReady) {
+                        // Verificar se os menus estão inicializados
+                        const menu = document.getElementById('NavigationMenu');
+                        if (menu) {
+                            // Para ASP.NET, aguardar controles serem inicializados
+                            const links = menu.querySelectorAll('a[href*="consulta"]');
+                            return links.length > 0;
+                        }
+                    }
+                    return false;
+                }
+            """,
+                                         timeout=20000)
+            logging.info(
+                f"ID {id}: jQuery e controles de menu carregados com sucesso")
+        except Exception as e:
+            logging.warning(f"ID {id}: Timeout aguardando jQuery/menu: {e}")
+
+        # Aguardar um pouco mais para estabilizar
+        await asyncio.sleep(2)
+
+        # Seletores otimizados para aplicações ASP.NET antigas
+        elemento_consulta = None
+        seletores_consulta = [
+            # Seletor específico para o link de consulta
+            '//a[@href="/wfep/relatorios/consulta/default.aspx"]',
+            # Seletor por texto exato (mais confiável em sistemas antigos)
+            '//a[normalize-space(text())="Consulta"]',
+            # Seletor original como fallback
+            '//*[@id="NavigationMenu"]/ul/li[5]/a',
+            # Seletor por href parcial
+            '//a[contains(@href, "consulta/default.aspx")]',
+            # Seletor mais específico com classe CSS
+            '//a[@class="popout level1 static"][contains(@href, "consulta")]',
+            # Seletor CSS alternativo
+            '#NavigationMenu a[href*="consulta"]',
+            # Seletor por texto simples
+            'text=Consulta'
+        ]
+
+        for seletor in seletores_consulta:
+            try:
+                # Aguardar elemento aparecer antes de tentar interagir
+                await page.wait_for_selector(seletor,
+                                             timeout=15000,
+                                             state='visible')
+                elemento_consulta = await espera_elemento_selecionavel(
+                    page, seletor)
+                if elemento_consulta:
+                    logging.info(
+                        f"ID {id}: Elemento consulta encontrado com seletor: {seletor}"
+                    )
+                    break
+            except Exception as e:
+                logging.warning(f"ID {id}: Seletor {seletor} falhou: {e}")
+                continue
+
+        if not elemento_consulta:
+            logging.error(
+                f"ID {id}: Nenhum seletor de consulta funcionou. Verificando elementos disponíveis..."
+            )
+            # Debug: listar links disponíveis
+            try:
+                links = await page.query_selector_all('a')
+                for i, link in enumerate(
+                        links[:10]):  # Mostrar apenas os primeiros 10
+                    href = await link.get_attribute('href')
+                    text = await link.text_content()
+                    logging.info(
+                        f"ID {id}: Link {i}: href='{href}' text='{text}'")
+            except Exception:
+                pass
+
+        await asyncio.sleep(3)  # Aguardar mais tempo para sistemas antigos
         if elemento_consulta:
             await elemento_consulta.click()
             logging.info(f"ID {id}: Click em Consulta")
+            # Aguardar um pouco mais após o clique para garantir o carregamento
+            await asyncio.sleep(3)
         else:
             logging.error(f"Elemento consulta não encontrado ({id}).")
+            return
 
-        await page.wait_for_selector('xpath=//*[@id="Form1"]', timeout=20000)
-        logging.info(f"ID {id}: Página de consulta carregada com sucesso")
+        # Tentar aguardar a página de consulta carregar com múltiplas tentativas
+        try:
+            await page.wait_for_selector('//*[@id="Form1"]', timeout=30000)
+            logging.info(f"ID {id}: Página de consulta carregada com sucesso")
+        except Exception as e:
+            logging.error(
+                f"ID {id}: Timeout ao aguardar carregamento da página de consulta: {e}"
+            )
+            # Tentar aguardar um seletor alternativo
+            try:
+                await page.wait_for_selector(
+                    '//*[@id="MainContent_ddlRegional"]', timeout=15000)
+                logging.info(
+                    f"ID {id}: Página carregada - elemento regional encontrado"
+                )
+            except Exception as e2:
+                logging.error(
+                    f"ID {id}: Falha completa no carregamento da página: {e2}")
+                return
 
-        elemento_regional = await espera_elemento_selecionavel(page, 'xpath=//*[@id="MainContent_ddlRegional"]')
+        elemento_regional = await espera_elemento_selecionavel(
+            page, '//*[@id="MainContent_ddlRegional"]')
 
         if elemento_regional:
             await elemento_regional.click()
@@ -158,19 +273,63 @@ async def processar_linha(page, linha):
         try:
             consulta = ''
             try:
-                # Verifica se existe a mensagem "Nenhum resultado encontrado"
-                imagem_nenhum_resultado = await page.query_selector_all(
-                    'xpath=//*[@id="MainContent_grdResultadoPesquisa"]//td[contains(text(), "Nenhum resultado encontrado")]'
-                )
-                if imagem_nenhum_resultado:
-                    consulta = "nenhum resultado encontrado"
-                else:
+                # Verifica se existe a mensagem "Nenhum resultado encontrado" com seletores baseados na estrutura real
+                seletores_nenhum_resultado = [
+                    # Seletor baseado na estrutura exata fornecida
+                    '//*[@id="MainContent_grdResultadoPesquisa"]/tbody/tr/td[contains(text(), "Nenhum resultado encontrado")]',
+                    # Seletor mais específico com colspan
+                    '//*[@id="MainContent_grdResultadoPesquisa"]//td[@colspan="12"][contains(text(), "Nenhum resultado encontrado")]',
+                    # Seletor CSS equivalente
+                    '#MainContent_grdResultadoPesquisa tbody tr td',
+                    # Seletores alternativos
+                    '//*[@id="MainContent_grdResultadoPesquisa"]//td[contains(text(), "Nenhum resultado")]',
+                    '//td[contains(text(), "Nenhum resultado encontrado")]',
+                    '//*[contains(text(), "Nenhum resultado encontrado")]'
+                ]
+
+                imagem_nenhum_resultado = None
+                for seletor in seletores_nenhum_resultado:
+                    try:
+                        elementos = await page.query_selector_all(seletor)
+                        if elementos:
+                            # Verificar se algum elemento contém realmente o texto esperado
+                            for elemento in elementos:
+                                texto = await elemento.text_content()
+                                if texto and "nenhum resultado encontrado" in texto.lower(
+                                ):
+                                    imagem_nenhum_resultado = elementos
+                                    consulta = "nenhum resultado encontrado"
+                                    logging.info(
+                                        f"ID {id}: Mensagem 'Nenhum resultado encontrado' detectada com seletor: {seletor}, texto: '{texto.strip()}'"
+                                    )
+                                    break
+                        if imagem_nenhum_resultado:
+                            break
+                    except Exception as e:
+                        logging.debug(
+                            f"ID {id}: Seletor {seletor} falhou: {e}")
+                        continue
+
+                if not imagem_nenhum_resultado:
                     logging.info(
-                        f"ID {id}: Elemento para nenhum resultado não encontrado na página."
+                        f"ID {id}: Nenhuma mensagem de 'resultado não encontrado' detectada - projeto pode existir"
                     )
-            except Exception:
+                    # Vamos também verificar se há dados na tabela de resultados
+                    try:
+                        linhas_resultado = await page.query_selector_all(
+                            '//*[@id="MainContent_grdResultadoPesquisa"]/tbody/tr'
+                        )
+                        logging.info(
+                            f"ID {id}: Encontradas {len(linhas_resultado)} linhas na tabela de resultados"
+                        )
+                    except Exception as e:
+                        logging.debug(
+                            f"ID {id}: Erro ao verificar linhas da tabela: {e}"
+                        )
+
+            except Exception as e:
                 logging.exception(
-                    f"ID {id}: Erro ao verificar a existência do projeto")
+                    f"ID {id}: Erro ao verificar a existência do projeto: {e}")
 
             aberturaNovoProjeto = False
 
@@ -178,50 +337,118 @@ async def processar_linha(page, linha):
                 logging.info(f"ID {id}: Início novo projeto")
                 aberturaNovoProjeto = True
                 await remover_overlay_js(page)
+
+                # 1º Passo: Clicar em "Cliente" primeiro
+                try:
+                    seletores_cliente = [
+                        '//a[contains(text(), "Cliente")]',
+                        '//a[normalize-space(text())="Cliente"]',
+                        '//*[contains(text(), "Cliente")]'
+                    ]
+
+                    cliente_link = None
+                    for seletor in seletores_cliente:
+                        try:
+                            cliente_link = await page.wait_for_selector(
+                                seletor, timeout=10000)
+                            if cliente_link:
+                                logging.info(
+                                    f"ID {id}: Link 'Cliente' encontrado com seletor: {seletor}"
+                                )
+                                break
+                        except Exception as e:
+                            logging.debug(
+                                f"ID {id}: Seletor {seletor} para Cliente falhou: {e}"
+                            )
+                            continue
+
+                    if cliente_link:
+                        await cliente_link.click()
+                        logging.info(f"ID {id}: Click em 'Cliente'")
+                        await espera_gif_carregamento(page)
+                    else:
+                        logging.error(
+                            f"ID {id}: Link 'Cliente' não encontrado")
+
+                except Exception as e:
+                    logging.warning(
+                        f"ID {id}: Erro ao procurar link 'Cliente': {e}")
+
+                # 2º Passo: Chamar a função novo_cliente (que fará os passos 3 e 4)
                 await novo_cliente(page,
-                             razao=razao,
-                             cliente=cliente,
-                             cnpj=cnpj,
-                             cc=cc,
-                             endereco=endereco,
-                             cnl=cnl,
-                             contato=contato)
-                
-                novo_projeto_botao = await page.query_selector('xpath=//a[contains(text(), "Novo Projeto")]')
+                                   razao=razao,
+                                   cliente=cliente,
+                                   cnpj=cnpj,
+                                   cc=cc,
+                                   endereco=endereco,
+                                   cnl=cnl,
+                                   contato=contato)
+
+                novo_projeto_botao = await page.query_selector(
+                    '//a[contains(text(), "Novo Projeto")]')
 
                 if novo_projeto_botao:
                     await remover_overlay_js(page)
                     await novo_projeto_botao.click()
                     await espera_gif_carregamento(page)
                     regional_select_element = await espera_elemento_selecionavel(
-                        page, 'xpath=//*[@id="MainContent_cboRegional"]')
+                        page, '//*[@id="MainContent_cboRegional"]')
                     await regional_select_element.click()
                     regional_obtida = obter_regional(regional)
-                    await selecionar_regional(regional_select_element, regional_obtida)
+                    await selecionar_regional(regional_select_element,
+                                              regional_obtida)
                     logging.info(f"ID {id}: Click em 'Regional'")
                     await espera_gif_carregamento(page)
-                    projeto_modelo_select = await espera_elemento_selecionavel(
-                        page, 'xpath=//*[@id="MainContent_cboProjetoModelo"]')
-                    await projeto_modelo_select.click()
-                    logging.info(f"ID {id}: Click em 'Projeto Modelo'")
-                    await espera_gif_carregamento(page)
-                    
-                    option_executar_mux = await page.query_selector(
-                        'xpath=//*[@id="MainContent_cboProjetoModelo"]//option[contains(text(), "Executar Mux e Ativar Serviço")]'
-                    )
-                    await option_executar_mux.click()
-                    logging.info(
-                        f"ID {id}: Click em 'Executar Mux e Ativar Serviço'")
-                    await espera_gif_carregamento(page)
+
+                    # 3º Passo: Clicar em Projeto Modelo e selecionar "Executar Mux e Ativar Serviço"
+                    try:
+                        projeto_modelo_select = await espera_elemento_selecionavel(
+                            page, '//*[@id="MainContent_cboProjetoModelo"]')
+                        
+                        # Selecionar diretamente a opção usando o valor ou texto
+                        await projeto_modelo_select.select_option(label="Executar Mux e Ativar Serviço")
+                        logging.info(f"ID {id}: Selecionado 'Executar Mux e Ativar Serviço' no Projeto Modelo")
+                        await espera_gif_carregamento(page)
+                        
+                    except Exception as e:
+                        logging.warning(f"ID {id}: Erro com select_option, tentando método alternativo: {e}")
+                        # Método alternativo caso select_option não funcione
+                        try:
+                            projeto_modelo_select = await espera_elemento_selecionavel(
+                                page, '//*[@id="MainContent_cboProjetoModelo"]')
+                            await projeto_modelo_select.click()
+                            logging.info(f"ID {id}: Click em 'Projeto Modelo' dropdown")
+                            await espera_gif_carregamento(page)
+                            
+                            # Aguardar um pouco para o dropdown carregar
+                            await asyncio.sleep(1)
+                            
+                            option_executar_mux = await page.query_selector(
+                                '//*[@id="MainContent_cboProjetoModelo"]//option[contains(text(), "Executar Mux e Ativar Serviço")]'
+                            )
+                            if option_executar_mux:
+                                await option_executar_mux.click()
+                                logging.info(f"ID {id}: Click em 'Executar Mux e Ativar Serviço'")
+                                await espera_gif_carregamento(page)
+                            else:
+                                logging.error(f"ID {id}: Opção 'Executar Mux e Ativar Serviço' não encontrada")
+                                return
+                        except Exception as e2:
+                            logging.error(f"ID {id}: Falha completa ao selecionar projeto modelo: {e2}")
+                            return
+
+                    # 4º Passo: Esperar carregar a página completamente e clicar em "MainContent_btnSalvar"
+                    await asyncio.sleep(3)  # Aguardar página carregar completamente
+
                     botao_criar = await espera_elemento_selecionavel(
-                        page, 'xpath=//*[@id="MainContent_btnSalvar"]')
+                        page, '//*[@id="MainContent_btnSalvar"]')
                     await botao_criar.click()
                     await tratar_alerta(page)
                     logging.info(f"ID {id}: Novo projeto salvo com sucesso")
                     await espera_gif_carregamento(page)
                 else:
                     regional_element = await page.query_selector_all(
-                        'xpath=//*[@id="MainContent_grdResultadoPesquisa"]/tbody/tr[2]/td[1]'
+                        '//*[@id="MainContent_grdResultadoPesquisa"]/tbody/tr[2]/td[1]'
                     )
                     if regional_element:
                         await regional_element[0].click()
@@ -240,7 +467,7 @@ async def processar_linha(page, linha):
 
             # Verifica se existe linha de resultado para clicar
             regional_element = await page.query_selector_all(
-                'xpath=//*[@id="MainContent_grdResultadoPesquisa"]/tbody/tr[2]/td[1]'
+                '//*[@id="MainContent_grdResultadoPesquisa"]/tbody/tr[2]/td[1]'
             )
             if regional_element:
                 await regional_element[0].click()
@@ -253,32 +480,33 @@ async def processar_linha(page, linha):
 
             await remover_overlay_js(page)
 
-            await executar_ativacao_completa(page,
-                                       aberturaNovoProjeto=aberturaNovoProjeto,
-                                       id=id,
-                                       cod_cir=cod_cir,
-                                       ponta=ponta,
-                                       solid=solid,
-                                       oe=oe,
-                                       designacao=designacao,
-                                       servico=servico,
-                                       tecnologia=tecnologia,
-                                       velocidade=velocidade,
-                                       cm=cm,
-                                       pvt=pvt,
-                                       telefone=telefone,
-                                       novaobs=obs,
-                                       modalidade=modalidade,
-                                       razao=razao,
-                                       cliente=cliente,
-                                       endereco=endereco,
-                                       uf='',
-                                       cidade='',
-                                       agendamento_asta='',
-                                       proprietario_router='',
-                                       unidade_negocio='',
-                                       ots='',
-                                       priorizacao='')
+            await executar_ativacao_completa(
+                page,
+                aberturaNovoProjeto=aberturaNovoProjeto,
+                id=id,
+                cod_cir=cod_cir,
+                ponta=ponta,
+                solid=solid,
+                oe=oe,
+                designacao=designacao,
+                servico=servico,
+                tecnologia=tecnologia,
+                velocidade=velocidade,
+                cm=cm,
+                pvt=pvt,
+                telefone=telefone,
+                novaobs=obs,
+                modalidade=modalidade,
+                razao=razao,
+                cliente=cliente,
+                endereco=endereco,
+                uf='',
+                cidade='',
+                agendamento_asta='',
+                proprietario_router='',
+                unidade_negocio='',
+                ots='',
+                priorizacao='')
 
         except Exception as e:
             logging.warning(f"ID {id}: Erro detectado: {e}")
@@ -313,7 +541,7 @@ async def fazer_consulta(page):
     Retorno:
     - None. Atualiza observações no banco conforme o processamento.
     """
-    dados = obter_dados(limite=1000)
+    dados = obter_dados(limite=10)
     logging.info(f"{len(dados)} registros encontrados para processar.")
     # pprint(dados)  # Descomente se quiser ver os dados no log
 

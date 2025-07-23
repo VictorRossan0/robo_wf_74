@@ -27,7 +27,7 @@ async def dados_cliente(page, razao, cliente, endereco, uf, cidade):
 
     try:
         # Verifica se o botão "Dados Cliente" está presente
-        dados_cliente_img = await page.wait_for_selector('xpath=//*[@id="BodyTop_pnlEsteira"]/table/tbody/tr/td[4]/img', timeout=10000)
+        dados_cliente_img = await page.wait_for_selector('//*[@id="BodyTop_pnlEsteira"]/table/tbody/tr/td[4]/img', timeout=10000)
         if dados_cliente_img:
             print('Botão "Dados Cliente" encontrado.')
             await dados_cliente_img.click()
@@ -62,20 +62,20 @@ async def dados_cliente(page, razao, cliente, endereco, uf, cidade):
 
             try:
                 # Verifica se há mensagem de "Nenhum Campo cadastrado"
-                mensagem_tabela = await page.query_selector('xpath=//*[@id="MainContent_wucCadastroClientes1_grvClientes"]/tbody/tr/td')
+                mensagem_tabela = await page.query_selector('//*[@id="MainContent_wucCadastroClientes1_grvClientes"]/tbody/tr/td')
                 
                 if mensagem_tabela:
                     texto_mensagem = await mensagem_tabela.text_content()
                     if "Nenhum Campo cadastrado." in texto_mensagem:
                         print("Nenhum cliente encontrado. Encerrando fluxo atual.")
-                        botao_sair = await page.wait_for_selector('xpath=//*[@id="MainContent_btnFechar"]', timeout=10000)
+                        botao_sair = await page.wait_for_selector('//*[@id="MainContent_btnFechar"]', timeout=10000)
                         if botao_sair:
                             await botao_sair.click()
                         print("Fluxo encerrado com sucesso.")
                         return
 
                 # Tenta selecionar o primeiro cliente da lista
-                cliente_selecionado = await page.query_selector('xpath=//*[@id="MainContent_wucCadastroClientes1_grvClientes"]/tbody/tr[2]')
+                cliente_selecionado = await page.query_selector('//*[@id="MainContent_wucCadastroClientes1_grvClientes"]/tbody/tr[2]')
                 if cliente_selecionado:
                     await cliente_selecionado.click()
                     print("Cliente selecionado com sucesso.")
@@ -93,7 +93,7 @@ async def dados_cliente(page, razao, cliente, endereco, uf, cidade):
     except Exception:
         # Caso o botão alternativo esteja presente
         try:
-            botao_tabela_fixa = await page.query_selector('xpath=//*[@id="spnExibeOculta"]/img')
+            botao_tabela_fixa = await page.query_selector('//*[@id="spnExibeOculta"]/img')
             if botao_tabela_fixa:
                 print("Tabela fixa encontrada, pulando procedimento atual.")
                 await botao_tabela_fixa.click()

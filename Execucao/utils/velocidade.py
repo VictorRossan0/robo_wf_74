@@ -152,11 +152,13 @@ async def selecionar_velocidade(page, xpath, velocidade):
     descricao_velocidade = velocidades_disponiveis[velocidade]
 
     try:
-        campo_input = await page.wait_for_selector(f"xpath={xpath}")
-        await campo_input.clear()
+        campo_input = await page.wait_for_selector(f"{xpath}", state='visible', timeout=30000)
+        await campo_input.click()
+        await campo_input.fill("")  # Limpa o campo
         logging.info(f"Preenchendo o campo com o valor: {descricao_velocidade}")
         await campo_input.fill(descricao_velocidade)
         await campo_input.press("Enter")
+        await asyncio.sleep(1)  # Aguarda a seleção ser processada
         logging.info("Campo preenchido com sucesso.")
         return True
     except Exception:

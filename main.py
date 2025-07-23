@@ -11,43 +11,91 @@ from dotenv import load_dotenv
 load_dotenv()
 
 # Configurações
-HEADLESS = False  # Mude para False se quiser ver o navegador
+HEADLESS = True  # Mude para False se quiser ver o navegador
 WINDOW_WIDTH = 1920
 WINDOW_HEIGHT = 1080
 
 async def executar_playwright():
-    async with async_playwright() as p:
-        browser = await p.chromium.launch(
-            headless=HEADLESS,
-            channel="msedge"  # Usa Microsoft Edge
-        )
-        context = await browser.new_context(
-            viewport={'width': WINDOW_WIDTH, 'height': WINDOW_HEIGHT},
-            user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36"
-        )
-        page = await context.new_page()
-        limpar_todos_pycache()
-        limpar_diretorio('Images')
+    browser = None
+    try:
+        async with async_playwright() as p:
+            browser = await p.chromium.launch(
+                headless=HEADLESS,
+                channel="msedge"  # Usa Microsoft Edge
+            )
+            context = await browser.new_context(
+                viewport={'width': WINDOW_WIDTH, 'height': WINDOW_HEIGHT},
+                user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36"
+            )
+            page = await context.new_page()
+            limpar_todos_pycache()
+            limpar_diretorio('Images')
 
-        login_ok = await preencher_captcha_e_enviar(
-            page, os.getenv('LOGIN_WF'), os.getenv('SENHA_WF')
-        )
+            print("🔐 Iniciando processo de login...")
+            login_ok = await preencher_captcha_e_enviar(
+                page, os.getenv('LOGIN_WF'), os.getenv('SENHA_WF')
+            )
 
-        if login_ok:
-            await fazer_consulta(page)
+            if login_ok:
+                print("✅ Login realizado com sucesso! Iniciando consulta...")
+                await fazer_consulta(page)
+            else:
+                logging.error("❌ Login falhou. Encerrando execução.")
+                
+    except Exception as e:
+        error_message = str(e)
+        
+        # Verifica se é erro de CAPTCHA
+        if "CAPTCHA_ERROR" in error_message or "CAPTCHA_EXTRACTION_ERROR" in error_message:
+            logging.error("🚨 ERRO CRÍTICO DE CAPTCHA DETECTADO!")
+            logging.error("🛑 EXECUÇÃO FINALIZADA DEVIDO A ERRO DE CAPTCHA")
+            print("❌ EXECUÇÃO INTERROMPIDA: Erro no CAPTCHA")
+            
+            # Fecha o navegador se ainda estiver aberto
+            if browser:
+                await browser.close()
+                
+            # Força encerramento
+            import sys
+            sys.exit(1)
+            
         else:
-            logging.info("Login falhou ou CAPTCHA inválido. Encerrando execução.")
-
-        await browser.close()
+            logging.error(f"❌ Erro inesperado durante execução: {e}")
+            raise  # Re-lança outros erros
+            
+    finally:
+        # Garante que o navegador seja fechado
+        if browser:
+            try:
+                await browser.close()
+            except:
+                pass
 
 def main():
-    logging.info("Iniciando o robô de workflow 74.")
+    logging.info("🚀 Iniciando o robô de workflow 74.")
     try:
         asyncio.run(executar_playwright())
-    except Exception:
-        logging.exception("Erro inesperado no fluxo principal")
+        logging.info("✅ Processamento finalizado com sucesso.")
+        
+    except SystemExit as e:
+        # Captura sys.exit() chamado por erro de CAPTCHA
+        if e.code == 1:
+            logging.error("🛑 EXECUÇÃO FINALIZADA: Erro de CAPTCHA")
+            print("❌ PROGRAMA ENCERRADO: Erro no CAPTCHA detectado")
+        else:
+            logging.error(f"🛑 EXECUÇÃO FINALIZADA: Código de saída {e.code}")
+        
+    except KeyboardInterrupt:
+        logging.info("⚠️ Execução interrompida pelo usuário (Ctrl+C)")
+        print("⚠️ Execução cancelada pelo usuário")
+        
+    except Exception as e:
+        logging.exception("❌ Erro inesperado no fluxo principal")
+        print(f"❌ Erro inesperado: {e}")
+        
     finally:
-        logging.info("Processamento finalizado.")
+        logging.info("🏁 Processamento finalizado.")
+        print("🏁 Programa finalizado.")
 
 if __name__ == "__main__":
     main()

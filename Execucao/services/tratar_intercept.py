@@ -96,11 +96,10 @@ async def clicar_forcado(page, selector, timeout=20):
         
         try:
             # Clique forçado via JavaScript
-            if selector.startswith('xpath='):
+            if selector.startswith('//') or selector.startswith('/'):
                 # Para XPath, usa evaluate com XPath
-                xpath = selector.replace('xpath=', '')
                 await page.evaluate(f"""
-                    const element = document.evaluate('{xpath}', document, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null).singleNodeValue;
+                    const element = document.evaluate('{selector}', document, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null).singleNodeValue;
                     if (element) element.click();
                 """)
             else:
