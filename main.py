@@ -15,7 +15,6 @@ load_dotenv()
 HEADLESS = True   # ✅ ATIVADO: Execução sem interface gráfica (mais rápido)
 WINDOW_WIDTH = 1920
 WINDOW_HEIGHT = 1080
-MAX_CASOS = 50    # ✅ LIMITADO: Máximo de 50 casos por execução
 
 async def executar_playwright():
     browser = None
