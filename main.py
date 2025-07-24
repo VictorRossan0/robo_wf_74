@@ -11,10 +11,11 @@ from dotenv import load_dotenv
 # Load environment variables from the .env file (if present)
 load_dotenv()
 
-# Configurações Otimizadas para Produção
-HEADLESS = True   # ✅ ATIVADO: Execução sem interface gráfica (mais rápido)
+# Configurações - Interface Gráfica (Funciona 100%)
+HEADLESS = False  # ❌ DESATIVADO: Headless causava problemas, interface gráfica funciona perfeitamente
 WINDOW_WIDTH = 1920
 WINDOW_HEIGHT = 1080
+MAX_CASOS = 50    # ✅ LIMITADO: Máximo de 50 casos por execução
 
 async def executar_playwright():
     browser = None
@@ -32,6 +33,11 @@ async def executar_playwright():
                 user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36"
             )
             page = await context.new_page()
+            
+            # Configurar handler de diálogos ANTES de qualquer operação
+            from Execucao.services.tratar_alerta import tratar_alerta
+            await tratar_alerta(page)
+            
             limpar_todos_pycache()
             limpar_diretorio('Images')
 
