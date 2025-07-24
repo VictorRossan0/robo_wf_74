@@ -4,20 +4,25 @@ import logging
 from Execucao.limpeza import limpar_diretorio, limpar_todos_pycache
 from Execucao.login import preencher_captcha_e_enviar
 from Execucao.consulta import fazer_consulta
+from Execucao.services.tratar_alerta import resetar_sistema_alertas
 from playwright.async_api import async_playwright
 from dotenv import load_dotenv
 
 # Load environment variables from the .env file (if present)
 load_dotenv()
 
-# Configurações
-HEADLESS = True  # Mude para False se quiser ver o navegador
+# Configurações Otimizadas para Produção
+HEADLESS = True   # ✅ ATIVADO: Execução sem interface gráfica (mais rápido)
 WINDOW_WIDTH = 1920
 WINDOW_HEIGHT = 1080
+MAX_CASOS = 50    # ✅ LIMITADO: Máximo de 50 casos por execução
 
 async def executar_playwright():
     browser = None
     try:
+        # Reset do sistema de alertas para nova execução
+        resetar_sistema_alertas()
+        
         async with async_playwright() as p:
             browser = await p.chromium.launch(
                 headless=HEADLESS,

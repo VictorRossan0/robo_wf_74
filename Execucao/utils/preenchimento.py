@@ -1,6 +1,7 @@
 import asyncio
 import logging
-from Execucao.services.tratar_alerta import tratar_alerta
+from ..services.tratar_alerta import tratar_alerta, limpar_handlers_alertas
+from ..services.espera_gif import espera_gif_carregamento
 from Execucao.utils.acao import selecionar_acao
 from Execucao.utils.atividade import selecionar_atividade
 from Execucao.utils.cidade import selecionar_cidade
@@ -71,13 +72,46 @@ async def selecionar_option_select2(page, campo_nome, valor_opcao, id_parcial=No
         try:
             # Buscar o select baseado no texto próximo
             select_xpath = f'//span[contains(text(), "{campo_nome}")]/parent::td/following-sibling::td//select[contains(@class, "autoComplete")]'
-            select_element = await page.wait_for_selector(select_xpath, state='attached', timeout=3000)  # Reduzido de 5000 para 3000
+            select_element = await page.wait_for_selector(select_xpath, state='attached', timeout=3000)
             if select_element:
                 await select_element.select_option(value=valor_opcao)
                 logging.info(f"{campo_nome} selecionado com sucesso via select_option: {valor_opcao}")
                 return True
         except Exception as e:
             logging.debug(f"Estratégia 1 para {campo_nome} falhou: {e}")
+        
+        # Estratégia 1.5: Específica para Tecnologia com Select2
+        if campo_nome == "Tecnologia":
+            try:
+                # Buscar especificamente o select de tecnologia que tem Select2
+                tecnologia_selects = [
+                    '//span[contains(text(), "Tecnologia")]/parent::td/following-sibling::td//select[contains(@class, "select2-hidden-accessible")]',
+                    '//select[contains(@class, "select2-hidden-accessible") and contains(@name, "MainContent") and contains(@name, "_114")]',
+                    '//tr[5]/td[6]//select[contains(@class, "select2-hidden-accessible")]',
+                    '//select[contains(@class, "autoComplete") and contains(@name, "_114")]'
+                ]
+                
+                for select_xpath in tecnologia_selects:
+                    try:
+                        select_element = await page.wait_for_selector(select_xpath, state='attached', timeout=2000)
+                        if select_element:
+                            # Verificar se o valor existe no select
+                            opcoes = await select_element.evaluate("""
+                                (select) => Array.from(select.options).map(option => option.value)
+                            """)
+                            
+                            if valor_opcao in opcoes:
+                                await select_element.select_option(value=valor_opcao)
+                                logging.info(f"{campo_nome} (Select2) selecionado com sucesso: {valor_opcao}")
+                                await asyncio.sleep(0.3)  # Aguarda Select2 processar
+                                return True
+                            else:
+                                logging.warning(f"Valor '{valor_opcao}' não encontrado nas opções: {opcoes}")
+                    except Exception as e:
+                        logging.debug(f"Select xpath {select_xpath} falhou: {e}")
+                        continue
+            except Exception as e:
+                logging.debug(f"Estratégia Select2 específica para Tecnologia falhou: {e}")
         
         # Estratégia 2: Interagir com o Select2 por proximidade
         try:
@@ -428,8 +462,58 @@ async def preencher_servico(page, servico, modalidade):
 
 @handle_exceptions_async
 async def preencher_tecnologia(page, tecnologia):
-    """Preenche o campo Tecnologia"""
-    await selecionar_option_select2(page, "Tecnologia", tecnologia)
+    """Preenche o campo Tecnologia com mapeamento correto dos valores"""
+    
+    # Mapeamento de tecnologias do banco para valores do sistema
+    tecnologias_mapeamento = {
+        "3G/4G": "3G/4G",
+        "ACESSO TERCEIROS": "Acesso Terceiro",
+        "ACESSO TERCEIRO": "Acesso Terceiro",
+        "ADE": "ADE",
+        "Banda KA": "Banda KA",
+        "Banda KA CPE": "Banda KA CPE",
+        "BLC": "BLC",
+        "BLM 4G": "BLM 4G",
+        "BLM 5G": "BLM 5G",
+        "BSOD": "BSOD",
+        "BSOW 4G": "BSOW 4G",
+        "BSOW 5G": "BSOW 5G NSA",
+        "BSOW 5G NSA": "BSOW 5G NSA",
+        "Cabo Interno": "Cabo Interno",
+        "Coaxial HFC": "Coaxial HFC",
+        "GPON": "Fibra GPON",
+        "Fibra GPON": "Fibra GPON",
+        "Fibra TELMEX": "Fibra TELMEX",
+        "FO ALTA VELOCIDADE": "FO Alta Velocidade",
+        "FO Alta Velocidade": "FO Alta Velocidade",
+        "FO EBT Acesso": "FO EBT Acesso",
+        "FO EDD": "FO EDD",
+        "FO EDD DIRETO CLARO": "FO EDD Direto Claro",
+        "FO EDD Direto Claro": "FO EDD Direto Claro",
+        "GPON_RESID": "FO GPON_RESID Pré-Viável",
+        "FO GPON_RESID Pré-Viável": "FO GPON_RESID Pré-Viável",
+        "FO NET": "FO NET",
+        "FO PTP (SDH)": "FO PTP (SDH)",
+        "RADIO": "Rádio",
+        "Rádio": "Rádio",
+        "RD EDD DIRETO CLARO": "RD EDD Direto Claro",
+        "RD EDD Direto Claro": "RD EDD Direto Claro",
+        "FO EDD PRE VIAVEL": "RD EDD Pré-Viável",
+        "RD EDD Pré-Viável": "RD EDD Pré-Viável",
+        "Rede Cliente": "Rede Cliente",
+        "SATELITE": "Satélite",
+        "Satélite": "Satélite",
+        "ACESSO CLIENTE": "Cabo Interno",
+        "WIFI": "WIFI"
+    }
+    
+    # Mapear a tecnologia para o valor correto do sistema
+    tecnologia_mapeada = tecnologias_mapeamento.get(tecnologia, tecnologia)
+    
+    if tecnologia != tecnologia_mapeada:
+        logging.info(f"Tecnologia mapeada: '{tecnologia}' → '{tecnologia_mapeada}'")
+    
+    await selecionar_option_select2(page, "Tecnologia", tecnologia_mapeada)
 
 
 @handle_exceptions_async
@@ -710,30 +794,64 @@ async def preencher_campo_subconta(page, subconta):
 async def clicar_salvar_avancar(page):
     try:
         # Aguarde que não haja overlay ativo
-        await page.wait_for_selector('.fancybox-wrap', state='hidden', timeout=20000)  # Reduzido de 30000 para 20000
+        await page.wait_for_selector('.fancybox-wrap', state='hidden', timeout=20000)
 
         # Defina um número máximo de tentativas de rolagem
-        max_attempts = 2  # Reduzido de 3 para 2 tentativas
+        max_attempts = 2
         attempts = 0
 
         while attempts < max_attempts:
             try:
                 # Tente encontrar o botão 'Salvar e Avançar'
-                botao_salvar_avancar = await page.wait_for_selector('#MainContent_btnSalvarAvancar', state='visible', timeout=15000)  # Reduzido de 30000 para 15000
+                botao_salvar_avancar = await page.wait_for_selector('#MainContent_btnSalvarAvancar', state='visible', timeout=15000)
                 await botao_salvar_avancar.click()
                 logging.info("Clique no botão 'Salvar e Avançar' realizado com sucesso.")
+                
+                # CRUCIAL: Aguardar o gif de carregamento desaparecer
+                print("⏳ Aguardando gif de carregamento após 'Salvar e Avançar'...")
+                await espera_gif_carregamento(page)
+                print("✅ Gif de carregamento concluído após 'Salvar e Avançar'")
+                
+                # Aguardar carregamento da rede
+                try:
+                    await page.wait_for_load_state('networkidle', timeout=15000)
+                    print("✅ Rede estabilizada após salvamento")
+                except Exception as e:
+                    print(f"⚠️ Timeout na rede, continuando: {e}")
+                
+                # Aguardar mais um pouco para garantir processamento completo
+                await asyncio.sleep(3)
+                print("✅ Processamento completo após 'Salvar e Avançar'")
+                
                 return True
             except Exception:
                 logging.warning("Botão 'Salvar e Avançar' não encontrado, rolando para baixo...")
                 await page.evaluate("window.scrollTo(0, document.body.scrollHeight);")
                 attempts += 1
-                await asyncio.sleep(0.3)  # Reduzido de 0.5 para 0.3 segundos
+                await asyncio.sleep(0.3)
 
         # Se não encontrar o botão 'Salvar e Avançar', tente clicar no botão 'Salvar'
         try:
-            botao_salvar = await page.wait_for_selector('#MainContent_btnSalvar', state='visible', timeout=15000)  # Reduzido de 30000 para 15000
+            botao_salvar = await page.wait_for_selector('#MainContent_btnSalvar', state='visible', timeout=15000)
             await botao_salvar.click()
             logging.info("Clique no botão 'Salvar' realizado com sucesso.")
+            
+            # CRUCIAL: Aguardar o gif de carregamento desaparecer
+            print("⏳ Aguardando gif de carregamento após 'Salvar'...")
+            await espera_gif_carregamento(page)
+            print("✅ Gif de carregamento concluído após 'Salvar'")
+            
+            # Aguardar carregamento da rede
+            try:
+                await page.wait_for_load_state('networkidle', timeout=15000)
+                print("✅ Rede estabilizada após salvamento")
+            except Exception as e:
+                print(f"⚠️ Timeout na rede, continuando: {e}")
+            
+            # Aguardar mais um pouco para garantir processamento completo
+            await asyncio.sleep(3)
+            print("✅ Processamento completo após 'Salvar'")
+            
             return True
         except Exception:
             logging.error("Nenhum botão encontrado após rolagem.")
@@ -794,21 +912,84 @@ async def proximo_status(page):
         # Múltiplas estratégias para encontrar o botão 'Em Agendamento'
         sucesso_agendamento = False
         
+        # PRIMEIRO: Aguardar o modal de seleção de status aparecer
+        print("⏳ Aguardando modal de seleção de status aparecer...")
+        try:
+            # Aguardar o modal fancybox aparecer
+            modal_seletors = [
+                '#MainContent_pnlItemFaseStatus',
+                '.fancybox-inner',
+                '#MainContent_rdoItemFase',
+                'h2:has-text("Selecione o próximo status")'
+            ]
+            
+            modal_apareceu = False
+            for modal_selector in modal_seletors:
+                try:
+                    await page.wait_for_selector(modal_selector, state='visible', timeout=5000)
+                    print(f"✅ Modal detectado via: {modal_selector}")
+                    modal_apareceu = True
+                    break
+                except:
+                    continue
+            
+            if not modal_apareceu:
+                print("⚠️ Modal não detectado, continuando mesmo assim...")
+            else:
+                # Aguardar um pouco mais para o modal estar completamente carregado
+                await asyncio.sleep(1)
+                
+        except Exception as modal_err:
+            print(f"⚠️ Erro ao aguardar modal: {modal_err}")
+
+        # SEGUNDO: Diagnóstico completo dos radio buttons disponíveis
+        print("🔍 Analisando radio buttons disponíveis na página...")
+        try:
+            # Capturar TODOS os radio buttons na página
+            all_radios = await page.query_selector_all('input[type="radio"]')
+            print(f"🔍 Total de {len(all_radios)} radio buttons encontrados")
+            
+            # Análise detalhada de cada radio button
+            for i, radio in enumerate(all_radios):
+                try:
+                    radio_id = await radio.get_attribute('id') or 'N/A'
+                    radio_name = await radio.get_attribute('name') or 'N/A'
+                    radio_value = await radio.get_attribute('value') or 'N/A'
+                    is_visible = await radio.is_visible()
+                    is_enabled = await radio.is_enabled()
+                    
+                    print(f"  Radio {i+1}: id='{radio_id}', name='{radio_name}', value='{radio_value}', visible={is_visible}, enabled={is_enabled}")
+                    
+                    # Se encontrar um radio que pode ser o "Em Agendamento"
+                    if any(keyword in radio_value.lower() for keyword in ['agendamento', 'fase']):
+                        print(f"  ⭐ CANDIDATO ENCONTRADO: Radio {i+1} com value '{radio_value}'")
+                except Exception as radio_err:
+                    print(f"  ⚠️ Erro ao analisar radio {i+1}: {radio_err}")
+                    
+        except Exception as diag_err:
+            print(f"⚠️ Erro no diagnóstico: {diag_err}")
+        
         estrategias_agendamento = [
-            # Estratégia 1: ID específico original
-            ('ID específico', '#MainContent_rdoItemFase_1'),
-            # Estratégia 2: ID alternativo
-            ('ID alternativo', '#MainContent_rdoItemFase_2'),
-            # Estratégia 3: Por valor exato
-            ('Valor exato', 'input[type="radio"][value="Em Agendamento"]'),
-            # Estratégia 4: Por valor parcial
-            ('Valor parcial', 'input[type="radio"][value*="Agendamento"]'),
-            # Estratégia 5: Por name e value
-            ('Name e value', 'input[type="radio"][name="rdoItemFase"][value="Em Agendamento"]'),
-            # Estratégia 6: XPath com texto
-            ('XPath texto', '//input[@type="radio" and contains(@value, "Agendamento")]'),
-            # Estratégia 7: Por atributo name
-            ('Name rdoItemFase', 'input[type="radio"][name="rdoItemFase"]')
+            # Estratégia 1: ID específico do HTML real - "Em Agendamento" é sempre o segundo radio
+            ('ID específico correto', '#MainContent_rdoItemFase_1'),
+            # Estratégia 2: XPath direto do HTML fornecido
+            ('XPath HTML correto', '//*[@id="MainContent_rdoItemFase"]/tbody/tr[2]/td/input'),
+            # Estratégia 3: Por label associado ao "Em Agendamento"
+            ('Label Em Agendamento', '//label[contains(text(), "Em Agendamento")]'),
+            # Estratégia 4: Radio button com value específico do modal
+            ('Value 243', 'input[type="radio"][value="243"]'),
+            # Estratégia 5: XPath completo fornecido pelo usuário
+            ('XPath completo', '/html/body/form/div[3]/div[5]/div[5]/div/div/div/div/div/div/table/tbody/tr[2]/td/input'),
+            # Estratégia 6: Dentro do modal/fancybox
+            ('Dentro modal', '.fancybox-inner input[type="radio"][value="243"]'),
+            # Estratégia 7: Por posição na tabela dentro do modal
+            ('Posição modal', '#MainContent_rdoItemFase tbody tr:nth-child(2) input[type="radio"]'),
+            # Estratégia 8: Busca por qualquer radio button com "Agendamento" no contexto
+            ('Contexto Agendamento', '//tr//input[@type="radio" and contains(@value, "Agendamento")]'),
+            # Estratégia 9: Radio buttons em tabelas com texto próximo contendo "Fase"
+            ('Próximo a Fase', '//td[contains(text(), "Fase")]/following-sibling::td//input[@type="radio"]'),
+            # Estratégia 10: Radio buttons que não são de Ponta (A/B) - fallback
+            ('Não Ponta', 'input[type="radio"]:not([value="A"]):not([value="B"])'),
         ]
         
         print("📋 Procurando botão 'Em Agendamento' com múltiplas estratégias...")
@@ -845,6 +1026,29 @@ async def proximo_status(page):
             except Exception as e:
                 print(f"❌ Estratégia {nome_estrategia} falhou: {e}")
                 continue
+        
+        # Estratégia de última instância: tentar clicar em qualquer radio que não seja Ponta
+        if not sucesso_agendamento:
+            print("🔄 Tentativa especial: procurando radios que não sejam de Ponta...")
+            try:
+                all_radios = await page.query_selector_all('input[type="radio"]')
+                for radio in all_radios:
+                    try:
+                        value = await radio.get_attribute('value') or ''
+                        # Evitar radios de Ponta (A/B) e só clicar em outros
+                        if value not in ['A', 'B', 'Sim', 'Não', 'Cliente', 'Embratel'] and value != '':
+                            is_visible = await radio.is_visible()
+                            is_enabled = await radio.is_enabled()
+                            if is_visible and is_enabled:
+                                await radio.click()
+                                print(f"✅ Clicou em radio especial com value: {value}")
+                                logging.info(f"✅ Radio especial clicado com sucesso: {value}")
+                                sucesso_agendamento = True
+                                break
+                    except:
+                        continue
+            except Exception as special_err:
+                print(f"❌ Estratégia especial falhou: {special_err}")
         
         if not sucesso_agendamento:
             logging.error("❌ TODAS as estratégias para 'Em Agendamento' falharam")
@@ -937,16 +1141,61 @@ async def proximo_status(page):
             print("⚠️ Nenhuma estratégia para 'OK' teve sucesso. Tentando continuar...")
             logging.warning("Prosseguindo sem clicar no botão OK")
 
-        # Tratar possíveis alertas após os cliques
-        try:
-            print("🔄 Tratando possíveis alertas...")
-            await tratar_alerta(page)
-            print("✅ Alertas tratados")
-        except Exception as e:
-            logging.warning(f"⚠️ Aviso ao tratar alertas: {e}")
+        # Aguardar e tratar popup de alerta obrigatório após clicar OK
+        if sucesso_ok:
+            print("🔄 Aguardando popup de alerta após clicar OK...")
+            alerta_tratado = False
+            
+            # Aguardar o alerta aparecer (pode demorar um pouco)
+            for tentativa in range(3):
+                try:
+                    await asyncio.sleep(1)  # Aguarda um pouco antes de verificar
+                    print(f"� Tentativa {tentativa + 1} de tratar alerta...")
+                    
+                    # Verificar se há um dialog/alert ativo
+                    page.on("dialog", lambda dialog: dialog.accept())
+                    
+                    # Aguardar possível alerta JavaScript
+                    await asyncio.sleep(2)
+                    
+                    # Tratar alertas via função específica
+                    await tratar_alerta(page)
+                    print("✅ Popup de alerta tratado com sucesso")
+                    alerta_tratado = True
+                    break
+                    
+                except Exception as e:
+                    print(f"⚠️ Tentativa {tentativa + 1} de tratar alerta falhou: {e}")
+                    continue
+            
+            if not alerta_tratado:
+                print("⚠️ Não foi possível tratar o popup de alerta, continuando...")
+            
+            # Aguardar carregamento da página após o alerta
+            print("🔄 Aguardando carregamento completo da página após popup...")
+            
+            # CRUCIAL: Aguardar o gif de carregamento desaparecer
+            try:
+                await espera_gif_carregamento(page)
+                print("✅ Gif de carregamento concluído após mudança de status")
+            except Exception as e:
+                print(f"⚠️ Erro ao aguardar gif de carregamento: {e}")
+            
+            # Verificar se a página carregou corretamente
+            try:
+                await page.wait_for_load_state('networkidle', timeout=15000)
+                print("✅ Página carregada após popup de alerta")
+            except Exception as e:
+                print(f"⚠️ Timeout ao aguardar carregamento da página: {e}")
+                # Tentar aguardar ao menos o carregamento básico
+                try:
+                    await page.wait_for_load_state('domcontentloaded', timeout=10000)
+                    print("✅ DOM carregado após popup")
+                except:
+                    print("⚠️ Carregamento da página pode estar incompleto")
 
-        # Aguarda um pouco para os efeitos dos cliques
-        await asyncio.sleep(2)
+        # Aguarda um pouco adicional para estabilização
+        await asyncio.sleep(1)
 
         print("✅ Processo de avançar status concluído")
         return True

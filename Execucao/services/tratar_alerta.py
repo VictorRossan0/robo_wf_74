@@ -1,51 +1,107 @@
 import asyncio
 import logging
+import time
+
+# Sistema de controle global para evitar conflitos
+_handler_global_configurado = False
+_ultima_configuracao = 0
+_alertas_tratados_sessao = []
+_page_atual = None
 
 async def tratar_alerta(page):
     """
-    Função para lidar com alertas presentes na página usando Playwright.
-
-    Parâmetros:
-    - page: Page do Playwright.
-
-    Retorno:
-    - None
+    Função ULTRA-SIMPLIFICADA para lidar com alertas.
+    Evita conflitos usando controle temporal.
     """
-    try:
-        # Define um handler para capturar alertas
-        alertas_detectados = []
-        
-        def handle_dialog(dialog):
-            alert_text = dialog.message
-            alertas_detectados.append(alert_text)
-            print(f"Texto do alerta: {alert_text}")
-            logging.info(f"Alerta detectado: {alert_text}")
-            # Aceita o alerta automaticamente
-            asyncio.create_task(dialog.accept())
-            print("Alerta aceito")
-            logging.info("Alerta aceito")
-
-        # Registra o handler para capturar dialogos
-        page.on("dialog", handle_dialog)
-
-        # Aguarda um tempo para permitir que alertas apareçam
+    global _handler_global_configurado, _ultima_configuracao, _alertas_tratados_sessao, _page_atual
+    
+    # Evitar reconfiguração muito frequente (menos de 2 segundos)
+    agora = time.time()
+    if _handler_global_configurado and (agora - _ultima_configuracao) < 2:
+        print("ℹ️ Handler recente, aguardando...")
         await asyncio.sleep(2)
-
-        # Se alertas foram detectados, aguarda um pouco mais para garantir que foram tratados
-        if alertas_detectados:
-            await asyncio.sleep(1)
-            print(f"Total de {len(alertas_detectados)} alerta(s) tratado(s)")
-            logging.info(f"Total de {len(alertas_detectados)} alerta(s) tratado(s)")
+        return
+    
+    try:
+        # Limpar handlers existentes se mudou de página
+        if _page_atual != page:
+            try:
+                if _page_atual:
+                    _page_atual.remove_all_listeners("dialog")
+                _handler_global_configurado = False
+            except:
+                pass
+        
+        _page_atual = page
+        
+        # Configurar handler único se necessário
+        if not _handler_global_configurado:
+            
+            def handle_alert_simples(dialog):
+                try:
+                    alert_text = dialog.message
+                    _alertas_tratados_sessao.append(alert_text)
+                    print(f"🚨 ALERTA: {alert_text}")
+                    logging.info(f"Alerta: {alert_text}")
+                    
+                    # Aceitar imediatamente
+                    dialog.accept()
+                    print("✅ Aceito")
+                    logging.info("Alerta aceito")
+                except Exception as e:
+                    print(f"⚠️ Erro no handler: {e}")
+            
+            # Limpar primeiro, depois configurar
+            try:
+                page.remove_all_listeners("dialog")
+            except:
+                pass
+            
+            page.on("dialog", handle_alert_simples)
+            _handler_global_configurado = True
+            _ultima_configuracao = agora
+            print("🔧 Handler único configurado")
+        
+        # Aguardar alertas
+        await asyncio.sleep(3)
+        
+        # Resultado
+        alertas_nesta_chamada = len(_alertas_tratados_sessao)
+        if alertas_nesta_chamada > 0:
+            print(f"✅ {alertas_nesta_chamada} alerta(s) tratado(s) na sessão")
+            logging.info(f"{alertas_nesta_chamada} alerta(s) tratado(s)")
         else:
-            print("Nenhum alerta detectado.")
-            logging.info("Nenhum alerta detectado.")
-
-        # Remove o handler após o tratamento
-        page.remove_listener("dialog", handle_dialog)
+            print("ℹ️ Nenhum alerta detectado")
+            logging.info("Nenhum alerta detectado")
 
     except Exception as e:
-        print(f"Erro ao tratar alertas: {e}")
+        print(f"❌ Erro no tratamento: {e}")
         logging.error(f"Erro ao tratar alertas: {e}")
+
+def limpar_handlers_alertas(page):
+    """
+    Força limpeza completa do sistema de alertas.
+    """
+    global _handler_global_configurado, _alertas_tratados_sessao, _page_atual
+    try:
+        page.remove_all_listeners("dialog")
+        _handler_global_configurado = False
+        _alertas_tratados_sessao = []
+        _page_atual = None
+        print("🧹 Sistema de alertas resetado")
+    except Exception as e:
+        print(f"⚠️ Erro ao limpar: {e}")
+
+def resetar_sistema_alertas():
+    """
+    Reset completo para nova execução.
+    """
+    global _handler_global_configurado, _ultima_configuracao, _alertas_tratados_sessao, _page_atual
+    _handler_global_configurado = False
+    _ultima_configuracao = 0
+    _alertas_tratados_sessao = []
+    _page_atual = None
+    print("🔄 Sistema de alertas resetado para nova execução")
 
 async def tratar_alerta_com_timeout(page, timeout_seconds=30):
     """

@@ -83,6 +83,10 @@ async def executar_ativacao_otimizada(
                     if iniciarItem:
                         await iniciarItem.click()
                         print('✅ Botão "Iniciar" clicado com sucesso.')
+                        # Aguarda carregamento após clicar em Iniciar
+                        await asyncio.sleep(3)
+                        await espera_gif_carregamento(page)
+                        print("🔄 Aguardando carregamento após clicar em 'Iniciar'...")
                     else:
                         print('⚠️ Botão "Iniciar" não encontrado')
                 except Exception as e:
@@ -90,21 +94,70 @@ async def executar_ativacao_otimizada(
                     logging.warning(f'Erro ao clicar no botão Iniciar: {e}')
         else:
             print('Projeto antigo, ignorando a interação com "Executar Mux".')
+            # Para projetos antigos, ainda precisamos aguardar o carregamento
+            print("🔄 Aguardando carregamento da página para projeto antigo...")
+            await asyncio.sleep(3)
+            await espera_gif_carregamento(page)
     except Exception as e:
         print(f'❌ Erro ao encontrar o botão Executar Mux: {e}')
         logging.warning(f'Erro ao encontrar botão Executar Mux: {e}')
 
-    # Validação única de status (elimina duplicação)
+    # Validação única de status com timeout aumentado e estratégias múltiplas
     try:
-        status_element = await page.wait_for_selector(
-            '//*[@id="MainContent_pnlCampos"]/span[2]', timeout=20000)
+        print("🔍 Aguardando carregamento da página de ativação...")
+        
+        # Aguarda carregamento da página com timeout estendido
+        await asyncio.sleep(3)  # Tempo adicional para estabilização
+        
+        # Múltiplas estratégias para encontrar o status
+        status_element = None
+        status_selectors = [
+            '//*[@id="MainContent_pnlCampos"]/span[2]',  # Seletor original
+            '#MainContent_pnlCampos span:nth-child(2)',  # CSS alternativo
+            '//span[contains(@id, "MainContent_pnlCampos")]//span[2]',  # XPath mais flexível
+            '//*[@id="MainContent_pnlCampos"]//span[position()=2]'  # XPath por posição
+        ]
+        
+        for selector in status_selectors:
+            try:
+                print(f"🔄 Tentando seletor de status: {selector[:50]}...")
+                status_element = await page.wait_for_selector(selector, timeout=30000)  # Aumentado para 30s
+                if status_element:
+                    print(f"✅ Status encontrado com: {selector[:50]}...")
+                    break
+            except Exception as e:
+                print(f"⚠️ Seletor {selector[:30]}... falhou: {str(e)[:50]}...")
+                continue
+        
+        if not status_element:
+            # Última tentativa com aguardo de carregamento da página
+            print("🔄 Última tentativa - aguardando estabilização da página...")
+            await page.wait_for_load_state('networkidle', timeout=30000)
+            await asyncio.sleep(2)
+            status_element = await page.wait_for_selector('//*[@id="MainContent_pnlCampos"]/span[2]', timeout=20000)
+        
         validacaoStatus = await status_element.text_content()
-        print("Status do projeto:", validacaoStatus)
+        print(f"✅ Status do projeto: {validacaoStatus}")
 
-        dados_element = await page.wait_for_selector(
-            '//*[@id="MainContent_pnlCampos"]/span[1]', timeout=20000)
-        numero_projeto = await dados_element.text_content()
-        print("Dados do Projeto", numero_projeto)
+        # Múltiplas estratégias para encontrar os dados do projeto
+        dados_element = None
+        dados_selectors = [
+            '//*[@id="MainContent_pnlCampos"]/span[1]',  # Seletor original
+            '#MainContent_pnlCampos span:nth-child(1)',  # CSS alternativo
+            '//span[contains(@id, "MainContent_pnlCampos")]//span[1]',  # XPath mais flexível
+            '//*[@id="MainContent_pnlCampos"]//span[position()=1]'  # XPath por posição
+        ]
+        
+        for selector in dados_selectors:
+            try:
+                dados_element = await page.wait_for_selector(selector, timeout=10000)
+                if dados_element:
+                    break
+            except:
+                continue
+        
+        numero_projeto = await dados_element.text_content() if dados_element else "Não encontrado"
+        print(f"📋 Dados do Projeto: {numero_projeto}")
 
         status_lower = segura_lower(validacaoStatus)
 
@@ -183,16 +236,46 @@ async def executar_ativacao_otimizada(
         # Captura o número do projeto final após ativação (pode ter mudado)
         try:
             print('🔍 Capturando número do projeto final após ativação...')
-            dados_finais = await page.wait_for_selector('//*[@id="MainContent_pnlCampos"]/span[1]', timeout=5000)
-            if dados_finais:
-                numero_projeto_final = await dados_finais.text_content()
-                print(f"✅ Número do projeto final capturado: {numero_projeto_final}")
-            else:
-                numero_projeto_final = numero_projeto  # Usa o número da pré-ativação
-                print(f"⚠️ Usando número da pré-ativação como fallback: {numero_projeto_final}")
+            
+            # Múltiplas estratégias para capturar o projeto final
+            numero_projeto_final = None
+            seletores_finais = [
+                '//*[@id="MainContent_pnlCampos"]/span[1]',
+                '//*[@id="MainContent_pnlCampos"]//span[1]',
+                '//span[contains(@id, "MainContent_pnlCampos")]//span[1]',
+                '#MainContent_pnlCampos span:first-child'
+            ]
+            
+            for seletor in seletores_finais:
+                try:
+                    dados_finais = await page.wait_for_selector(seletor, timeout=3000)
+                    if dados_finais:
+                        numero_projeto_final = await dados_finais.text_content()
+                        if numero_projeto_final and numero_projeto_final.strip():
+                            print(f"✅ Número do projeto final capturado: {numero_projeto_final}")
+                            break
+                except Exception:
+                    continue
+            
+            # Se não conseguiu capturar, usa fallbacks inteligentes
+            if not numero_projeto_final or numero_projeto_final.strip() == "":
+                # Primeiro fallback: usar o número da ativação se disponível
+                if numero_projeto_ativacao and numero_projeto_ativacao != "Projeto não identificado":
+                    numero_projeto_final = numero_projeto_ativacao
+                    print(f"📋 Usando número da ativação como fallback: {numero_projeto_final}")
+                else:
+                    # Segundo fallback: usar o número da pré-ativação
+                    numero_projeto_final = numero_projeto
+                    print(f"📋 Usando número da pré-ativação como fallback: {numero_projeto_final}")
+                    
         except Exception as e:
-            numero_projeto_final = numero_projeto  # Fallback para número da pré-ativação
-            print(f"❌ Erro ao capturar projeto final: {e}")
+            # Em caso de erro, usar fallbacks
+            if numero_projeto_ativacao and numero_projeto_ativacao != "Projeto não identificado":
+                numero_projeto_final = numero_projeto_ativacao
+                print(f"📋 Erro na captura, usando número da ativação: {numero_projeto_final}")
+            else:
+                numero_projeto_final = numero_projeto
+                print(f"📋 Erro na captura, usando número da pré-ativação: {numero_projeto_final}")
             logging.warning(f"Erro ao capturar número do projeto final: {e}")
 
         novaobs_final = f"Pré Ativação e Ativação completa finalizada: {numero_projeto_final} - Pré-Ativação - {numero_projeto_ativacao} - Ativação"
@@ -278,17 +361,29 @@ async def aguardar_status_em_agendamento(page):
         print("=== AGUARDANDO STATUS \"EM AGENDAMENTO\" ===")
         print("🕐 Aguardando status mudar para 'Em Agendamento'...")
         
-        max_tentativas = 17  # Reduzido para não ficar muito tempo
+        # Aumentando tempo de espera pois o sistema precisa processar
+        max_tentativas = 25  # Aumentado de 17 para 25 tentativas (50 segundos total)
         tentativa = 0
+        
+        # Aguarda inicial mais longo para o sistema processar
+        print("⏳ Aguardando processamento inicial do sistema (10 segundos)...")
+        await asyncio.sleep(10)
         
         while tentativa < max_tentativas:
             try:
+                # Aguardar carregamento da rede a cada verificação
+                try:
+                    await page.wait_for_load_state('networkidle', timeout=3000)
+                except:
+                    pass  # Não bloquear se der timeout
+                
                 # Múltiplos seletores para o status
                 status_seletores = [
                     '//*[@id="MainContent_pnlCampos"]/span[2]',
                     '#MainContent_pnlCampos span:nth-child(2)',
                     '.status-projeto',
-                    '[class*="status"]'
+                    '[class*="status"]',
+                    '//span[contains(@id, "MainContent_pnlCampos")]//span[2]'
                 ]
                 
                 status_atual = None
@@ -296,9 +391,9 @@ async def aguardar_status_em_agendamento(page):
                 for seletor in status_seletores:
                     try:
                         if seletor.startswith('//'):
-                            status_element = await page.wait_for_selector(seletor, timeout=2000)
+                            status_element = await page.wait_for_selector(seletor, timeout=3000)
                         else:
-                            status_element = await page.wait_for_selector(seletor, timeout=2000)
+                            status_element = await page.wait_for_selector(seletor, timeout=3000)
                             
                         if status_element:
                             status_atual = await status_element.text_content()
@@ -314,19 +409,34 @@ async def aguardar_status_em_agendamento(page):
                     # Verifica se chegou no status desejado
                     if any(palavra in status_lower for palavra in ['agendamento', 'em agendamento', 'agendado']):
                         print("✅ Status 'Em Agendamento' detectado!")
-                        return True
+                        
+                        # Aguarda mais um pouco para garantir estabilidade
+                        await asyncio.sleep(3)
+                        
+                        # Verifica novamente para confirmar
+                        try:
+                            status_element_conf = await page.wait_for_selector('//*[@id="MainContent_pnlCampos"]/span[2]', timeout=5000)
+                            status_confirmacao = await status_element_conf.text_content()
+                            if 'agendamento' in status_confirmacao.lower():
+                                print(f"✅ Status confirmado: '{status_confirmacao}'")
+                                return True
+                            else:
+                                print(f"⚠️ Status mudou durante confirmação: '{status_confirmacao}'. Continuando verificação...")
+                        except:
+                            print("⚠️ Não foi possível confirmar status, mas detectado anteriormente. Prosseguindo...")
+                            return True
                     
                     # Se ainda está em processamento/salvamento, aguarda mais
                     if any(palavra in status_lower for palavra in ['salvando', 'processando', 'carregando', 'aguarde']):
                         print(f"  Status em processamento: '{status_atual}', aguardando...")
-                        await asyncio.sleep(3)
+                        await asyncio.sleep(4)  # Aguarda mais tempo durante processamento
                         tentativa += 1
                         continue
                     
                     # Se está aberto ainda, aguarda um pouco mais
                     if 'aberto' in status_lower:
-                        print(f"  Status ainda 'Aberto', aguardando mudança...")
-                        await asyncio.sleep(2)
+                        print(f"  Status ainda 'Aberto', aguardando mudança... (tentativa {tentativa + 1})")
+                        await asyncio.sleep(3)  # Aguarda mais tempo quando está aberto
                         tentativa += 1
                         continue
                         
@@ -345,18 +455,31 @@ async def aguardar_status_em_agendamento(page):
                 
             except Exception as e:
                 print(f"  ⚠️ Erro ao verificar status (tentativa {tentativa + 1}): {e}")
-                await asyncio.sleep(2)
+                await asyncio.sleep(3)  # Aguarda mais tempo em caso de erro
                 tentativa += 1
                 continue
         
         print("⚠️ Timeout: Status não mudou para 'Em Agendamento' no tempo esperado")
         print("📝 Tentando prosseguir mesmo sem confirmação do status...")
+        
+        # Última verificação antes de desistir
+        try:
+            print("🔍 Última verificação de status antes de prosseguir...")
+            status_element_final = await page.wait_for_selector('//*[@id="MainContent_pnlCampos"]/span[2]', timeout=5000)
+            if status_element_final:
+                status_final = await status_element_final.text_content()
+                print(f"📋 Status final encontrado: '{status_final}'")
+                if 'agendamento' in status_final.lower():
+                    print("✅ Status 'Em Agendamento' encontrado na verificação final!")
+                    return True
+        except:
+            print("⚠️ Verificação final de status falhou")
+        
         return False
         
     except Exception as e:
         print(f"❌ Erro ao aguardar status 'Em Agendamento': {e}")
         logging.error(f"Erro ao aguardar status Em Agendamento: {e}")
-        return False
         return False
 
 
@@ -406,8 +529,12 @@ async def navegar_para_ativacao_corrigido(page):
                         await elemento_ativacao.click(force=True)
                         print(f"  ✅ SUCESSO: Clique realizado no XPath {i}")
                         
-                        # Aguarda carregamento
+                        # CRUCIAL: Aguarda gif de carregamento após navegar para ativação
+                        print("⏳ Aguardando gif de carregamento após navegar para ativação...")
                         await espera_gif_carregamento(page)
+                        print("✅ Gif de carregamento concluído após navegação")
+                        
+                        # Aguarda carregamento adicional
                         await asyncio.sleep(3)
                         
                         return True
@@ -1208,42 +1335,85 @@ async def executar_preenchimentos_ativacao(page, cod_cir, ponta, solid, oe, desi
         try:
             print("=== CAPTURANDO INFORMAÇÕES DO PROJETO NA ATIVAÇÃO ===")
             
-            # Aguarda a presença do elemento que contém dados do projeto na ativação
-            dados_element_ativacao = await page.wait_for_selector(
-                '//*[@id="MainContent_pnlCampos"]/span[1]', timeout=10000)
+            # Aguarda mais tempo e tenta múltiplas estratégias para capturar as informações
+            numero_projeto_ativacao = "Projeto não identificado"
+            status_ativacao = "Status não identificado"
             
-            if dados_element_ativacao:
-                numero_projeto_ativacao = await dados_element_ativacao.text_content()
-                print(f"📋 Dados do Projeto na Ativação: {numero_projeto_ativacao}")
+            # Aguarda carregamento mais robusto
+            await asyncio.sleep(2)
+            
+            # Estratégia 1: Seletores originais
+            seletores_projeto = [
+                '//*[@id="MainContent_pnlCampos"]/span[1]',
+                '//*[@id="MainContent_pnlCampos"]//span[1]',
+                '//span[contains(@id, "MainContent_pnlCampos")]//span[1]',
+                '#MainContent_pnlCampos span:first-child',
+                '/html/body/form/div[3]/div[5]/div[2]/table/tbody/tr[2]/td/div/div/span[1]'
+            ]
+            
+            seletores_status = [
+                '//*[@id="MainContent_pnlCampos"]/span[2]',
+                '//*[@id="MainContent_pnlCampos"]//span[2]',
+                '//span[contains(@id, "MainContent_pnlCampos")]//span[2]',
+                '#MainContent_pnlCampos span:nth-child(2)',
+                '/html/body/form/div[3]/div[5]/div[2]/table/tbody/tr[2]/td/div/div/span[2]'
+            ]
+            
+            # Tenta capturar o número do projeto
+            for seletor in seletores_projeto:
+                try:
+                    dados_element = await page.wait_for_selector(seletor, timeout=5000)
+                    if dados_element:
+                        numero_projeto_ativacao = await dados_element.text_content()
+                        if numero_projeto_ativacao and numero_projeto_ativacao.strip():
+                            print(f"📋 Dados do Projeto na Ativação capturados: {numero_projeto_ativacao}")
+                            break
+                except Exception as e:
+                    print(f"  ⚠️ Seletor de projeto falhou: {seletor[:50]}... - {e}")
+                    continue
+            
+            # Tenta capturar o status
+            for seletor in seletores_status:
+                try:
+                    status_element = await page.wait_for_selector(seletor, timeout=5000)
+                    if status_element:
+                        status_ativacao = await status_element.text_content()
+                        if status_ativacao and status_ativacao.strip():
+                            print(f"📊 Status do Projeto na Ativação capturado: {status_ativacao}")
+                            break
+                except Exception as e:
+                    print(f"  ⚠️ Seletor de status falhou: {seletor[:50]}... - {e}")
+                    continue
+            
+            # Se ainda não conseguiu capturar, tenta estratégias alternativas
+            if numero_projeto_ativacao == "Projeto não identificado":
+                try:
+                    # Busca por qualquer span que contenha números (possível número de projeto)
+                    spans_numericos = await page.query_selector_all('//span[contains(text(), "-") and string-length(text()) > 5]')
+                    for span in spans_numericos:
+                        texto = await span.text_content()
+                        if texto and any(char.isdigit() for char in texto):
+                            numero_projeto_ativacao = texto
+                            print(f"📋 Projeto alternativo encontrado: {numero_projeto_ativacao}")
+                            break
+                except Exception as e:
+                    print(f"  ⚠️ Busca alternativa de projeto falhou: {e}")
+            
+            # Log das informações capturadas
+            if numero_projeto_ativacao != "Projeto não identificado":
+                print(f"✅ Número do projeto na ativação: {numero_projeto_ativacao}")
             else:
-                print("⚠️  Dados do projeto na ativação não encontrados")
-                numero_projeto_ativacao = "Projeto não identificado"
-            
-            # Aguarda a presença do elemento que indica o status do projeto na ativação
-            status_element_ativacao = await page.wait_for_selector(
-                '//*[@id="MainContent_pnlCampos"]/span[2]', timeout=10000)
-            
-            if status_element_ativacao:
-                status_ativacao = await status_element_ativacao.text_content()
-                print(f"📊 Status do Projeto na Ativação: {status_ativacao}")
+                print("⚠️ Não foi possível capturar o número do projeto na ativação")
+                
+            if status_ativacao != "Status não identificado":
+                print(f"✅ Status na ativação: {status_ativacao}")
             else:
-                print("⚠️  Status do projeto na ativação não encontrado")
-                status_ativacao = "Status não identificado"
-            
-            # Verifica XPath alternativo se necessário
-            try:
-                dados_alt_element = await page.wait_for_selector(
-                    '/html/body/form/div[3]/div[5]/div[2]/table/tbody/tr[2]/td/div/div/span[1]', timeout=5000)
-                if dados_alt_element:
-                    numero_projeto_alt = await dados_alt_element.text_content()
-                    print(f"📋 Dados alternativos do projeto: {numero_projeto_alt}")
-            except Exception:
-                print("ℹ️  XPath alternativo para dados do projeto não encontrado")
+                print("⚠️ Não foi possível capturar o status na ativação")
                 
         except Exception as e:
-            print(f"⚠️  Erro ao capturar informações do projeto na ativação: {e}")
-            numero_projeto_ativacao = "Erro na captura"
-            status_ativacao = "Erro na captura"
+            print(f"⚠️ Erro geral ao capturar informações do projeto na ativação: {e}")
+            numero_projeto_ativacao = "Projeto não identificado"
+            status_ativacao = "Status não identificado"
         
         # Verifica estados finalizados/cancelados na ATIVAÇÃO
         try:
@@ -1345,8 +1515,60 @@ async def executar_preenchimentos_ativacao(page, cod_cir, ponta, solid, oe, desi
         print(f"📋 Projeto na Ativação: {numero_projeto_ativacao}")
         print(f"📊 Status Final: {status_ativacao}")
 
+        # CRUCIAL: SALVAR OS PREENCHIMENTOS DA ATIVAÇÃO
         if sucessos > falhas:
             print('✅ Preenchimentos finais de ativação realizados com sucesso majoritário')
+            
+            # Salvar os dados da ativação - IGUAL À PRÉ-ATIVAÇÃO
+            print("=== SALVANDO DADOS DA ATIVAÇÃO ===")
+            try:
+                # Importar a função de salvamento
+                from Execucao.utils.preenchimento import clicar_salvar_avancar
+                
+                print("💾 Clicando em 'Salvar e Avançar' na ativação...")
+                resultado_salvamento = await clicar_salvar_avancar(page)
+                
+                if resultado_salvamento:
+                    print("✅ Dados da ativação salvos com sucesso!")
+                    
+                    # Aguardar um pouco após o salvamento para estabilizar
+                    await asyncio.sleep(2)
+                    
+                    # Tratar possíveis alertas após o salvamento
+                    try:
+                        from Execucao.services.tratar_alerta import tratar_alerta
+                        await tratar_alerta(page)
+                        print("✅ Alertas pós-salvamento tratados")
+                    except Exception as e:
+                        print(f"⚠️ Erro ao tratar alertas pós-salvamento: {e}")
+                    
+                    # AVANÇAR STATUS PARA "EM AGENDAMENTO" - IGUAL À PRÉ-ATIVAÇÃO
+                    print("=== AVANÇANDO STATUS DA ATIVAÇÃO ===")
+                    try:
+                        # Importar a função de próximo status
+                        from Execucao.utils.preenchimento import proximo_status
+                        
+                        print("🔄 Mudando status da ativação para 'Em Agendamento'...")
+                        await proximo_status(page)
+                        
+                        # Aguardar um pouco após mudança de status
+                        await asyncio.sleep(2)
+                        print("✅ Status da ativação avançado com sucesso!")
+                        
+                    except Exception as e:
+                        print(f"⚠️ Erro ao avançar status da ativação: {e}")
+                        logging.error(f"Erro ao avançar status da ativação: {e}")
+                        # Não retorna erro aqui pois o salvamento foi feito com sucesso
+                    
+                else:
+                    print("❌ Falha ao salvar dados da ativação")
+                    return False, numero_projeto_ativacao
+                    
+            except Exception as e:
+                print(f"❌ Erro durante o salvamento da ativação: {e}")
+                logging.error(f"Erro durante salvamento da ativação: {e}")
+                return False, numero_projeto_ativacao
+            
             return True, numero_projeto_ativacao  # Retorna True e o número do projeto
         else:
             print('⚠️  Muitas falhas nos preenchimentos da ativação')
@@ -1354,7 +1576,20 @@ async def executar_preenchimentos_ativacao(page, cod_cir, ponta, solid, oe, desi
 
     except Exception as e:
         logging.error(f'❌ Erro geral nos preenchimentos de ativação: {e}')
-        return False, "Erro na captura"  # Retorna False e erro
+        print(f'❌ Erro geral nos preenchimentos de ativação: {e}')
+        
+        # Tenta capturar informações mesmo em caso de erro
+        try:
+            numero_projeto_erro = "Projeto não identificado"
+            # Última tentativa de capturar informações
+            dados_erro = await page.query_selector('//*[@id="MainContent_pnlCampos"]//span[1]')
+            if dados_erro:
+                numero_projeto_erro = await dados_erro.text_content()
+                print(f"📋 Projeto capturado em erro: {numero_projeto_erro}")
+        except:
+            numero_projeto_erro = "Projeto não identificado"
+            
+        return False, numero_projeto_erro  # Retorna False e informação capturada
 
 
 async def abrir_pre_ativacao(
