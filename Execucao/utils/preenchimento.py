@@ -992,7 +992,7 @@ async def proximo_status(page):
             ('Não Ponta', 'input[type="radio"]:not([value="A"]):not([value="B"])'),
         ]
         
-        print("📋 Procurando botão 'Em Agendamento' com múltiplas estratégias...")
+        print("[DADOS] Procurando botão 'Em Agendamento' com múltiplas estratégias...")
         
         for nome_estrategia, seletor in estrategias_agendamento:
             try:
@@ -1102,7 +1102,7 @@ async def proximo_status(page):
             ('Name btnOK', 'input[name*="btnOK"] | button[name*="btnOK"]')
         ]
         
-        print("📋 Procurando botão 'OK' com múltiplas estratégias...")
+        print("[DADOS] Procurando botão 'OK' com múltiplas estratégias...")
         
         for nome_estrategia, seletor in estrategias_ok:
             try:
