@@ -47,7 +47,20 @@ async def tratar_alerta(page):
                     print(f"[ALERTA] ALERTA: {alert_text}")
                     logging.info(f"Alerta detectado: {alert_text}")
                     
-                    # Tentar aceitar apenas uma vez
+                    # Verificar se é erro de CAPTCHA e tratá-lo adequadamente
+                    captcha_keywords = [
+                        'captcha', 'código', 'verificação', 'imagem', 'inválido', 
+                        'incorreto', 'código de segurança', 'texto da imagem'
+                    ]
+                    
+                    if any(keyword in alert_text.lower() for keyword in captcha_keywords):
+                        print(f"[CAPTCHA] ERRO DE CAPTCHA DETECTADO: {alert_text}")
+                        logging.error(f"CAPTCHA_ERROR: {alert_text}")
+                        # Aceitar o diálogo antes de lançar exceção
+                        await dialog.accept()
+                        raise Exception(f"CAPTCHA_ERROR: {alert_text}")
+                    
+                    # Tentar aceitar apenas uma vez para alertas normais
                     await dialog.accept()
                     print("[SUCESSO] Alerta aceito com sucesso")
                     logging.info("Alerta aceito")

@@ -9,33 +9,9 @@ async def preencher_captcha_e_enviar(page, login, senha):
     Realiza o login no sistema, preenchendo login, senha e captcha.
     Retorna True se login for bem-sucedido, False caso contrário.
     Em caso de erro de CAPTCHA, força o encerramento da execução.
+    Usa o sistema centralizado de alertas para evitar conflitos.
     """
     logging.info("Abrindo o navegador e acessando a página de login.")
-    
-    # Variável para controlar se houve erro de CAPTCHA
-    captcha_error_detected = False
-    
-    async def handle_dialog_with_error_control(dialog):
-        """
-        Manipula alertas/dialogs e detecta erros de CAPTCHA
-        """
-        nonlocal captcha_error_detected
-        alert_text = dialog.message.lower()
-        
-        logging.error(f"[ALERTA] ALERTA DETECTADO: {dialog.message}")
-        
-        # Verifica se é erro relacionado ao CAPTCHA
-        captcha_error_keywords = [
-            'captcha', 'código', 'verificação', 'imagem', 'inválido', 
-            'incorreto', 'código de segurança', 'texto da imagem'
-        ]
-        
-        if any(keyword in alert_text for keyword in captcha_error_keywords):
-            captcha_error_detected = True
-            logging.error("[ERRO] ERRO DE CAPTCHA DETECTADO! Finalizando execução...")
-            
-        await dialog.accept()
-        return captcha_error_detected
     
     try:
         await page.goto('https://secure.embratel.com.br/wfep/NovoLogin.aspx')
@@ -73,24 +49,16 @@ async def preencher_captcha_e_enviar(page, login, senha):
             logging.info(f"[LOGIN] CAPTCHA extraído: {texto_captcha}")
             await element_captcha.fill(texto_captcha)
             
-            # Registra o handler de diálogos ANTES de clicar
-            page.on("dialog", handle_dialog_with_error_control)
-            
             print("[CARREGANDO] Enviando login...")
             await element_botao_login.click()
 
-            # Aguarda um tempo para verificar se houve erro
-            await asyncio.sleep(5)  # Aguarda 5 segundos para alertas aparecerem
-            
-            # Verifica se houve erro de CAPTCHA
-            if captcha_error_detected:
-                logging.error("[ERRO] ERRO DE CAPTCHA CONFIRMADO! Encerrando execução...")
-                raise Exception("CAPTCHA_ERROR: Erro no CAPTCHA detectado. Execução finalizada.")
+            # Aguarda para verificar o resultado do login
+            await asyncio.sleep(8)  # Aguarda tempo suficiente para processar
             
             # Aguarda mais um pouco para verificar se a página mudou (login bem-sucedido)
             try:
                 # Tenta detectar se houve redirecionamento ou mudança na página
-                await page.wait_for_url('**/*', timeout=10000)  # Aguarda mudança na URL
+                await page.wait_for_url('**/*', timeout=15000)  # Aguarda mudança na URL
                 
                 # Verifica se ainda está na página de login
                 login_elements = await page.query_selector_all('#Login1')
@@ -99,15 +67,9 @@ async def preencher_captcha_e_enviar(page, login, senha):
                     return True
                 else:
                     logging.warning("[AVISO] Ainda na página de login. Possível erro.")
-                    if captcha_error_detected:
-                        raise Exception("CAPTCHA_ERROR: Login falhou - erro de CAPTCHA.")
                     return False
                     
             except Exception as e:
-                if captcha_error_detected:
-                    logging.error("[ERRO] ERRO DE CAPTCHA DURANTE VERIFICAÇÃO!")
-                    raise Exception("CAPTCHA_ERROR: Erro no CAPTCHA detectado durante verificação.")
-                
                 logging.info("[SUCESSO] Nenhum alerta detectado. Login provavelmente realizado com sucesso!")
                 return True
 

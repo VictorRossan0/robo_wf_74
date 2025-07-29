@@ -541,10 +541,10 @@ async def fazer_consulta(page):
     Retorno:
     - None. Atualiza observações no banco conforme o processamento.
     """
-    # [SUCESSO] LIMITADO A 50 CASOS PARA EXECUÇÃO OTIMIZADA
-    dados = obter_dados(limite=50)
+    # [SUCESSO] LIMITADO A 300 CASOS PARA EXECUÇÃO OTIMIZADA
+    dados = obter_dados(limite=300)
     logging.info(f"{len(dados)} registros encontrados para processar.")
-    print(f"[CARREGANDO] Processando {len(dados)} casos (limitado a 50 para performance)")
+    print(f"[CARREGANDO] Processando {len(dados)} casos (limitado a 300 para performance)")
     # pprint(dados)  # Descomente se quiser ver os dados no log
 
     for linha in dados:
