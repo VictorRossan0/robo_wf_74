@@ -5,7 +5,7 @@
 
 substituicao_antiga = '''        # Aguardar e tratar popup de alerta obrigatório após clicar OK
         if sucesso_ok:
-            print("🔄 Aguardando popup de alerta após clicar OK...")
+            print("[CARREGANDO] Aguardando popup de alerta após clicar OK...")
             alerta_tratado = False
             
             # Aguardar o alerta aparecer (pode demorar um pouco)
@@ -22,33 +22,33 @@ substituicao_antiga = '''        # Aguardar e tratar popup de alerta obrigatóri
                     
                     # Tratar alertas via função específica
                     await tratar_alerta(page)
-                    print("✅ Popup de alerta tratado com sucesso")
+                    print("[SUCESSO] Popup de alerta tratado com sucesso")
                     alerta_tratado = True
                     break
                     
                 except Exception as e:
-                    print(f"⚠️ Tentativa {tentativa + 1} de tratar alerta falhou: {e}")
+                    print(f"[AVISO] Tentativa {tentativa + 1} de tratar alerta falhou: {e}")
                     continue
             
             if not alerta_tratado:
-                print("⚠️ Não foi possível tratar o popup de alerta, continuando...")
+                print("[AVISO] Não foi possível tratar o popup de alerta, continuando...")
             
             # Aguardar carregamento da página após o alerta
-            print("🔄 Aguardando carregamento da página após popup...")'''
+            print("[CARREGANDO] Aguardando carregamento da página após popup...")'''
 
 substituicao_nova = '''        # Aguardar e tratar popup de alerta obrigatório após clicar OK
         if sucesso_ok:
-            print("🔄 Aguardando popup de alerta após clicar OK...")
+            print("[CARREGANDO] Aguardando popup de alerta após clicar OK...")
             
             # Usar apenas o sistema centralizado de alertas
             try:
                 await tratar_alerta(page)
-                print("✅ Sistema de popup executado")
+                print("[SUCESSO] Sistema de popup executado")
             except Exception as e:
-                print(f"⚠️ Erro no sistema de popup: {e}")
+                print(f"[AVISO] Erro no sistema de popup: {e}")
             
             # Aguardar carregamento da página após o popup
-            print("🔄 Aguardando carregamento da página...")'''
+            print("[CARREGANDO] Aguardando carregamento da página...")'''
 
 print("Arquivo de correção criado.")
 print("A substituição deve ser feita manualmente no preenchimento.py")

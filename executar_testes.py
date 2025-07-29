@@ -79,16 +79,16 @@ def executar_testes():
             )
             
             if resultado.returncode == 0:
-                print("✅ PASSOU")
+                print("[SUCESSO] PASSOU")
                 resultados.append((teste['nome'], "PASSOU"))
             else:
-                print("❌ FALHOU")
+                print("[ERRO] FALHOU")
                 print("STDOUT:", resultado.stdout[-500:])  # Últimas 500 chars
                 print("STDERR:", resultado.stderr[-500:])  # Últimas 500 chars
                 resultados.append((teste['nome'], "FALHOU"))
                 
         except subprocess.TimeoutExpired:
-            print("⏱️ TIMEOUT")
+            print("[TIMEOUT] TIMEOUT")
             resultados.append((teste['nome'], "TIMEOUT"))
         except Exception as e:
             print(f"💥 ERRO: {e}")
@@ -96,23 +96,23 @@ def executar_testes():
     
     # Resumo
     print("\n" + "=" * 50)
-    print("📊 RESUMO DOS TESTES")
+    print("[RELATORIO] RESUMO DOS TESTES")
     print("=" * 50)
     
     for nome, status in resultados:
-        emoji = "✅" if status == "PASSOU" else "❌"
+        emoji = "[SUCESSO]" if status == "PASSOU" else "[ERRO]"
         print(f"{emoji} {nome}: {status}")
     
     # Estatísticas
     passou = sum(1 for _, status in resultados if status == "PASSOU")
     total = len(resultados)
-    print(f"\n📈 {passou}/{total} conjuntos de testes passaram")
+    print(f"\n[CRESCIMENTO] {passou}/{total} conjuntos de testes passaram")
     
     if passou == total:
-        print("🎉 Todos os testes passaram!")
+        print("[CELEBRACAO] Todos os testes passaram!")
         return 0
     else:
-        print("⚠️ Alguns testes falharam. Verifique os logs acima.")
+        print("[AVISO] Alguns testes falharam. Verifique os logs acima.")
         return 1
 
 

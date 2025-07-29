@@ -77,34 +77,34 @@ async def executar_ativacao_otimizada(
 
                 # Clica no botão "Iniciar" se disponível
                 try:
-                    print('🔍 Procurando botão "Iniciar" para novos projetos...')
+                    print('[BUSCAR] Procurando botão "Iniciar" para novos projetos...')
                     iniciarItem = await espera_elemento_selecionavel(
                         page, '//*[@id="MainContent_btnStart"]')
                     if iniciarItem:
                         await iniciarItem.click()
-                        print('✅ Botão "Iniciar" clicado com sucesso.')
+                        print('[SUCESSO] Botão "Iniciar" clicado com sucesso.')
                         # Aguarda carregamento após clicar em Iniciar
                         await asyncio.sleep(3)
                         await espera_gif_carregamento(page)
-                        print("🔄 Aguardando carregamento após clicar em 'Iniciar'...")
+                        print("[CARREGANDO] Aguardando carregamento após clicar em 'Iniciar'...")
                     else:
-                        print('⚠️ Botão "Iniciar" não encontrado')
+                        print('[AVISO] Botão "Iniciar" não encontrado')
                 except Exception as e:
-                    print(f'❌ Erro ao clicar no item "Iniciar": {e}')
+                    print(f'[ERRO] Erro ao clicar no item "Iniciar": {e}')
                     logging.warning(f'Erro ao clicar no botão Iniciar: {e}')
         else:
             print('Projeto antigo, ignorando a interação com "Executar Mux".')
             # Para projetos antigos, ainda precisamos aguardar o carregamento
-            print("🔄 Aguardando carregamento da página para projeto antigo...")
+            print("[CARREGANDO] Aguardando carregamento da página para projeto antigo...")
             await asyncio.sleep(3)
             await espera_gif_carregamento(page)
     except Exception as e:
-        print(f'❌ Erro ao encontrar o botão Executar Mux: {e}')
+        print(f'[ERRO] Erro ao encontrar o botão Executar Mux: {e}')
         logging.warning(f'Erro ao encontrar botão Executar Mux: {e}')
 
     # Validação única de status com timeout aumentado e estratégias múltiplas
     try:
-        print("🔍 Aguardando carregamento da página de ativação...")
+        print("[BUSCAR] Aguardando carregamento da página de ativação...")
         
         # Aguarda carregamento da página com timeout estendido
         await asyncio.sleep(3)  # Tempo adicional para estabilização
@@ -120,24 +120,24 @@ async def executar_ativacao_otimizada(
         
         for selector in status_selectors:
             try:
-                print(f"🔄 Tentando seletor de status: {selector[:50]}...")
+                print(f"[CARREGANDO] Tentando seletor de status: {selector[:50]}...")
                 status_element = await page.wait_for_selector(selector, timeout=30000)  # Aumentado para 30s
                 if status_element:
-                    print(f"✅ Status encontrado com: {selector[:50]}...")
+                    print(f"[SUCESSO] Status encontrado com: {selector[:50]}...")
                     break
             except Exception as e:
-                print(f"⚠️ Seletor {selector[:30]}... falhou: {str(e)[:50]}...")
+                print(f"[AVISO] Seletor {selector[:30]}... falhou: {str(e)[:50]}...")
                 continue
         
         if not status_element:
             # Última tentativa com aguardo de carregamento da página
-            print("🔄 Última tentativa - aguardando estabilização da página...")
+            print("[CARREGANDO] Última tentativa - aguardando estabilização da página...")
             await page.wait_for_load_state('networkidle', timeout=30000)
             await asyncio.sleep(2)
             status_element = await page.wait_for_selector('//*[@id="MainContent_pnlCampos"]/span[2]', timeout=20000)
         
         validacaoStatus = await status_element.text_content()
-        print(f"✅ Status do projeto: {validacaoStatus}")
+        print(f"[SUCESSO] Status do projeto: {validacaoStatus}")
 
         # Múltiplas estratégias para encontrar os dados do projeto
         dados_element = None
@@ -231,11 +231,11 @@ async def executar_ativacao_otimizada(
         
         # Verifica se a ativação foi bem-sucedida
         if not resultado_ativacao:
-            print("⚠️ Ativação não foi concluída com sucesso")
+            print("[AVISO] Ativação não foi concluída com sucesso")
             
         # Captura o número do projeto final após ativação (pode ter mudado)
         try:
-            print('🔍 Capturando número do projeto final após ativação...')
+            print('[BUSCAR] Capturando número do projeto final após ativação...')
             
             # Múltiplas estratégias para capturar o projeto final
             numero_projeto_final = None
@@ -252,7 +252,7 @@ async def executar_ativacao_otimizada(
                     if dados_finais:
                         numero_projeto_final = await dados_finais.text_content()
                         if numero_projeto_final and numero_projeto_final.strip():
-                            print(f"✅ Número do projeto final capturado: {numero_projeto_final}")
+                            print(f"[SUCESSO] Número do projeto final capturado: {numero_projeto_final}")
                             break
                 except Exception:
                     continue
@@ -336,16 +336,16 @@ async def replicar_ficha_otimizada(page):
 
         # Clica no botão iniciar se disponível
         try:
-            print('🔍 Procurando botão "Iniciar" na replicação...')
+            print('[BUSCAR] Procurando botão "Iniciar" na replicação...')
             iniciarItem = await espera_elemento_selecionavel(
                 page, '//*[@id="MainContent_btnStart"]')
             if iniciarItem:
                 await iniciarItem.click()
-                print('✅ Botão "Iniciar" clicado com sucesso na replicação.')
+                print('[SUCESSO] Botão "Iniciar" clicado com sucesso na replicação.')
             else:
-                print('⚠️ Botão "Iniciar" não encontrado na replicação')
+                print('[AVISO] Botão "Iniciar" não encontrado na replicação')
         except Exception as e:
-            print(f'❌ Erro ao clicar no item "Iniciar" na replicação: {e}')
+            print(f'[ERRO] Erro ao clicar no item "Iniciar" na replicação: {e}')
             logging.warning(f'Erro ao clicar no botão Iniciar na replicação: {e}')
 
     except Exception as e:
@@ -408,7 +408,7 @@ async def aguardar_status_em_agendamento(page):
                     
                     # Verifica se chegou no status desejado
                     if any(palavra in status_lower for palavra in ['agendamento', 'em agendamento', 'agendado']):
-                        print("✅ Status 'Em Agendamento' detectado!")
+                        print("[SUCESSO] Status 'Em Agendamento' detectado!")
                         
                         # Aguarda mais um pouco para garantir estabilidade
                         await asyncio.sleep(3)
@@ -418,12 +418,12 @@ async def aguardar_status_em_agendamento(page):
                             status_element_conf = await page.wait_for_selector('//*[@id="MainContent_pnlCampos"]/span[2]', timeout=5000)
                             status_confirmacao = await status_element_conf.text_content()
                             if 'agendamento' in status_confirmacao.lower():
-                                print(f"✅ Status confirmado: '{status_confirmacao}'")
+                                print(f"[SUCESSO] Status confirmado: '{status_confirmacao}'")
                                 return True
                             else:
-                                print(f"⚠️ Status mudou durante confirmação: '{status_confirmacao}'. Continuando verificação...")
+                                print(f"[AVISO] Status mudou durante confirmação: '{status_confirmacao}'. Continuando verificação...")
                         except:
-                            print("⚠️ Não foi possível confirmar status, mas detectado anteriormente. Prosseguindo...")
+                            print("[AVISO] Não foi possível confirmar status, mas detectado anteriormente. Prosseguindo...")
                             return True
                     
                     # Se ainda está em processamento/salvamento, aguarda mais
@@ -442,43 +442,43 @@ async def aguardar_status_em_agendamento(page):
                         
                     # Status finalizado ou erro - pode tentar prosseguir
                     if any(palavra in status_lower for palavra in ['finalizado', 'concluído', 'erro', 'cancelado']):
-                        print(f"⚠️ Status final detectado: '{status_atual}'. Tentando prosseguir...")
+                        print(f"[AVISO] Status final detectado: '{status_atual}'. Tentando prosseguir...")
                         return False
                         
                     # Outros status que indicam progresso
                     print(f"  Status atual: '{status_atual}', continuando verificação...")
                 else:
-                    print(f"  ⚠️ Não foi possível obter status na tentativa {tentativa + 1}")
+                    print(f"  [AVISO] Não foi possível obter status na tentativa {tentativa + 1}")
                     
                 await asyncio.sleep(2)
                 tentativa += 1
                 
             except Exception as e:
-                print(f"  ⚠️ Erro ao verificar status (tentativa {tentativa + 1}): {e}")
+                print(f"  [AVISO] Erro ao verificar status (tentativa {tentativa + 1}): {e}")
                 await asyncio.sleep(3)  # Aguarda mais tempo em caso de erro
                 tentativa += 1
                 continue
         
-        print("⚠️ Timeout: Status não mudou para 'Em Agendamento' no tempo esperado")
-        print("📝 Tentando prosseguir mesmo sem confirmação do status...")
+        print("[AVISO] Timeout: Status não mudou para 'Em Agendamento' no tempo esperado")
+        print("[NOTA] Tentando prosseguir mesmo sem confirmação do status...")
         
         # Última verificação antes de desistir
         try:
-            print("🔍 Última verificação de status antes de prosseguir...")
+            print("[BUSCAR] Última verificação de status antes de prosseguir...")
             status_element_final = await page.wait_for_selector('//*[@id="MainContent_pnlCampos"]/span[2]', timeout=5000)
             if status_element_final:
                 status_final = await status_element_final.text_content()
                 print(f"📋 Status final encontrado: '{status_final}'")
                 if 'agendamento' in status_final.lower():
-                    print("✅ Status 'Em Agendamento' encontrado na verificação final!")
+                    print("[SUCESSO] Status 'Em Agendamento' encontrado na verificação final!")
                     return True
         except:
-            print("⚠️ Verificação final de status falhou")
+            print("[AVISO] Verificação final de status falhou")
         
         return False
         
     except Exception as e:
-        print(f"❌ Erro ao aguardar status 'Em Agendamento': {e}")
+        print(f"[ERRO] Erro ao aguardar status 'Em Agendamento': {e}")
         logging.error(f"Erro ao aguardar status Em Agendamento: {e}")
         return False
 
@@ -488,7 +488,7 @@ async def navegar_para_ativacao_corrigido(page):
     Método CORRIGIDO baseado nos XPaths exatos fornecidos pelo usuário
     """
     try:
-        print("🎯 USANDO MÉTODO CORRIGIDO - XPaths fornecidos pelo usuário")
+        print("[ALVO] USANDO MÉTODO CORRIGIDO - XPaths fornecidos pelo usuário")
         
         # Aguarda um pouco para a página estabilizar após mudança de status
         await asyncio.sleep(3)
@@ -527,22 +527,22 @@ async def navegar_para_ativacao_corrigido(page):
                         
                         # Clica no elemento
                         await elemento_ativacao.click(force=True)
-                        print(f"  ✅ SUCESSO: Clique realizado no XPath {i}")
+                        print(f"  [SUCESSO] SUCESSO: Clique realizado no XPath {i}")
                         
                         # CRUCIAL: Aguarda gif de carregamento após navegar para ativação
                         print("⏳ Aguardando gif de carregamento após navegar para ativação...")
                         await espera_gif_carregamento(page)
-                        print("✅ Gif de carregamento concluído após navegação")
+                        print("[SUCESSO] Gif de carregamento concluído após navegação")
                         
                         # Aguarda carregamento adicional
                         await asyncio.sleep(3)
                         
                         return True
                     else:
-                        print(f"  ⚠️ Elemento encontrado mas não é 'Ativação': '{texto_elemento}'")
+                        print(f"  [AVISO] Elemento encontrado mas não é 'Ativação': '{texto_elemento}'")
                         
             except Exception as e:
-                print(f"  ❌ XPath {i} falhou: {e}")
+                print(f"  [ERRO] XPath {i} falhou: {e}")
                 continue
         
         # Se os XPaths diretos falharam, tenta com JavaScript baseado no href
@@ -579,21 +579,21 @@ async def navegar_para_ativacao_corrigido(page):
             """)
             
             if resultado['sucesso']:
-                print(f"  ✅ SUCESSO JavaScript: Clicou em '{resultado['texto']}' | {resultado['href']}")
+                print(f"  [SUCESSO] SUCESSO JavaScript: Clicou em '{resultado['texto']}' | {resultado['href']}")
                 await espera_gif_carregamento(page)
                 await asyncio.sleep(3)
                 return True
             else:
-                print("  ❌ JavaScript não encontrou link compatível")
+                print("  [ERRO] JavaScript não encontrou link compatível")
                 
         except Exception as e:
-            print(f"  ❌ JavaScript falhou: {e}")
+            print(f"  [ERRO] JavaScript falhou: {e}")
         
-        print("❌ FALHA: Método corrigido não conseguiu navegar para Ativação")
+        print("[ERRO] FALHA: Método corrigido não conseguiu navegar para Ativação")
         return False
         
     except Exception as e:
-        print(f"❌ Erro no método corrigido: {e}")
+        print(f"[ERRO] Erro no método corrigido: {e}")
         return False
 
 
@@ -602,7 +602,7 @@ async def debug_estado_pagina(page):
     Função de debug melhorada para entender o estado atual da página
     """
     try:
-        print("🔍 === DEBUG DETALHADO: ANALISANDO ESTADO DA PÁGINA ===")
+        print("[BUSCAR] === DEBUG DETALHADO: ANALISANDO ESTADO DA PÁGINA ===")
         
         # 1. Verifica URL atual
         url_atual = page.url
@@ -613,11 +613,11 @@ async def debug_estado_pagina(page):
             status_element = await page.query_selector('//*[@id="MainContent_pnlCampos"]/span[2]')
             if status_element:
                 status_atual = await status_element.text_content()
-                print(f"📊 Status atual: '{status_atual}'")
+                print(f"[RELATORIO] Status atual: '{status_atual}'")
             else:
-                print("❌ Status não encontrado")
+                print("[ERRO] Status não encontrado")
         except:
-            print("❌ Erro ao verificar status")
+            print("[ERRO] Erro ao verificar status")
         
         # 3. Verifica se os XPaths corretos existem
         xpaths_usuario = [
@@ -625,7 +625,7 @@ async def debug_estado_pagina(page):
             '/html/body/form/div[3]/div[4]/div/table/tbody/tr/td[1]/div[1]/ul/li/ul/li[2]/ul/li/a/table/tbody/tr/td[2]/a'
         ]
         
-        print("🎯 Verificando XPaths fornecidos pelo usuário:")
+        print("[ALVO] Verificando XPaths fornecidos pelo usuário:")
         for i, xpath in enumerate(xpaths_usuario, 1):
             try:
                 elemento = await page.query_selector(xpath)
@@ -633,11 +633,11 @@ async def debug_estado_pagina(page):
                     texto = await elemento.text_content()
                     href = await elemento.get_attribute('href')
                     visivel = await elemento.is_visible()
-                    print(f"  {i}. ✅ ENCONTRADO: '{texto}' | Visível: {'✅' if visivel else '❌'} | href: {href}")
+                    print(f"  {i}. [SUCESSO] ENCONTRADO: '{texto}' | Visível: {'[SUCESSO]' if visivel else '[ERRO]'} | href: {href}")
                 else:
-                    print(f"  {i}. ❌ NÃO ENCONTRADO: {xpath}")
+                    print(f"  {i}. [ERRO] NÃO ENCONTRADO: {xpath}")
             except Exception as e:
-                print(f"  {i}. ❌ ERRO: {e}")
+                print(f"  {i}. [ERRO] ERRO: {e}")
         
         # 4. Lista todos os links com 'default.aspx?ID=' no href
         try:
@@ -655,13 +655,13 @@ async def debug_estado_pagina(page):
             if links_default:
                 print(f"🔗 Links com 'default.aspx?ID=' encontrados ({len(links_default)}):")
                 for i, link in enumerate(links_default):
-                    status_vis = '✅' if link['visivel'] else '❌'
+                    status_vis = '[SUCESSO]' if link['visivel'] else '[ERRO]'
                     print(f"  {i+1}. {status_vis} '{link['texto']}' | ID: {link['id']}")
                     print(f"      href: {link['href']}")
             else:
-                print("❌ Nenhum link com 'default.aspx?ID=' encontrado")
+                print("[ERRO] Nenhum link com 'default.aspx?ID=' encontrado")
         except Exception as e:
-            print(f"❌ Erro ao listar links default.aspx: {e}")
+            print(f"[ERRO] Erro ao listar links default.aspx: {e}")
         
         # 5. Lista TODOS os links que contenham 'Ativação'
         try:
@@ -680,32 +680,32 @@ async def debug_estado_pagina(page):
             """)
             
             if links_ativacao:
-                print(f"🎯 Elementos com 'Ativação' encontrados ({len(links_ativacao)}):")
+                print(f"[ALVO] Elementos com 'Ativação' encontrados ({len(links_ativacao)}):")
                 for i, link in enumerate(links_ativacao):
-                    status_vis = '✅' if link['visivel'] else '❌'
+                    status_vis = '[SUCESSO]' if link['visivel'] else '[ERRO]'
                     print(f"  {i+1}. {status_vis} {link['tag']} | ID: {link['id']}")
                     print(f"      Texto: '{link['texto']}'")
                     print(f"      href: {link['href']}")
                     print(f"      Classes: {link['classes']}")
                     print()
             else:
-                print("❌ Nenhum elemento com 'Ativação' encontrado")
+                print("[ERRO] Nenhum elemento com 'Ativação' encontrado")
         except Exception as e:
-            print(f"❌ Erro ao listar elementos Ativação: {e}")
+            print(f"[ERRO] Erro ao listar elementos Ativação: {e}")
         
         # 6. Verifica menu Esteira
         try:
             esteira_existe = await page.query_selector('#BodyTop_mnEsteira')
             submenu_existe = await page.query_selector('#BodyTop_mnEsteira\\:submenu\\:20')
-            print(f"🔗 Menu Esteira existe: {'✅' if esteira_existe else '❌'}")
-            print(f"🎯 Submenu :20 existe: {'✅' if submenu_existe else '❌'}")
+            print(f"🔗 Menu Esteira existe: {'[SUCESSO]' if esteira_existe else '[ERRO]'}")
+            print(f"[ALVO] Submenu :20 existe: {'[SUCESSO]' if submenu_existe else '[ERRO]'}")
         except Exception as e:
-            print(f"❌ Erro ao verificar menus: {e}")
+            print(f"[ERRO] Erro ao verificar menus: {e}")
         
-        print("🔍 === FIM DO DEBUG DETALHADO ===\n")
+        print("[BUSCAR] === FIM DO DEBUG DETALHADO ===\n")
         
     except Exception as e:
-        print(f"❌ Erro no debug: {e}")
+        print(f"[ERRO] Erro no debug: {e}")
 
 
 async def navegar_para_ativacao_direto(page):
@@ -713,7 +713,7 @@ async def navegar_para_ativacao_direto(page):
     Estratégia direta de navegação para ativação - replica o método que funciona para Pré-Ativação
     """
     try:
-        print("🔄 Executando navegação direta para ativação...")
+        print("[CARREGANDO] Executando navegação direta para ativação...")
         
         # 1. Força um refresh da página para garantir estado limpo
         await page.reload(wait_until='networkidle')
@@ -735,10 +735,10 @@ async def navegar_para_ativacao_direto(page):
                     await page.mouse.move(center_x, center_y)
                     await page.mouse.click(center_x, center_y)
                     await asyncio.sleep(3)
-                    print("✅ Clique direto em 'Ativação' realizado (método Pré-Ativação)")
+                    print("[SUCESSO] Clique direto em 'Ativação' realizado (método Pré-Ativação)")
                     return True
         except Exception as e:
-            print(f"⚠️ Busca direta por 'Ativação' falhou: {e}")
+            print(f"[AVISO] Busca direta por 'Ativação' falhou: {e}")
 
         # 3. Se não funcionou direto, REPLICA O HOVER NO MENU PRINCIPAL (como na linha 590+)
         try:
@@ -752,7 +752,7 @@ async def navegar_para_ativacao_direto(page):
             
             if menu_principal:
                 await menu_principal.hover()
-                print("✅ Hover no menu principal realizado")
+                print("[SUCESSO] Hover no menu principal realizado")
                 await asyncio.sleep(2)
                 
                 # Agora busca por Ativação após o hover
@@ -770,12 +770,12 @@ async def navegar_para_ativacao_direto(page):
                             await page.mouse.move(center_x, center_y)
                             await page.mouse.click(center_x, center_y)
                             await asyncio.sleep(3)
-                            print("✅ Clique em 'Ativação' após hover realizado")
+                            print("[SUCESSO] Clique em 'Ativação' após hover realizado")
                             return True
                 except Exception as e:
-                    print(f"⚠️ Ativação não encontrada após hover: {e}")
+                    print(f"[AVISO] Ativação não encontrada após hover: {e}")
         except Exception as e:
-            print(f"⚠️ Hover no menu principal falhou: {e}")
+            print(f"[AVISO] Hover no menu principal falhou: {e}")
 
         # 4. JavaScript para forçar visibilidade (como na linha 632+)
         try:
@@ -808,17 +808,17 @@ async def navegar_para_ativacao_direto(page):
                     await page.mouse.move(center_x, center_y)
                     await page.mouse.click(center_x, center_y)
                     await asyncio.sleep(3)
-                    print("✅ Clique em 'Ativação' após JavaScript realizado")
+                    print("[SUCESSO] Clique em 'Ativação' após JavaScript realizado")
                     return True
         except Exception as e:
-            print(f"⚠️ Método JavaScript falhou: {e}")
+            print(f"[AVISO] Método JavaScript falhou: {e}")
             
-        print("❌ Todas as estratégias diretas falharam")
+        print("[ERRO] Todas as estratégias diretas falharam")
         return False
         
     except Exception as e:
         logging.error(f"Erro na navegação direta para ativação: {e}")
-        print(f"❌ Erro na navegação direta: {e}")
+        print(f"[ERRO] Erro na navegação direta: {e}")
         return False
 
 
@@ -972,11 +972,11 @@ async def navegar_para_ativacao_simplificado(page):
         except Exception as e:
             print(f"Método 4 falhou: {e}")
         
-        print("❌ FALHA: Todos os métodos de navegação falharam")
+        print("[ERRO] FALHA: Todos os métodos de navegação falharam")
         return False
         
     except Exception as e:
-        print(f"❌ ERRO GERAL na navegação simplificada: {e}")
+        print(f"[ERRO] ERRO GERAL na navegação simplificada: {e}")
         return False
 
 
@@ -1168,10 +1168,10 @@ async def executar_preenchimentos_pre_ativacao(page, cod_cir, ponta, solid, oe, 
         
         # 1. CIR
         try:
-            print('📝 Preenchendo campo CIR...')
+            print('[NOTA] Preenchendo campo CIR...')
             await preencher_campo_cir(page, cod_cir)
             preenchimentos_executados.append("CIR")
-            print('✅ CIR preenchido com sucesso')
+            print('[SUCESSO] CIR preenchido com sucesso')
         except Exception as e:
             preenchimentos_falhados.append(f"CIR: {e}")
             logging.error(f"Erro ao preencher CIR: {e}")
@@ -1180,10 +1180,10 @@ async def executar_preenchimentos_pre_ativacao(page, cod_cir, ponta, solid, oe, 
 
         # 2. Ponta
         try:
-            print('📝 Preenchendo campo Ponta...')
+            print('[NOTA] Preenchendo campo Ponta...')
             await preencher_ponta(page, ponta)
             preenchimentos_executados.append("Ponta")
-            print('✅ Ponta preenchida com sucesso')
+            print('[SUCESSO] Ponta preenchida com sucesso')
         except Exception as e:
             preenchimentos_falhados.append(f"Ponta: {e}")
             logging.error(f"Erro ao preencher Ponta: {e}")
@@ -1192,10 +1192,10 @@ async def executar_preenchimentos_pre_ativacao(page, cod_cir, ponta, solid, oe, 
 
         # 3. Dados do cliente
         try:
-            print('📝 Tratando dados do cliente...')
+            print('[NOTA] Tratando dados do cliente...')
             await dados_cliente(page, razao, cliente, endereco, uf, cidade)
             preenchimentos_executados.append("Dados Cliente")
-            print('✅ Dados do cliente tratados com sucesso')
+            print('[SUCESSO] Dados do cliente tratados com sucesso')
         except Exception as e:
             preenchimentos_falhados.append(f"Dados Cliente: {e}")
             logging.error(f"Erro ao tratar dados do cliente: {e}")
@@ -1204,26 +1204,26 @@ async def executar_preenchimentos_pre_ativacao(page, cod_cir, ponta, solid, oe, 
 
         # 4. SOLID
         try:
-            print('📝 Preenchendo campo SOLID...')
+            print('[NOTA] Preenchendo campo SOLID...')
             await preencher_campo_solid(page, solid)
             preenchimentos_executados.append("SOLID")
-            print('✅ SOLID preenchido com sucesso')
+            print('[SUCESSO] SOLID preenchido com sucesso')
         except Exception as e:
             preenchimentos_falhados.append(f"SOLID: {e}")
             logging.error(f"Erro ao preencher SOLID: {e}")
 
         # Tenta cancelar replicar item se necessário
         try:
-            print('🔍 Verificando botão "Cancelar Replicar Item"...')
+            print('[BUSCAR] Verificando botão "Cancelar Replicar Item"...')
             btnCancelarReplicarItem = await espera_elemento_selecionavel(
                 page, '//*[@id="MainContent_btnCancelarReplicarItem"]')
             if await btnCancelarReplicarItem.is_visible() and await btnCancelarReplicarItem.is_enabled():
                 await btnCancelarReplicarItem.click()
-                print("✅ Clique no botão 'Cancelar Replicar Item' realizado.")
+                print("[SUCESSO] Clique no botão 'Cancelar Replicar Item' realizado.")
             else:
-                print("⚠️ Botão 'Cancelar Replicar Item' não visível ou não habilitado")
+                print("[AVISO] Botão 'Cancelar Replicar Item' não visível ou não habilitado")
         except Exception as e:
-            print(f"ℹ️ Botão 'Cancelar Replicar Item' não encontrado ou não disponível: {e}")
+            print(f"[INFO] Botão 'Cancelar Replicar Item' não encontrado ou não disponível: {e}")
             # Não é crítico, então apenas logamos como info
 
         await asyncio.sleep(1)  # Reduzido de 2 para 1 segundo
@@ -1247,10 +1247,10 @@ async def executar_preenchimentos_pre_ativacao(page, cod_cir, ponta, solid, oe, 
         
         for nome_campo, funcao_preenchimento in campos_principais:
             try:
-                print(f'📝 Preenchendo {nome_campo}...')
+                print(f'[NOTA] Preenchendo {nome_campo}...')
                 await funcao_preenchimento()
                 preenchimentos_executados.append(nome_campo)
-                print(f'✅ {nome_campo} preenchido com sucesso')
+                print(f'[SUCESSO] {nome_campo} preenchido com sucesso')
             except Exception as e:
                 preenchimentos_falhados.append(f"{nome_campo}: {e}")
                 logging.error(f"Erro ao preencher {nome_campo}: {e}")
@@ -1259,16 +1259,16 @@ async def executar_preenchimentos_pre_ativacao(page, cod_cir, ponta, solid, oe, 
 
         # Tenta cancelar replicar item novamente se necessário
         try:
-            print('🔍 Segunda verificação do botão "Cancelar Replicar Item"...')
+            print('[BUSCAR] Segunda verificação do botão "Cancelar Replicar Item"...')
             btnCancelarReplicarItem = await espera_elemento_selecionavel(
                 page, '//*[@id="MainContent_btnCancelarReplicarItem"]')
             if await btnCancelarReplicarItem.is_visible() and await btnCancelarReplicarItem.is_enabled():
                 await btnCancelarReplicarItem.click()
-                print("✅ Segundo clique no botão 'Cancelar Replicar Item' realizado.")
+                print("[SUCESSO] Segundo clique no botão 'Cancelar Replicar Item' realizado.")
             else:
-                print("⚠️ Segundo botão 'Cancelar Replicar Item' não visível ou não habilitado")
+                print("[AVISO] Segundo botão 'Cancelar Replicar Item' não visível ou não habilitado")
         except Exception as e:
-            print(f"ℹ️ Segundo botão 'Cancelar Replicar Item' não necessário: {e}")
+            print(f"[INFO] Segundo botão 'Cancelar Replicar Item' não necessário: {e}")
             # Não é crítico, então apenas logamos como info
 
         await espera_gif_carregamento(page)
@@ -1282,10 +1282,10 @@ async def executar_preenchimentos_pre_ativacao(page, cod_cir, ponta, solid, oe, 
         
         for nome_campo, funcao_preenchimento in campos_finais:
             try:
-                print(f'📝 Preenchendo {nome_campo}...')
+                print(f'[NOTA] Preenchendo {nome_campo}...')
                 await funcao_preenchimento()
                 preenchimentos_executados.append(nome_campo)
-                print(f'✅ {nome_campo} preenchido com sucesso')
+                print(f'[SUCESSO] {nome_campo} preenchido com sucesso')
                 await asyncio.sleep(1)
             except Exception as e:
                 preenchimentos_falhados.append(f"{nome_campo}: {e}")
@@ -1293,16 +1293,16 @@ async def executar_preenchimentos_pre_ativacao(page, cod_cir, ponta, solid, oe, 
 
         # Resumo dos preenchimentos
         print('=== RESUMO DOS PREENCHIMENTOS DE PRÉ-ATIVAÇÃO ===')
-        print(f'✅ Sucessos: {len(preenchimentos_executados)} campos')
-        print(f'❌ Falhas: {len(preenchimentos_falhados)} campos')
+        print(f'[SUCESSO] Sucessos: {len(preenchimentos_executados)} campos')
+        print(f'[ERRO] Falhas: {len(preenchimentos_falhados)} campos')
         
         if preenchimentos_executados:
-            print('✅ Campos preenchidos com sucesso:')
+            print('[SUCESSO] Campos preenchidos com sucesso:')
             for campo in preenchimentos_executados:
                 print(f'  • {campo}')
                 
         if preenchimentos_falhados:
-            print('❌ Campos com falha:')
+            print('[ERRO] Campos com falha:')
             for campo in preenchimentos_falhados:
                 print(f'  • {campo}')
                 
@@ -1310,7 +1310,7 @@ async def executar_preenchimentos_pre_ativacao(page, cod_cir, ponta, solid, oe, 
         await espera_gif_carregamento(page)
 
     except Exception as e:
-        print(f'❌ ERRO CRÍTICO nos preenchimentos de pré-ativação: {e}')
+        print(f'[ERRO] ERRO CRÍTICO nos preenchimentos de pré-ativação: {e}')
         logging.error(f'Erro crítico nos preenchimentos de pré-ativação: {e}')
         raise
 
@@ -1329,7 +1329,7 @@ async def executar_preenchimentos_ativacao(page, cod_cir, ponta, solid, oe, desi
             await page.wait_for_selector('//*[@id="MainContent_pnlCampos"]', timeout=10000)
             print("✓ Página da ativação carregada com sucesso")
         except Exception:
-            print("⚠️  Aviso: Página da ativação pode não ter carregado corretamente")
+            print("[AVISO]  Aviso: Página da ativação pode não ter carregado corretamente")
         
         # Captura informações do projeto na ATIVAÇÃO (similar à pré-ativação)
         try:
@@ -1369,7 +1369,7 @@ async def executar_preenchimentos_ativacao(page, cod_cir, ponta, solid, oe, desi
                             print(f"📋 Dados do Projeto na Ativação capturados: {numero_projeto_ativacao}")
                             break
                 except Exception as e:
-                    print(f"  ⚠️ Seletor de projeto falhou: {seletor[:50]}... - {e}")
+                    print(f"  [AVISO] Seletor de projeto falhou: {seletor[:50]}... - {e}")
                     continue
             
             # Tenta capturar o status
@@ -1379,10 +1379,10 @@ async def executar_preenchimentos_ativacao(page, cod_cir, ponta, solid, oe, desi
                     if status_element:
                         status_ativacao = await status_element.text_content()
                         if status_ativacao and status_ativacao.strip():
-                            print(f"📊 Status do Projeto na Ativação capturado: {status_ativacao}")
+                            print(f"[RELATORIO] Status do Projeto na Ativação capturado: {status_ativacao}")
                             break
                 except Exception as e:
-                    print(f"  ⚠️ Seletor de status falhou: {seletor[:50]}... - {e}")
+                    print(f"  [AVISO] Seletor de status falhou: {seletor[:50]}... - {e}")
                     continue
             
             # Se ainda não conseguiu capturar, tenta estratégias alternativas
@@ -1397,21 +1397,21 @@ async def executar_preenchimentos_ativacao(page, cod_cir, ponta, solid, oe, desi
                             print(f"📋 Projeto alternativo encontrado: {numero_projeto_ativacao}")
                             break
                 except Exception as e:
-                    print(f"  ⚠️ Busca alternativa de projeto falhou: {e}")
+                    print(f"  [AVISO] Busca alternativa de projeto falhou: {e}")
             
             # Log das informações capturadas
             if numero_projeto_ativacao != "Projeto não identificado":
-                print(f"✅ Número do projeto na ativação: {numero_projeto_ativacao}")
+                print(f"[SUCESSO] Número do projeto na ativação: {numero_projeto_ativacao}")
             else:
-                print("⚠️ Não foi possível capturar o número do projeto na ativação")
+                print("[AVISO] Não foi possível capturar o número do projeto na ativação")
                 
             if status_ativacao != "Status não identificado":
-                print(f"✅ Status na ativação: {status_ativacao}")
+                print(f"[SUCESSO] Status na ativação: {status_ativacao}")
             else:
-                print("⚠️ Não foi possível capturar o status na ativação")
+                print("[AVISO] Não foi possível capturar o status na ativação")
                 
         except Exception as e:
-            print(f"⚠️ Erro geral ao capturar informações do projeto na ativação: {e}")
+            print(f"[AVISO] Erro geral ao capturar informações do projeto na ativação: {e}")
             numero_projeto_ativacao = "Projeto não identificado"
             status_ativacao = "Status não identificado"
         
@@ -1421,20 +1421,20 @@ async def executar_preenchimentos_ativacao(page, cod_cir, ponta, solid, oe, desi
             
             # Se a ativação estiver finalizada
             if 'finalizado' in status_lower:
-                print("✅ Ativação já está FINALIZADA")
+                print("[SUCESSO] Ativação já está FINALIZADA")
                 return True, numero_projeto_ativacao  # Retorna sucesso pois já está finalizada
             
             # Se a ativação estiver cancelada
             if 'cancelado' in status_lower:
-                print("❌ Ativação está CANCELADA")
+                print("[ERRO] Ativação está CANCELADA")
                 return False, numero_projeto_ativacao  # Retorna falha pois foi cancelada
                 
             # Informações de controle para logs
-            print(f"📝 Continuando preenchimentos para projeto: {numero_projeto_ativacao}")
-            print(f"📝 Status atual: {status_ativacao}")
+            print(f"[NOTA] Continuando preenchimentos para projeto: {numero_projeto_ativacao}")
+            print(f"[NOTA] Status atual: {status_ativacao}")
             
         except Exception as e:
-            print(f"⚠️  Erro ao verificar status da ativação: {e}")
+            print(f"[AVISO]  Erro ao verificar status da ativação: {e}")
         
         
         # Localiza a última ativação se necessário
@@ -1448,9 +1448,9 @@ async def executar_preenchimentos_ativacao(page, cod_cir, ponta, solid, oe, desi
                 print(f"✓ Última ativação clicada (encontradas {len(lista_ativacao)} ativações)")
                 await espera_gif_carregamento(page)
             else:
-                print("ℹ️  Nenhuma ativação específica encontrada na lista, continuando...")
+                print("[INFO]  Nenhuma ativação específica encontrada na lista, continuando...")
         except Exception as e:
-            print(f"⚠️  Aviso: Não foi possível clicar na última ativação: {e}")
+            print(f"[AVISO]  Aviso: Não foi possível clicar na última ativação: {e}")
 
         # Inicia o item da ativação, se possível
         try:
@@ -1461,9 +1461,9 @@ async def executar_preenchimentos_ativacao(page, cod_cir, ponta, solid, oe, desi
                 print("✓ Botão 'Iniciar' da ativação clicado com sucesso")
                 await espera_gif_carregamento(page)
             else:
-                print("ℹ️  Botão 'Iniciar' não encontrado")
+                print("[INFO]  Botão 'Iniciar' não encontrado")
         except Exception:
-            print("ℹ️  Botão 'Iniciar' da ativação não encontrado ou não necessário")
+            print("[INFO]  Botão 'Iniciar' da ativação não encontrado ou não necessário")
 
         # Aguarda um pouco mais para estabilizar
         await asyncio.sleep(2)
@@ -1504,20 +1504,20 @@ async def executar_preenchimentos_ativacao(page, cod_cir, ponta, solid, oe, desi
                 sucessos += 1
                 await asyncio.sleep(0.5)  # Pequena pausa entre preenchimentos
             except Exception as e:
-                print(f"  ❌ Erro ao preencher {nome}: {e}")
+                print(f"  [ERRO] Erro ao preencher {nome}: {e}")
                 falhas += 1
                 continue
 
         print(f"=== RESUMO PREENCHIMENTOS ATIVAÇÃO ===")
         print(f"✓ Sucessos: {sucessos}")
-        print(f"❌ Falhas: {falhas}")
-        print(f"📊 Taxa de sucesso: {(sucessos/(sucessos+falhas)*100):.1f}%")
+        print(f"[ERRO] Falhas: {falhas}")
+        print(f"[RELATORIO] Taxa de sucesso: {(sucessos/(sucessos+falhas)*100):.1f}%")
         print(f"📋 Projeto na Ativação: {numero_projeto_ativacao}")
-        print(f"📊 Status Final: {status_ativacao}")
+        print(f"[RELATORIO] Status Final: {status_ativacao}")
 
         # CRUCIAL: SALVAR OS PREENCHIMENTOS DA ATIVAÇÃO
         if sucessos > falhas:
-            print('✅ Preenchimentos finais de ativação realizados com sucesso majoritário')
+            print('[SUCESSO] Preenchimentos finais de ativação realizados com sucesso majoritário')
             
             # Salvar os dados da ativação - IGUAL À PRÉ-ATIVAÇÃO
             print("=== SALVANDO DADOS DA ATIVAÇÃO ===")
@@ -1525,11 +1525,11 @@ async def executar_preenchimentos_ativacao(page, cod_cir, ponta, solid, oe, desi
                 # Importar a função de salvamento
                 from Execucao.utils.preenchimento import clicar_salvar_avancar
                 
-                print("💾 Clicando em 'Salvar e Avançar' na ativação...")
+                print("[SALVAR] Clicando em 'Salvar e Avançar' na ativação...")
                 resultado_salvamento = await clicar_salvar_avancar(page)
                 
                 if resultado_salvamento:
-                    print("✅ Dados da ativação salvos com sucesso!")
+                    print("[SUCESSO] Dados da ativação salvos com sucesso!")
                     
                     # Aguardar um pouco após o salvamento para estabilizar
                     await asyncio.sleep(2)
@@ -1538,9 +1538,9 @@ async def executar_preenchimentos_ativacao(page, cod_cir, ponta, solid, oe, desi
                     try:
                         from Execucao.services.tratar_alerta import tratar_alerta
                         await tratar_alerta(page)
-                        print("✅ Alertas pós-salvamento tratados")
+                        print("[SUCESSO] Alertas pós-salvamento tratados")
                     except Exception as e:
-                        print(f"⚠️ Erro ao tratar alertas pós-salvamento: {e}")
+                        print(f"[AVISO] Erro ao tratar alertas pós-salvamento: {e}")
                     
                     # AVANÇAR STATUS PARA "EM AGENDAMENTO" - IGUAL À PRÉ-ATIVAÇÃO
                     print("=== AVANÇANDO STATUS DA ATIVAÇÃO ===")
@@ -1548,35 +1548,35 @@ async def executar_preenchimentos_ativacao(page, cod_cir, ponta, solid, oe, desi
                         # Importar a função de próximo status
                         from Execucao.utils.preenchimento import proximo_status
                         
-                        print("🔄 Mudando status da ativação para 'Em Agendamento'...")
+                        print("[CARREGANDO] Mudando status da ativação para 'Em Agendamento'...")
                         await proximo_status(page)
                         
                         # Aguardar um pouco após mudança de status
                         await asyncio.sleep(2)
-                        print("✅ Status da ativação avançado com sucesso!")
+                        print("[SUCESSO] Status da ativação avançado com sucesso!")
                         
                     except Exception as e:
-                        print(f"⚠️ Erro ao avançar status da ativação: {e}")
+                        print(f"[AVISO] Erro ao avançar status da ativação: {e}")
                         logging.error(f"Erro ao avançar status da ativação: {e}")
                         # Não retorna erro aqui pois o salvamento foi feito com sucesso
                     
                 else:
-                    print("❌ Falha ao salvar dados da ativação")
+                    print("[ERRO] Falha ao salvar dados da ativação")
                     return False, numero_projeto_ativacao
                     
             except Exception as e:
-                print(f"❌ Erro durante o salvamento da ativação: {e}")
+                print(f"[ERRO] Erro durante o salvamento da ativação: {e}")
                 logging.error(f"Erro durante salvamento da ativação: {e}")
                 return False, numero_projeto_ativacao
             
             return True, numero_projeto_ativacao  # Retorna True e o número do projeto
         else:
-            print('⚠️  Muitas falhas nos preenchimentos da ativação')
+            print('[AVISO]  Muitas falhas nos preenchimentos da ativação')
             return False, numero_projeto_ativacao  # Retorna False e o número do projeto
 
     except Exception as e:
-        logging.error(f'❌ Erro geral nos preenchimentos de ativação: {e}')
-        print(f'❌ Erro geral nos preenchimentos de ativação: {e}')
+        logging.error(f'[ERRO] Erro geral nos preenchimentos de ativação: {e}')
+        print(f'[ERRO] Erro geral nos preenchimentos de ativação: {e}')
         
         # Tenta capturar informações mesmo em caso de erro
         try:
