@@ -808,20 +808,20 @@ async def clicar_salvar_avancar(page):
                 logging.info("Clique no botão 'Salvar e Avançar' realizado com sucesso.")
                 
                 # CRUCIAL: Aguardar o gif de carregamento desaparecer
-                print("⏳ Aguardando gif de carregamento após 'Salvar e Avançar'...")
+                print("[AGUARDE] Aguardando gif de carregamento após 'Salvar e Avançar'...")
                 await espera_gif_carregamento(page)
-                print("✅ Gif de carregamento concluído após 'Salvar e Avançar'")
+                print("[SUCESSO] Gif de carregamento concluído após 'Salvar e Avançar'")
                 
                 # Aguardar carregamento da rede
                 try:
                     await page.wait_for_load_state('networkidle', timeout=15000)
-                    print("✅ Rede estabilizada após salvamento")
+                    print("[SUCESSO] Rede estabilizada após salvamento")
                 except Exception as e:
-                    print(f"⚠️ Timeout na rede, continuando: {e}")
+                    print(f"[AVISO] Timeout na rede, continuando: {e}")
                 
                 # Aguardar mais um pouco para garantir processamento completo
                 await asyncio.sleep(3)
-                print("✅ Processamento completo após 'Salvar e Avançar'")
+                print("[SUCESSO] Processamento completo após 'Salvar e Avançar'")
                 
                 return True
             except Exception:
@@ -837,20 +837,20 @@ async def clicar_salvar_avancar(page):
             logging.info("Clique no botão 'Salvar' realizado com sucesso.")
             
             # CRUCIAL: Aguardar o gif de carregamento desaparecer
-            print("⏳ Aguardando gif de carregamento após 'Salvar'...")
+            print("[AGUARDE] Aguardando gif de carregamento após 'Salvar'...")
             await espera_gif_carregamento(page)
-            print("✅ Gif de carregamento concluído após 'Salvar'")
+            print("[SUCESSO] Gif de carregamento concluído após 'Salvar'")
             
             # Aguardar carregamento da rede
             try:
                 await page.wait_for_load_state('networkidle', timeout=15000)
-                print("✅ Rede estabilizada após salvamento")
+                print("[SUCESSO] Rede estabilizada após salvamento")
             except Exception as e:
-                print(f"⚠️ Timeout na rede, continuando: {e}")
+                print(f"[AVISO] Timeout na rede, continuando: {e}")
             
             # Aguardar mais um pouco para garantir processamento completo
             await asyncio.sleep(3)
-            print("✅ Processamento completo após 'Salvar'")
+            print("[SUCESSO] Processamento completo após 'Salvar'")
             
             return True
         except Exception:
@@ -876,21 +876,21 @@ async def clicar_salvar_cliente(page):
 @handle_exceptions_async
 async def proximo_status(page):
     try:
-        print("🔄 Iniciando processo para avançar status...")
+        print("[CARREGANDO] Iniciando processo para avançar status...")
         
         # Aguarda mais tempo para a página estabilizar após salvar
         await asyncio.sleep(3)
         
         # Debug: Verifica estrutura da página
-        print("🔍 Verificando estrutura da página...")
+        print("[BUSCAR] Verificando estrutura da página...")
         try:
             # Aguarda o painel principal carregar
             await page.wait_for_selector('#MainContent_pnlCampos', timeout=10000)
-            print("✅ Painel principal carregado")
+            print("[SUCESSO] Painel principal carregado")
             
             # Lista todos os radio buttons disponíveis para debug
             radio_buttons = await page.query_selector_all('input[type="radio"]')
-            print(f"🔍 Total de {len(radio_buttons)} radio buttons encontrados")
+            print(f"[BUSCAR] Total de {len(radio_buttons)} radio buttons encontrados")
             
             # Mostra os primeiros radio buttons para debug
             for i, radio in enumerate(radio_buttons[:8]):
@@ -904,7 +904,7 @@ async def proximo_status(page):
                     print(f"  Radio {i+1}: erro ao obter atributos")
                     
         except Exception as debug_e:
-            print(f"⚠️ Erro no debug inicial: {debug_e}")
+            print(f"[AVISO] Erro no debug inicial: {debug_e}")
         
         # Aguarda um pouco mais para garantir que todos os elementos estejam carregados
         await asyncio.sleep(2)
@@ -913,7 +913,7 @@ async def proximo_status(page):
         sucesso_agendamento = False
         
         # PRIMEIRO: Aguardar o modal de seleção de status aparecer
-        print("⏳ Aguardando modal de seleção de status aparecer...")
+        print("[AGUARDE] Aguardando modal de seleção de status aparecer...")
         try:
             # Aguardar o modal fancybox aparecer
             modal_seletors = [
@@ -927,27 +927,27 @@ async def proximo_status(page):
             for modal_selector in modal_seletors:
                 try:
                     await page.wait_for_selector(modal_selector, state='visible', timeout=5000)
-                    print(f"✅ Modal detectado via: {modal_selector}")
+                    print(f"[SUCESSO] Modal detectado via: {modal_selector}")
                     modal_apareceu = True
                     break
                 except:
                     continue
             
             if not modal_apareceu:
-                print("⚠️ Modal não detectado, continuando mesmo assim...")
+                print("[AVISO] Modal não detectado, continuando mesmo assim...")
             else:
                 # Aguardar um pouco mais para o modal estar completamente carregado
                 await asyncio.sleep(1)
                 
         except Exception as modal_err:
-            print(f"⚠️ Erro ao aguardar modal: {modal_err}")
+            print(f"[AVISO] Erro ao aguardar modal: {modal_err}")
 
         # SEGUNDO: Diagnóstico completo dos radio buttons disponíveis
-        print("🔍 Analisando radio buttons disponíveis na página...")
+        print("[BUSCAR] Analisando radio buttons disponíveis na página...")
         try:
             # Capturar TODOS os radio buttons na página
             all_radios = await page.query_selector_all('input[type="radio"]')
-            print(f"🔍 Total de {len(all_radios)} radio buttons encontrados")
+            print(f"[BUSCAR] Total de {len(all_radios)} radio buttons encontrados")
             
             # Análise detalhada de cada radio button
             for i, radio in enumerate(all_radios):
@@ -962,12 +962,12 @@ async def proximo_status(page):
                     
                     # Se encontrar um radio que pode ser o "Em Agendamento"
                     if any(keyword in radio_value.lower() for keyword in ['agendamento', 'fase']):
-                        print(f"  ⭐ CANDIDATO ENCONTRADO: Radio {i+1} com value '{radio_value}'")
+                        print(f"  [CANDIDATO] ENCONTRADO: Radio {i+1} com value '{radio_value}'")
                 except Exception as radio_err:
-                    print(f"  ⚠️ Erro ao analisar radio {i+1}: {radio_err}")
+                    print(f"  [AVISO] Erro ao analisar radio {i+1}: {radio_err}")
                     
         except Exception as diag_err:
-            print(f"⚠️ Erro no diagnóstico: {diag_err}")
+            print(f"[AVISO] Erro no diagnóstico: {diag_err}")
         
         estrategias_agendamento = [
             # Estratégia 1: ID específico do HTML real - "Em Agendamento" é sempre o segundo radio
@@ -992,7 +992,7 @@ async def proximo_status(page):
             ('Não Ponta', 'input[type="radio"]:not([value="A"]):not([value="B"])'),
         ]
         
-        print("📋 Procurando botão 'Em Agendamento' com múltiplas estratégias...")
+        print("[RELATORIO] Procurando botão 'Em Agendamento' com múltiplas estratégias...")
         
         for nome_estrategia, seletor in estrategias_agendamento:
             try:
@@ -1011,25 +1011,25 @@ async def proximo_status(page):
                     is_visible = await botao_agendamento.is_visible()
                     is_enabled = await botao_agendamento.is_enabled()
                     
-                    print(f"✅ Botão encontrado - visível: {is_visible}, habilitado: {is_enabled}")
+                    print(f"[SUCESSO] Botão encontrado - visível: {is_visible}, habilitado: {is_enabled}")
                     
                     if is_visible and is_enabled:
                         await botao_agendamento.click()
-                        logging.info(f"✅ Clique no botão 'Em Agendamento' realizado com sucesso via {nome_estrategia}")
-                        print(f"✅ Botão 'Em Agendamento' clicado via {nome_estrategia}")
+                        logging.info(f"[SUCESSO] Clique no botão 'Em Agendamento' realizado com sucesso via {nome_estrategia}")
+                        print(f"[SUCESSO] Botão 'Em Agendamento' clicado via {nome_estrategia}")
                         await asyncio.sleep(1)
                         sucesso_agendamento = True
                         break
                     else:
-                        print(f"⚠️ Botão encontrado mas não visível/habilitado via {nome_estrategia}")
+                        print(f"[AVISO] Botão encontrado mas não visível/habilitado via {nome_estrategia}")
                         
             except Exception as e:
-                print(f"❌ Estratégia {nome_estrategia} falhou: {e}")
+                print(f"[ERRO] Estratégia {nome_estrategia} falhou: {e}")
                 continue
         
         # Estratégia de última instância: tentar clicar em qualquer radio que não seja Ponta
         if not sucesso_agendamento:
-            print("🔄 Tentativa especial: procurando radios que não sejam de Ponta...")
+            print("[CARREGANDO] Tentativa especial: procurando radios que não sejam de Ponta...")
             try:
                 all_radios = await page.query_selector_all('input[type="radio"]')
                 for radio in all_radios:
@@ -1041,21 +1041,21 @@ async def proximo_status(page):
                             is_enabled = await radio.is_enabled()
                             if is_visible and is_enabled:
                                 await radio.click()
-                                print(f"✅ Clicou em radio especial com value: {value}")
-                                logging.info(f"✅ Radio especial clicado com sucesso: {value}")
+                                print(f"[SUCESSO] Clicou em radio especial com value: {value}")
+                                logging.info(f"[SUCESSO] Radio especial clicado com sucesso: {value}")
                                 sucesso_agendamento = True
                                 break
                     except:
                         continue
             except Exception as special_err:
-                print(f"❌ Estratégia especial falhou: {special_err}")
+                print(f"[ERRO] Estratégia especial falhou: {special_err}")
         
         if not sucesso_agendamento:
-            logging.error("❌ TODAS as estratégias para 'Em Agendamento' falharam")
-            print("❌ Não foi possível encontrar o botão 'Em Agendamento'")
+            logging.error("[ERRO] TODAS as estratégias para 'Em Agendamento' falharam")
+            print("[ERRO] Não foi possível encontrar o botão 'Em Agendamento'")
             
             # Última tentativa: aguarda mais e tenta novamente
-            print("🔄 Última tentativa: aguardando mais 5 segundos...")
+            print("[CARREGANDO] Última tentativa: aguardando mais 5 segundos...")
             await asyncio.sleep(5)
             
             try:
@@ -1071,17 +1071,17 @@ async def proximo_status(page):
                                 is_visible = await radio.is_visible()
                                 if is_visible:
                                     await radio.click()
-                                    print(f"✅ Clicou em radio com value: {value}")
+                                    print(f"[SUCESSO] Clicou em radio com value: {value}")
                                     sucesso_agendamento = True
                                     break
                         except:
                             continue
                             
             except Exception as e_final:
-                print(f"❌ Última tentativa também falhou: {e_final}")
+                print(f"[ERRO] Última tentativa também falhou: {e_final}")
                 
         if not sucesso_agendamento:
-            print("⚠️ Continuando processo mesmo sem clicar em 'Em Agendamento'...")
+            print("[AVISO] Continuando processo mesmo sem clicar em 'Em Agendamento'...")
             logging.warning("Prosseguindo sem clicar no botão Em Agendamento")
 
         # Clicar no botão 'OK' com tratamento melhorado
@@ -1102,7 +1102,7 @@ async def proximo_status(page):
             ('Name btnOK', 'input[name*="btnOK"] | button[name*="btnOK"]')
         ]
         
-        print("📋 Procurando botão 'OK' com múltiplas estratégias...")
+        print("[RELATORIO] Procurando botão 'OK' com múltiplas estratégias...")
         
         for nome_estrategia, seletor in estrategias_ok:
             try:
@@ -1121,29 +1121,29 @@ async def proximo_status(page):
                     is_visible = await botao_ok.is_visible()
                     is_enabled = await botao_ok.is_enabled()
                     
-                    print(f"✅ Botão OK encontrado - visível: {is_visible}, habilitado: {is_enabled}")
+                    print(f"[SUCESSO] Botão OK encontrado - visível: {is_visible}, habilitado: {is_enabled}")
                     
                     if is_visible and is_enabled:
                         await botao_ok.click()
-                        logging.info(f"✅ Clique no botão 'OK' realizado com sucesso via {nome_estrategia}")
-                        print(f"✅ Botão 'OK' clicado via {nome_estrategia}")
+                        logging.info(f"[SUCESSO] Clique no botão 'OK' realizado com sucesso via {nome_estrategia}")
+                        print(f"[SUCESSO] Botão 'OK' clicado via {nome_estrategia}")
                         await asyncio.sleep(1)
                         sucesso_ok = True
                         break
                     else:
-                        print(f"⚠️ Botão OK encontrado mas não visível/habilitado via {nome_estrategia}")
+                        print(f"[AVISO] Botão OK encontrado mas não visível/habilitado via {nome_estrategia}")
                         
             except Exception as e:
-                print(f"❌ Estratégia OK {nome_estrategia} falhou: {e}")
+                print(f"[ERRO] Estratégia OK {nome_estrategia} falhou: {e}")
                 continue
         
         if not sucesso_ok:
-            print("⚠️ Nenhuma estratégia para 'OK' teve sucesso. Tentando continuar...")
+            print("[AVISO] Nenhuma estratégia para 'OK' teve sucesso. Tentando continuar...")
             logging.warning("Prosseguindo sem clicar no botão OK")
 
         # Aguardar e tratar popup de alerta obrigatório após clicar OK
         if sucesso_ok:
-            print("🔄 Aguardando popup de alerta após clicar OK...")
+            print("[CARREGANDO] Aguardando popup de alerta após clicar OK...")
             alerta_tratado = False
             
             # Aguardar o alerta aparecer (pode demorar um pouco)
@@ -1160,58 +1160,58 @@ async def proximo_status(page):
                     
                     # Tratar alertas via função específica
                     await tratar_alerta(page)
-                    print("✅ Popup de alerta tratado com sucesso")
+                    print("[SUCESSO] Popup de alerta tratado com sucesso")
                     alerta_tratado = True
                     break
                     
                 except Exception as e:
-                    print(f"⚠️ Tentativa {tentativa + 1} de tratar alerta falhou: {e}")
+                    print(f"[AVISO] Tentativa {tentativa + 1} de tratar alerta falhou: {e}")
                     continue
             
             if not alerta_tratado:
-                print("⚠️ Não foi possível tratar o popup de alerta, continuando...")
+                print("[AVISO] Não foi possível tratar o popup de alerta, continuando...")
             
             # Aguardar carregamento da página após o alerta
-            print("🔄 Aguardando carregamento completo da página após popup...")
+            print("[CARREGANDO] Aguardando carregamento completo da página após popup...")
             
             # CRUCIAL: Aguardar o gif de carregamento desaparecer
             try:
                 await espera_gif_carregamento(page)
-                print("✅ Gif de carregamento concluído após mudança de status")
+                print("[SUCESSO] Gif de carregamento concluído após mudança de status")
             except Exception as e:
-                print(f"⚠️ Erro ao aguardar gif de carregamento: {e}")
+                print(f"[AVISO] Erro ao aguardar gif de carregamento: {e}")
             
             # Verificar se a página carregou corretamente
             try:
                 await page.wait_for_load_state('networkidle', timeout=15000)
-                print("✅ Página carregada após popup de alerta")
+                print("[SUCESSO] Página carregada após popup de alerta")
             except Exception as e:
-                print(f"⚠️ Timeout ao aguardar carregamento da página: {e}")
+                print(f"[AVISO] Timeout ao aguardar carregamento da página: {e}")
                 # Tentar aguardar ao menos o carregamento básico
                 try:
                     await page.wait_for_load_state('domcontentloaded', timeout=10000)
-                    print("✅ DOM carregado após popup")
+                    print("[SUCESSO] DOM carregado após popup")
                 except:
-                    print("⚠️ Carregamento da página pode estar incompleto")
+                    print("[AVISO] Carregamento da página pode estar incompleto")
 
         # Aguarda um pouco adicional para estabilização
         await asyncio.sleep(1)
 
-        print("✅ Processo de avançar status concluído")
+        print("[SUCESSO] Processo de avançar status concluído")
         return True
         
     except Exception as e:
-        logging.error(f"❌ Erro geral na função proximo_status: {e}")
-        print(f"❌ Erro geral: {e}")
+        logging.error(f"[ERRO] Erro geral na função proximo_status: {e}")
+        print(f"[ERRO] Erro geral: {e}")
         
         # Debug adicional: captura estado da página
         try:
             url_atual = page.url
-            print(f"🔍 URL atual quando erro ocorreu: {url_atual}")
+            print(f"[BUSCAR] URL atual quando erro ocorreu: {url_atual}")
             
             # Verifica se existem elementos de status na página
             elementos_status = await page.query_selector_all('input[type="radio"]')
-            print(f"🔍 Quantidade de radio buttons encontrados: {len(elementos_status)}")
+            print(f"[BUSCAR] Quantidade de radio buttons encontrados: {len(elementos_status)}")
             
             if elementos_status:
                 for i, elemento in enumerate(elementos_status[:5]):  # Mostra primeiros 5
@@ -1223,6 +1223,6 @@ async def proximo_status(page):
                         pass
                         
         except Exception as debug_e:
-            print(f"🔍 Erro no debug: {debug_e}")
+            print(f"[BUSCAR] Erro no debug: {debug_e}")
             
         return False

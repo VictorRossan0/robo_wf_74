@@ -20,12 +20,12 @@ async def tratar_alerta(page):
         try:
             # Verificar se já existe handler para esta página
             if page_id in _dialog_handlers:
-                print("ℹ️ Handler já configurado para esta página")
+                print("[CONFIG] Handler já configurado para esta página")
                 await asyncio.sleep(1)  # Aguarda processar alertas pendentes
                 return
             
             # Configurar handler ÚNICO por página
-            print("🔧 Configurando handler único...")
+            print("[CONFIG] Configurando handler único...")
             
             # Remover todos os listeners existentes primeiro
             try:
@@ -44,19 +44,19 @@ async def tratar_alerta(page):
                 dialog_being_handled['value'] = True
                 try:
                     alert_text = dialog.message
-                    print(f"🚨 ALERTA: {alert_text}")
+                    print(f"[ALERTA] ALERTA: {alert_text}")
                     logging.info(f"Alerta detectado: {alert_text}")
                     
                     # Tentar aceitar apenas uma vez
                     await dialog.accept()
-                    print("✅ Alerta aceito com sucesso")
+                    print("[SUCESSO] Alerta aceito com sucesso")
                     logging.info("Alerta aceito")
                     
                 except Exception as e:
                     if "already handled" in str(e):
-                        print("ℹ️ Diálogo já processado (ignorado)")
+                        print("[INFO] Diálogo já processado (ignorado)")
                     else:
-                        print(f"⚠️ Erro ao processar diálogo: {e}")
+                        print(f"[AVISO] Erro ao processar diálogo: {e}")
                 finally:
                     dialog_being_handled['value'] = False
             
@@ -65,10 +65,10 @@ async def tratar_alerta(page):
             _dialog_handlers[page_id] = True
             _handler_ativo = True
             
-            print("✅ Handler único registrado com sucesso")
+            print("[SUCESSO] Handler único registrado com sucesso")
             
         except Exception as e:
-            print(f"❌ Erro ao configurar handler: {e}")
+            print(f"[ERRO] Erro ao configurar handler: {e}")
             logging.error(f"Erro no handler: {e}")
     
     # Aguardar fora do lock
@@ -92,7 +92,7 @@ def limpar_handlers_alertas(page):
             
         print(f"🧹 Handler removido para página {page_id}")
     except Exception as e:
-        print(f"⚠️ Erro ao limpar handler: {e}")
+        print(f"[AVISO] Erro ao limpar handler: {e}")
 
 def resetar_sistema_alertas():
     """
@@ -101,11 +101,11 @@ def resetar_sistema_alertas():
     global _handler_ativo, _dialog_handlers
     _handler_ativo = False
     _dialog_handlers = {}
-    print("🔄 Sistema de alertas COMPLETAMENTE resetado")
+    print("[RESET] Sistema de alertas COMPLETAMENTE resetado")
     _ultima_configuracao = 0
     _alertas_tratados_sessao = []
     _page_atual = None
-    print("🔄 Sistema de alertas resetado para nova execução")
+    print("[RESET] Sistema de alertas resetado para nova execução")
 
 async def tratar_alerta_com_timeout(page, timeout_seconds=30):
     """

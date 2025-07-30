@@ -91,7 +91,7 @@ def executar_testes():
             print("[TIMEOUT] TIMEOUT")
             resultados.append((teste['nome'], "TIMEOUT"))
         except Exception as e:
-            print(f"💥 ERRO: {e}")
+            print(f"[ERRO]: {e}")
             resultados.append((teste['nome'], f"ERRO: {e}"))
     
     # Resumo
