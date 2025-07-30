@@ -61,7 +61,7 @@ class PopupHandler:
         self.popup_detectado = False
         inicio = asyncio.get_event_loop().time()
         
-        print(f"⏳ Aguardando popup por {timeout_segundos} segundos...")
+        print(f"[AGUARDO] Aguardando popup por {timeout_segundos} segundos...")
         
         while (asyncio.get_event_loop().time() - inicio) < timeout_segundos:
             if self.popup_detectado:

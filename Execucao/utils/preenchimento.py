@@ -511,7 +511,7 @@ async def preencher_tecnologia(page, tecnologia):
     tecnologia_mapeada = tecnologias_mapeamento.get(tecnologia, tecnologia)
     
     if tecnologia != tecnologia_mapeada:
-        logging.info(f"Tecnologia mapeada: '{tecnologia}' → '{tecnologia_mapeada}'")
+        logging.info(f"Tecnologia mapeada: '{tecnologia}' -> '{tecnologia_mapeada}'")
     
     await selecionar_option_select2(page, "Tecnologia", tecnologia_mapeada)
 
@@ -808,7 +808,7 @@ async def clicar_salvar_avancar(page):
                 logging.info("Clique no botão 'Salvar e Avançar' realizado com sucesso.")
                 
                 # CRUCIAL: Aguardar o gif de carregamento desaparecer
-                print("⏳ Aguardando gif de carregamento após 'Salvar e Avançar'...")
+                print("[AGUARDO] Aguardando gif de carregamento após 'Salvar e Avançar'...")
                 await espera_gif_carregamento(page)
                 print("[SUCESSO] Gif de carregamento concluído após 'Salvar e Avançar'")
                 
@@ -837,7 +837,7 @@ async def clicar_salvar_avancar(page):
             logging.info("Clique no botão 'Salvar' realizado com sucesso.")
             
             # CRUCIAL: Aguardar o gif de carregamento desaparecer
-            print("⏳ Aguardando gif de carregamento após 'Salvar'...")
+            print("[AGUARDO] Aguardando gif de carregamento após 'Salvar'...")
             await espera_gif_carregamento(page)
             print("[SUCESSO] Gif de carregamento concluído após 'Salvar'")
             
@@ -913,7 +913,7 @@ async def proximo_status(page):
         sucesso_agendamento = False
         
         # PRIMEIRO: Aguardar o modal de seleção de status aparecer
-        print("⏳ Aguardando modal de seleção de status aparecer...")
+        print("[AGUARDO] Aguardando modal de seleção de status aparecer...")
         try:
             # Aguardar o modal fancybox aparecer
             modal_seletors = [

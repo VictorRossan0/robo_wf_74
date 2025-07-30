@@ -1512,7 +1512,7 @@ async def executar_preenchimentos_ativacao(page, cod_cir, ponta, solid, oe, desi
         
         for nome, funcao in preenchimentos:
             try:
-                print(f"  → Preenchendo {nome}...")
+                print(f"  -> Preenchendo {nome}...")
                 await funcao()
                 print(f"  {nome} preenchido com sucesso")
                 sucessos += 1
