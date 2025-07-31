@@ -1,0 +1,4369 @@
+{
+  "summary": {
+    "total_lines": 8979,
+    "error_lines": 867,
+    "error_rate": 9.65586368192449,
+    "analysis_timestamp": "2025-07-31T08:58:20.498364"
+  },
+  "errors_by_category": {
+    "outros": [
+      {
+        "line_number": 1,
+        "content": "2025-07-30 05:30:04.497758: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different ",
+        "timestamp": "2025-07-30 05:30:04"
+      },
+      {
+        "line_number": 2,
+        "content": "2025-07-30 05:30:17.614673: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different ",
+        "timestamp": "2025-07-30 05:30:17"
+      },
+      {
+        "line_number": 226,
+        "content": "Removido: .\\.venv\\Lib\\site-packages\\pandas\\errors\\__pycache__",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 517,
+        "content": "Removido: .\\.venv\\Lib\\site-packages\\tensorflow\\_api\\v2\\compat\\v1\\errors\\__pycache__",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 621,
+        "content": "Removido: .\\.venv\\Lib\\site-packages\\tensorflow\\_api\\v2\\compat\\v2\\errors\\__pycache__",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 733,
+        "content": "Removido: .\\.venv\\Lib\\site-packages\\tensorflow\\_api\\v2\\errors\\__pycache__",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 959,
+        "content": "2025-07-30 05:33:00,394 - ERROR - ID 97551: Elemento n�o encontrado na tabela de regionais",
+        "timestamp": "2025-07-30 05:33:00"
+      },
+      {
+        "line_number": 1019,
+        "content": "2025-07-30 05:36:57,223 - ERROR - Nenhum bot�o encontrado ap�s rolagem.",
+        "timestamp": "2025-07-30 05:36:57"
+      },
+      {
+        "line_number": 1021,
+        "content": "2025-07-30 05:37:05,540 - ERROR - [ERRO] Erro geral na fun��o proximo_status: 'charmap' codec can't encode character '\\u23f3' in position 0: character maps to <undefined>",
+        "timestamp": "2025-07-30 05:37:05"
+      },
+      {
+        "line_number": 1127,
+        "content": "2025-07-30 05:40:45,006 - ERROR - ID 97553: Elemento n�o encontrado na tabela de regionais",
+        "timestamp": "2025-07-30 05:40:45"
+      },
+      {
+        "line_number": 1226,
+        "content": "[ERRO] Falhas: 0 campos",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 1260,
+        "content": "[ERRO] Erro geral: 'charmap' codec can't encode character '\\u23f3' in position 0: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 1261,
+        "content": "[BUSCAR] URL atual quando erro ocorreu: https://secure.embratel.com.br/WFEP/projeto/item/default.aspx?ID=Zc7f5L7fIVUcbtc+Bvaq3A%3d%3d",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 1360,
+        "content": "2025-07-30 05:44:42,117 - ERROR - Nenhum bot�o encontrado ap�s rolagem.",
+        "timestamp": "2025-07-30 05:44:42"
+      },
+      {
+        "line_number": 1362,
+        "content": "2025-07-30 05:44:50,440 - ERROR - [ERRO] Erro geral na fun��o proximo_status: 'charmap' codec can't encode character '\\u23f3' in position 0: character maps to <undefined>",
+        "timestamp": "2025-07-30 05:44:50"
+      },
+      {
+        "line_number": 1401,
+        "content": "[AVISO] Seletor de projeto falhou: /html/body/form/div[3]/div[5]/div[2]/table/tbody/t... - Unexpected token \"/\" while parsing selector \"/html/body/form/div[3]/div[5]/div[2]/table/tbody/tr[2]/td/div/di",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 1406,
+        "content": "[AVISO] Seletor de status falhou: /html/body/form/div[3]/div[5]/div[2]/table/tbody/t... - Unexpected token \"/\" while parsing selector \"/html/body/form/div[3]/div[5]/div[2]/table/tbody/tr[2]/td/div/div",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 1417,
+        "content": "[ERRO] Erro ao preencher CIR: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 1418,
+        "content": "[ERRO] Erro ao preencher Ponta: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 1419,
+        "content": "[ERRO] Erro ao preencher SOLID: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 1420,
+        "content": "[ERRO] Erro ao preencher Prioriza��o: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 1421,
+        "content": "[ERRO] Erro ao preencher Designa��o: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 1422,
+        "content": "[ERRO] Erro ao preencher OE: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 1423,
+        "content": "[ERRO] Erro ao preencher OTS: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 1424,
+        "content": "[ERRO] Erro ao preencher Atividade: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 1425,
+        "content": "[ERRO] Erro ao preencher Servi�o: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 1426,
+        "content": "[ERRO] Erro ao preencher A��o: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 1427,
+        "content": "[ERRO] Erro ao preencher Tecnologia: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 1428,
+        "content": "[ERRO] Erro ao preencher Velocidade: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 1429,
+        "content": "[ERRO] Erro ao preencher CM: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 1430,
+        "content": "[ERRO] Erro ao preencher Agendamento ASTA: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 1431,
+        "content": "[ERRO] Erro ao preencher PABX: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 1432,
+        "content": "[ERRO] Erro ao preencher Propriet�rio do Roteador: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 1433,
+        "content": "[ERRO] Erro ao preencher Respons�vel pelo Agendamento: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 1434,
+        "content": "[ERRO] Erro ao preencher Unidade de Neg�cio: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 1437,
+        "content": "[ERRO] Falhas: 18",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 1573,
+        "content": "2025-07-30 05:48:29,241 - ERROR - ID 97556: Elemento n�o encontrado na tabela de regionais",
+        "timestamp": "2025-07-30 05:48:29"
+      },
+      {
+        "line_number": 1673,
+        "content": "[ERRO] Falhas: 0 campos",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 1707,
+        "content": "[ERRO] Erro geral: 'charmap' codec can't encode character '\\u23f3' in position 0: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 1708,
+        "content": "[BUSCAR] URL atual quando erro ocorreu: https://secure.embratel.com.br/WFEP/projeto/item/default.aspx?ID=8nDqb%2f4o3KPV+Tphw8HQmQ%3d%3d",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 1803,
+        "content": "2025-07-30 05:52:26,590 - ERROR - Nenhum bot�o encontrado ap�s rolagem.",
+        "timestamp": "2025-07-30 05:52:26"
+      },
+      {
+        "line_number": 1805,
+        "content": "2025-07-30 05:52:34,907 - ERROR - [ERRO] Erro geral na fun��o proximo_status: 'charmap' codec can't encode character '\\u23f3' in position 0: character maps to <undefined>",
+        "timestamp": "2025-07-30 05:52:34"
+      },
+      {
+        "line_number": 1820,
+        "content": "[AVISO] Seletor de projeto falhou: /html/body/form/div[3]/div[5]/div[2]/table/tbody/t... - Unexpected token \"/\" while parsing selector \"/html/body/form/div[3]/div[5]/div[2]/table/tbody/tr[2]/td/div/di",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 1825,
+        "content": "[AVISO] Seletor de status falhou: /html/body/form/div[3]/div[5]/div[2]/table/tbody/t... - Unexpected token \"/\" while parsing selector \"/html/body/form/div[3]/div[5]/div[2]/table/tbody/tr[2]/td/div/div",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 1836,
+        "content": "[ERRO] Erro ao preencher CIR: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 1837,
+        "content": "[ERRO] Erro ao preencher Ponta: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 1838,
+        "content": "[ERRO] Erro ao preencher SOLID: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 1839,
+        "content": "[ERRO] Erro ao preencher Prioriza��o: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 1840,
+        "content": "[ERRO] Erro ao preencher Designa��o: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 1841,
+        "content": "[ERRO] Erro ao preencher OE: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 1842,
+        "content": "[ERRO] Erro ao preencher OTS: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 1843,
+        "content": "[ERRO] Erro ao preencher Atividade: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 1844,
+        "content": "[ERRO] Erro ao preencher Servi�o: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 1845,
+        "content": "[ERRO] Erro ao preencher A��o: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 1846,
+        "content": "[ERRO] Erro ao preencher Tecnologia: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 1847,
+        "content": "[ERRO] Erro ao preencher Velocidade: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 1848,
+        "content": "[ERRO] Erro ao preencher CM: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 1849,
+        "content": "[ERRO] Erro ao preencher Agendamento ASTA: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 1850,
+        "content": "[ERRO] Erro ao preencher PABX: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 1851,
+        "content": "[ERRO] Erro ao preencher Propriet�rio do Roteador: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 1852,
+        "content": "[ERRO] Erro ao preencher Respons�vel pelo Agendamento: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 1853,
+        "content": "[ERRO] Erro ao preencher Unidade de Neg�cio: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 1856,
+        "content": "[ERRO] Falhas: 18",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 2024,
+        "content": "2025-07-30 05:56:15,340 - ERROR - ID 97557: Elemento n�o encontrado na tabela de regionais",
+        "timestamp": "2025-07-30 05:56:15"
+      },
+      {
+        "line_number": 2113,
+        "content": "[ERRO] Falhas: 0 campos",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 2147,
+        "content": "[ERRO] Erro geral: 'charmap' codec can't encode character '\\u23f3' in position 0: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 2148,
+        "content": "[BUSCAR] URL atual quando erro ocorreu: https://secure.embratel.com.br/WFEP/projeto/item/default.aspx?ID=DIiiIcBEoRFLttDHsNA3mQ%3d%3d",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 2229,
+        "content": "[AVISO] Seletor de projeto falhou: /html/body/form/div[3]/div[5]/div[2]/table/tbody/t... - Unexpected token \"/\" while parsing selector \"/html/body/form/div[3]/div[5]/div[2]/table/tbody/tr[2]/td/div/di",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 2235,
+        "content": "2025-07-30 06:00:13,097 - ERROR - Nenhum bot�o encontrado ap�s rolagem.",
+        "timestamp": "2025-07-30 06:00:13"
+      },
+      {
+        "line_number": 2237,
+        "content": "2025-07-30 06:00:21,448 - ERROR - [ERRO] Erro geral na fun��o proximo_status: 'charmap' codec can't encode character '\\u23f3' in position 0: character maps to <undefined>",
+        "timestamp": "2025-07-30 06:00:21"
+      },
+      {
+        "line_number": 2244,
+        "content": "[AVISO] Seletor de status falhou: /html/body/form/div[3]/div[5]/div[2]/table/tbody/t... - Unexpected token \"/\" while parsing selector \"/html/body/form/div[3]/div[5]/div[2]/table/tbody/tr[2]/td/div/div",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 2255,
+        "content": "[ERRO] Erro ao preencher CIR: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 2256,
+        "content": "[ERRO] Erro ao preencher Ponta: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 2257,
+        "content": "[ERRO] Erro ao preencher SOLID: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 2258,
+        "content": "[ERRO] Erro ao preencher Prioriza��o: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 2259,
+        "content": "[ERRO] Erro ao preencher Designa��o: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 2260,
+        "content": "[ERRO] Erro ao preencher OE: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 2261,
+        "content": "[ERRO] Erro ao preencher OTS: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 2262,
+        "content": "[ERRO] Erro ao preencher Atividade: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 2263,
+        "content": "[ERRO] Erro ao preencher Servi�o: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 2264,
+        "content": "[ERRO] Erro ao preencher A��o: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 2265,
+        "content": "[ERRO] Erro ao preencher Tecnologia: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 2266,
+        "content": "[ERRO] Erro ao preencher Velocidade: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 2267,
+        "content": "[ERRO] Erro ao preencher CM: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 2268,
+        "content": "[ERRO] Erro ao preencher Agendamento ASTA: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 2269,
+        "content": "[ERRO] Erro ao preencher PABX: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 2270,
+        "content": "[ERRO] Erro ao preencher Propriet�rio do Roteador: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 2271,
+        "content": "[ERRO] Erro ao preencher Respons�vel pelo Agendamento: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 2272,
+        "content": "[ERRO] Erro ao preencher Unidade de Neg�cio: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 2275,
+        "content": "[ERRO] Falhas: 18",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 2373,
+        "content": "[ERRO] Falhas: 0 campos",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 2476,
+        "content": "2025-07-30 06:04:00,482 - ERROR - ID 97559: Elemento n�o encontrado na tabela de regionais",
+        "timestamp": "2025-07-30 06:04:00"
+      },
+      {
+        "line_number": 2536,
+        "content": "2025-07-30 06:07:57,612 - ERROR - Nenhum bot�o encontrado ap�s rolagem.",
+        "timestamp": "2025-07-30 06:07:57"
+      },
+      {
+        "line_number": 2538,
+        "content": "2025-07-30 06:08:05,928 - ERROR - [ERRO] Erro geral na fun��o proximo_status: 'charmap' codec can't encode character '\\u23f3' in position 0: character maps to <undefined>",
+        "timestamp": "2025-07-30 06:08:05"
+      },
+      {
+        "line_number": 2572,
+        "content": "[ERRO] Erro geral: 'charmap' codec can't encode character '\\u23f3' in position 0: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 2573,
+        "content": "[BUSCAR] URL atual quando erro ocorreu: https://secure.embratel.com.br/WFEP/projeto/item/default.aspx?ID=ZfT3Wzpc66bq5WYvDvy2ug%3d%3d",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 2654,
+        "content": "[AVISO] Seletor de projeto falhou: /html/body/form/div[3]/div[5]/div[2]/table/tbody/t... - Unexpected token \"/\" while parsing selector \"/html/body/form/div[3]/div[5]/div[2]/table/tbody/tr[2]/td/div/di",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 2659,
+        "content": "[AVISO] Seletor de status falhou: /html/body/form/div[3]/div[5]/div[2]/table/tbody/t... - Unexpected token \"/\" while parsing selector \"/html/body/form/div[3]/div[5]/div[2]/table/tbody/tr[2]/td/div/div",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 2670,
+        "content": "[ERRO] Erro ao preencher CIR: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 2671,
+        "content": "[ERRO] Erro ao preencher Ponta: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 2675,
+        "content": "[ERRO] Erro ao preencher SOLID: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 2676,
+        "content": "[ERRO] Erro ao preencher Prioriza��o: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 2677,
+        "content": "[ERRO] Erro ao preencher Designa��o: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 2678,
+        "content": "[ERRO] Erro ao preencher OE: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 2679,
+        "content": "[ERRO] Erro ao preencher OTS: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 2680,
+        "content": "[ERRO] Erro ao preencher Atividade: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 2681,
+        "content": "[ERRO] Erro ao preencher Servi�o: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 2682,
+        "content": "[ERRO] Erro ao preencher A��o: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 2683,
+        "content": "[ERRO] Erro ao preencher Tecnologia: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 2684,
+        "content": "[ERRO] Erro ao preencher Velocidade: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 2685,
+        "content": "[ERRO] Erro ao preencher CM: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 2686,
+        "content": "[ERRO] Erro ao preencher Agendamento ASTA: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 2687,
+        "content": "[ERRO] Erro ao preencher PABX: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 2688,
+        "content": "[ERRO] Erro ao preencher Propriet�rio do Roteador: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 2689,
+        "content": "[ERRO] Erro ao preencher Respons�vel pelo Agendamento: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 2690,
+        "content": "[ERRO] Erro ao preencher Unidade de Neg�cio: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 2693,
+        "content": "[ERRO] Falhas: 18",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 2791,
+        "content": "[ERRO] Falhas: 0 campos",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 2825,
+        "content": "[ERRO] Erro geral: 'charmap' codec can't encode character '\\u23f3' in position 0: character maps to <undefined>2025-07-30 06:11:02,708 - INFO - Observa��o do ID 97559 atualizada para: Pr� Ativa��o e A",
+        "timestamp": "2025-07-30 06:11:02"
+      },
+      {
+        "line_number": 2927,
+        "content": "2025-07-30 06:11:45,517 - ERROR - ID 97561: Elemento n�o encontrado na tabela de regionais",
+        "timestamp": "2025-07-30 06:11:45"
+      },
+      {
+        "line_number": 2987,
+        "content": "2025-07-30 06:15:42,610 - ERROR - Nenhum bot�o encontrado ap�s rolagem.",
+        "timestamp": "2025-07-30 06:15:42"
+      },
+      {
+        "line_number": 2989,
+        "content": "2025-07-30 06:15:50,921 - ERROR - [ERRO] Erro geral na fun��o proximo_status: 'charmap' codec can't encode character '\\u23f3' in position 0: character maps to <undefined>",
+        "timestamp": "2025-07-30 06:15:50"
+      },
+      {
+        "line_number": 2991,
+        "content": "[BUSCAR] URL atual quando erro ocorreu: https://secure.embratel.com.br/WFEP/projeto/item/default.aspx?ID=dLVekUMkHrTSt6brtfCL2Q%3d%3d",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 3072,
+        "content": "[AVISO] Seletor de projeto falhou: /html/body/form/div[3]/div[5]/div[2]/table/tbody/t... - Unexpected token \"/\" while parsing selector \"/html/body/form/div[3]/div[5]/div[2]/table/tbody/tr[2]/td/div/di",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 3077,
+        "content": "[AVISO] Seletor de status falhou: /html/body/form/div[3]/div[5]/div[2]/table/tbody/t... - Unexpected token \"/\" while parsing selector \"/html/body/form/div[3]/div[5]/div[2]/table/tbody/tr[2]/td/div/div",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 3088,
+        "content": "[ERRO] Erro ao preencher CIR: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 3089,
+        "content": "[ERRO] Erro ao preencher Ponta: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 3090,
+        "content": "[ERRO] Erro ao preencher SOLID: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 3091,
+        "content": "[ERRO] Erro ao preencher Prioriza��o: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 3092,
+        "content": "[ERRO] Erro ao preencher Designa��o: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 3093,
+        "content": "[ERRO] Erro ao preencher OE: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 3094,
+        "content": "[ERRO] Erro ao preencher OTS: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 3095,
+        "content": "[ERRO] Erro ao preencher Atividade: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 3096,
+        "content": "[ERRO] Erro ao preencher Servi�o: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 3097,
+        "content": "[ERRO] Erro ao preencher A��o: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 3098,
+        "content": "[ERRO] Erro ao preencher Tecnologia: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 3099,
+        "content": "[ERRO] Erro ao preencher Velocidade: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 3100,
+        "content": "[ERRO] Erro ao preencher CM: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 3173,
+        "content": "2025-07-30 06:19:15,215 - ERROR - N�o foi poss�vel encontrar o valor para a cidade 'NOVA Cidade MARABA' na UF 'PA'.",
+        "timestamp": "2025-07-30 06:19:15"
+      },
+      {
+        "line_number": 3205,
+        "content": "2025-07-30 06:19:25,796 - ERROR - ID 97564: Elemento n�o encontrado na tabela de regionais",
+        "timestamp": "2025-07-30 06:19:25"
+      },
+      {
+        "line_number": 3208,
+        "content": "[ERRO] Erro ao preencher Agendamento ASTA: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 3209,
+        "content": "[ERRO] Erro ao preencher PABX: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 3210,
+        "content": "[ERRO] Erro ao preencher Propriet�rio do Roteador: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 3211,
+        "content": "[ERRO] Erro ao preencher Respons�vel pelo Agendamento: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 3212,
+        "content": "[ERRO] Erro ao preencher Unidade de Neg�cio: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 3215,
+        "content": "[ERRO] Falhas: 18",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 3313,
+        "content": "[ERRO] Falhas: 0 campos",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 3347,
+        "content": "[ERRO] Erro geral: 'charmap' codec can't encode character '\\u23f3' in position 0: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 3348,
+        "content": "[BUSCAR] URL atual quando erro ocorreu: https://secure.embratel.com.br/WFEP/projeto/item/default.aspx?ID=i8Lev8tYjbecv0wF88wYRA%3d%3d",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 3399,
+        "content": "2025-07-30 06:20:00,332 - ERROR - N�o foi poss�vel encontrar o valor para a cidade 'NOVA Cidade MARABA' na UF 'PA'.",
+        "timestamp": "2025-07-30 06:20:00"
+      },
+      {
+        "line_number": 3430,
+        "content": "2025-07-30 06:23:21,313 - ERROR - Nenhum bot�o encontrado ap�s rolagem.",
+        "timestamp": "2025-07-30 06:23:21"
+      },
+      {
+        "line_number": 3432,
+        "content": "2025-07-30 06:23:29,658 - ERROR - [ERRO] Erro geral na fun��o proximo_status: 'charmap' codec can't encode character '\\u23f3' in position 0: character maps to <undefined>",
+        "timestamp": "2025-07-30 06:23:29"
+      },
+      {
+        "line_number": 3488,
+        "content": "[AVISO] Seletor de projeto falhou: /html/body/form/div[3]/div[5]/div[2]/table/tbody/t... - Unexpected token \"/\" while parsing selector \"/html/body/form/div[3]/div[5]/div[2]/table/tbody/tr[2]/td/div/di",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 3493,
+        "content": "[AVISO] Seletor de status falhou: /html/body/form/div[3]/div[5]/div[2]/table/tbody/t... - Unexpected token \"/\" while parsing selector \"/html/body/form/div[3]/div[5]/div[2]/table/tbody/tr[2]/td/div/div",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 3504,
+        "content": "[ERRO] Erro ao preencher CIR: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 3505,
+        "content": "[ERRO] Erro ao preencher Ponta: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 3506,
+        "content": "[ERRO] Erro ao preencher SOLID: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 3507,
+        "content": "[ERRO] Erro ao preencher Prioriza��o: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 3508,
+        "content": "[ERRO] Erro ao preencher Designa��o: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 3509,
+        "content": "[ERRO] Erro ao preencher OE: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 3510,
+        "content": "[ERRO] Erro ao preencher OTS: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 3511,
+        "content": "[ERRO] Erro ao preencher Atividade: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 3512,
+        "content": "[ERRO] Erro ao preencher Servi�o: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 3513,
+        "content": "[ERRO] Erro ao preencher A��o: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 3514,
+        "content": "[ERRO] Erro ao preencher Tecnologia: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 3515,
+        "content": "[ERRO] Erro ao preencher Velocidade: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 3516,
+        "content": "[ERRO] Erro ao preencher CM: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 3517,
+        "content": "[ERRO] Erro ao preencher Agendamento ASTA: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 3518,
+        "content": "[ERRO] Erro ao preencher PABX: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 3519,
+        "content": "[ERRO] Erro ao preencher Propriet�rio do Roteador: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 3520,
+        "content": "[ERRO] Erro ao preencher Respons�vel pelo Agendamento: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 3521,
+        "content": "[ERRO] Erro ao preencher Unidade de Neg�cio: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 3524,
+        "content": "[ERRO] Falhas: 18",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 3612,
+        "content": "2025-07-30 06:26:54,166 - ERROR - N�o foi poss�vel encontrar o valor para a cidade 'NOVA Cidade MARABA' na UF 'PA'.",
+        "timestamp": "2025-07-30 06:26:54"
+      },
+      {
+        "line_number": 3644,
+        "content": "2025-07-30 06:27:04,782 - ERROR - ID 97566: Elemento n�o encontrado na tabela de regionais",
+        "timestamp": "2025-07-30 06:27:04"
+      },
+      {
+        "line_number": 3672,
+        "content": "2025-07-30 06:27:39,041 - ERROR - N�o foi poss�vel encontrar o valor para a cidade 'NOVA Cidade MARABA' na UF 'PA'.",
+        "timestamp": "2025-07-30 06:27:39"
+      },
+      {
+        "line_number": 3752,
+        "content": "[ERRO] Falhas: 0 campos",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 3786,
+        "content": "[ERRO] Erro geral: 'charmap' codec can't encode character '\\u23f3' in position 0: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 3787,
+        "content": "[BUSCAR] URL atual quando erro ocorreu: https://secure.embratel.com.br/WFEP/projeto/item/default.aspx?ID=CDb1tiCOOXpAumbTmA894g%3d%3d",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 3875,
+        "content": "2025-07-30 06:31:00,589 - ERROR - Nenhum bot�o encontrado ap�s rolagem.",
+        "timestamp": "2025-07-30 06:31:00"
+      },
+      {
+        "line_number": 3877,
+        "content": "2025-07-30 06:31:08,937 - ERROR - [ERRO] Erro geral na fun��o proximo_status: 'charmap' codec can't encode character '\\u23f3' in position 0: character maps to <undefined>",
+        "timestamp": "2025-07-30 06:31:08"
+      },
+      {
+        "line_number": 3902,
+        "content": "[AVISO] Seletor de projeto falhou: /html/body/form/div[3]/div[5]/div[2]/table/tbody/t... - Unexpected token \"/\" while parsing selector \"/html/body/form/div[3]/div[5]/div[2]/table/tbody/tr[2]/td/div/di",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 3907,
+        "content": "[AVISO] Seletor de status falhou: /html/body/form/div[3]/div[5]/div[2]/table/tbody/t... - Unexpected token \"/\" while parsing selector \"/html/body/form/div[3]/div[5]/div[2]/table/tbody/tr[2]/td/div/div",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 3918,
+        "content": "[ERRO] Erro ao preencher CIR: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 3919,
+        "content": "[ERRO] Erro ao preencher Ponta: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 3920,
+        "content": "[ERRO] Erro ao preencher SOLID: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 3921,
+        "content": "[ERRO] Erro ao preencher Prioriza��o: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 3922,
+        "content": "[ERRO] Erro ao preencher Designa��o: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 3923,
+        "content": "[ERRO] Erro ao preencher OE: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 3924,
+        "content": "[ERRO] Erro ao preencher OTS: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 3925,
+        "content": "[ERRO] Erro ao preencher Atividade: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 3926,
+        "content": "[ERRO] Erro ao preencher Servi�o: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 3927,
+        "content": "[ERRO] Erro ao preencher A��o: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 3928,
+        "content": "[ERRO] Erro ao preencher Tecnologia: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 3929,
+        "content": "[ERRO] Erro ao preencher Velocidade: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 3930,
+        "content": "[ERRO] Erro ao preencher CM: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 3931,
+        "content": "[ERRO] Erro ao preencher Agendamento ASTA: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 3932,
+        "content": "[ERRO] Erro ao preencher PABX: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 3933,
+        "content": "[ERRO] Erro ao preencher Propriet�rio do Roteador: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 3934,
+        "content": "[ERRO] Erro ao preencher Respons�vel pelo Agendamento: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 3935,
+        "content": "[ERRO] Erro ao preencher Unidade de Neg�cio: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 3938,
+        "content": "[ERRO] Falhas: 18",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 4096,
+        "content": "2025-07-30 06:34:50,685 - ERROR - ID 97567: Elemento n�o encontrado na tabela de regionais",
+        "timestamp": "2025-07-30 06:34:50"
+      },
+      {
+        "line_number": 4188,
+        "content": "[ERRO] Falhas: 0 campos",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 4222,
+        "content": "[ERRO] Erro geral: 'charmap' codec can't encode character '\\u23f3' in position 0: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 4223,
+        "content": "[BUSCAR] URL atual quando erro ocorreu: https://secure.embratel.com.br/WFEP/projeto/item/default.aspx?ID=u+MbpXcu1Z78vEXSI6he3g%3d%3d",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 4311,
+        "content": "2025-07-30 06:38:49,895 - ERROR - Nenhum bot�o encontrado ap�s rolagem.",
+        "timestamp": "2025-07-30 06:38:49"
+      },
+      {
+        "line_number": 4313,
+        "content": "2025-07-30 06:38:58,241 - ERROR - [ERRO] Erro geral na fun��o proximo_status: 'charmap' codec can't encode character '\\u23f3' in position 0: character maps to <undefined>",
+        "timestamp": "2025-07-30 06:38:58"
+      },
+      {
+        "line_number": 4317,
+        "content": "[AVISO] Seletor de projeto falhou: /html/body/form/div[3]/div[5]/div[2]/table/tbody/t... - Unexpected token \"/\" while parsing selector \"/html/body/form/div[3]/div[5]/div[2]/table/tbody/tr[2]/td/div/di",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 4322,
+        "content": "[AVISO] Seletor de status falhou: /html/body/form/div[3]/div[5]/div[2]/table/tbody/t... - Unexpected token \"/\" while parsing selector \"/html/body/form/div[3]/div[5]/div[2]/table/tbody/tr[2]/td/div/div",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 4333,
+        "content": "[ERRO] Erro ao preencher CIR: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 4334,
+        "content": "[ERRO] Erro ao preencher Ponta: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 4335,
+        "content": "[ERRO] Erro ao preencher SOLID: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 4336,
+        "content": "[ERRO] Erro ao preencher Prioriza��o: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 4337,
+        "content": "[ERRO] Erro ao preencher Designa��o: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 4338,
+        "content": "[ERRO] Erro ao preencher OE: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 4339,
+        "content": "[ERRO] Erro ao preencher OTS: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 4340,
+        "content": "[ERRO] Erro ao preencher Atividade: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 4341,
+        "content": "[ERRO] Erro ao preencher Servi�o: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 4342,
+        "content": "[ERRO] Erro ao preencher A��o: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 4343,
+        "content": "[ERRO] Erro ao preencher Tecnologia: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 4344,
+        "content": "[ERRO] Erro ao preencher Velocidade: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 4345,
+        "content": "[ERRO] Erro ao preencher CM: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 4346,
+        "content": "[ERRO] Erro ao preencher Agendamento ASTA: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 4347,
+        "content": "[ERRO] Erro ao preencher PABX: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 4348,
+        "content": "[ERRO] Erro ao preencher Propriet�rio do Roteador: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 4349,
+        "content": "[ERRO] Erro ao preencher Respons�vel pelo Agendamento: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 4350,
+        "content": "[ERRO] Erro ao preencher Unidade de Neg�cio: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 4353,
+        "content": "[ERRO] Falhas: 18",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 4547,
+        "content": "2025-07-30 06:42:38,933 - ERROR - ID 97569: Elemento n�o encontrado na tabela de regionais",
+        "timestamp": "2025-07-30 06:42:38"
+      },
+      {
+        "line_number": 4607,
+        "content": "2025-07-30 06:46:35,989 - ERROR - Nenhum bot�o encontrado ap�s rolagem.",
+        "timestamp": "2025-07-30 06:46:35"
+      },
+      {
+        "line_number": 4615,
+        "content": "[ERRO] Falhas: 0 campos",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 4649,
+        "content": "[ERRO] Erro geral: 'charmap' codec can't encode character '\\u23f3' in position 0: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 4650,
+        "content": "[BUSCAR] URL atual quando erro ocorreu: https://secure.embratel.com.br/WFEP/projeto/item/default.aspx?ID=fFsymU2l7R60U0Ljv0BOfg%3d%3d",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 4731,
+        "content": "[AVISO] Seletor de projeto falhou: /html/body/form/div[3]/div[5]/div[2]/table/tbody/t... - Unexpected token \"/\" while parsing selector \"/html/body/form/div[3]/div[5]/div[2]/table/tbody/tr[2]/td/div/di",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 4736,
+        "content": "[AVISO] Seletor de status falhou: /html/body/form/div[3]/div[5]/div[2]/table/tbody/t... - Unexpected token \"/\" while parsing selector \"/html/body/form/div[3]/div[5]/div[2]/table/tbody/tr[2]/td/div/div",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 4746,
+        "content": "=== REALIZANDO PREENCHIMENTOS ESPEC�FICOS DA ATIVA��O ===2025-07-30 06:46:44,346 - ERROR - [ERRO] Erro geral na fun��o proximo_status: 'charmap' codec can't encode character '\\u23f3' in position 0: ch",
+        "timestamp": "2025-07-30 06:46:44"
+      },
+      {
+        "line_number": 4751,
+        "content": "[ERRO] Erro ao preencher CIR: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 4752,
+        "content": "[ERRO] Erro ao preencher Ponta: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 4753,
+        "content": "[ERRO] Erro ao preencher SOLID: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 4754,
+        "content": "[ERRO] Erro ao preencher Prioriza��o: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 4755,
+        "content": "[ERRO] Erro ao preencher Designa��o: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 4756,
+        "content": "[ERRO] Erro ao preencher OE: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 4757,
+        "content": "[ERRO] Erro ao preencher OTS: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 4758,
+        "content": "[ERRO] Erro ao preencher Atividade: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 4759,
+        "content": "[ERRO] Erro ao preencher Servi�o: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 4760,
+        "content": "[ERRO] Erro ao preencher A��o: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 4761,
+        "content": "[ERRO] Erro ao preencher Tecnologia: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 4762,
+        "content": "[ERRO] Erro ao preencher Velocidade: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 4763,
+        "content": "[ERRO] Erro ao preencher CM: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 4764,
+        "content": "[ERRO] Erro ao preencher Agendamento ASTA: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 4765,
+        "content": "[ERRO] Erro ao preencher PABX: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 4766,
+        "content": "[ERRO] Erro ao preencher Propriet�rio do Roteador: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 4767,
+        "content": "[ERRO] Erro ao preencher Respons�vel pelo Agendamento: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 4768,
+        "content": "[ERRO] Erro ao preencher Unidade de Neg�cio: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 4771,
+        "content": "[ERRO] Falhas: 18",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 4869,
+        "content": "[ERRO] Falhas: 0 campos",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 5003,
+        "content": "2025-07-30 06:50:27,975 - ERROR - ID 97572: Elemento n�o encontrado na tabela de regionais",
+        "timestamp": "2025-07-30 06:50:27"
+      },
+      {
+        "line_number": 5063,
+        "content": "2025-07-30 06:54:26,347 - ERROR - Nenhum bot�o encontrado ap�s rolagem.",
+        "timestamp": "2025-07-30 06:54:26"
+      },
+      {
+        "line_number": 5065,
+        "content": "2025-07-30 06:54:34,735 - ERROR - [ERRO] Erro geral na fun��o proximo_status: 'charmap' codec can't encode character '\\u23f3' in position 0: character maps to <undefined>",
+        "timestamp": "2025-07-30 06:54:34"
+      },
+      {
+        "line_number": 5068,
+        "content": "[ERRO] Erro geral: 'charmap' codec can't encode character '\\u23f3' in position 0: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 5069,
+        "content": "[BUSCAR] URL atual quando erro ocorreu: https://secure.embratel.com.br/WFEP/projeto/item/default.aspx?ID=Jf23gHj9i2ycbdXWAWuACA%3d%3d",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 5150,
+        "content": "[AVISO] Seletor de projeto falhou: /html/body/form/div[3]/div[5]/div[2]/table/tbody/t... - Unexpected token \"/\" while parsing selector \"/html/body/form/div[3]/div[5]/div[2]/table/tbody/tr[2]/td/div/di",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 5155,
+        "content": "[AVISO] Seletor de status falhou: /html/body/form/div[3]/div[5]/div[2]/table/tbody/t... - Unexpected token \"/\" while parsing selector \"/html/body/form/div[3]/div[5]/div[2]/table/tbody/tr[2]/td/div/div",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 5166,
+        "content": "[ERRO] Erro ao preencher CIR: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 5167,
+        "content": "[ERRO] Erro ao preencher Ponta: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 5168,
+        "content": "[ERRO] Erro ao preencher SOLID: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 5169,
+        "content": "[ERRO] Erro ao preencher Prioriza��o: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 5170,
+        "content": "[ERRO] Erro ao preencher Designa��o: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 5171,
+        "content": "[ERRO] Erro ao preencher OE: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 5172,
+        "content": "[ERRO] Erro ao preencher OTS: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 5173,
+        "content": "[ERRO] Erro ao preencher Atividade: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 5174,
+        "content": "[ERRO] Erro ao preencher Servi�o: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 5175,
+        "content": "[ERRO] Erro ao preencher A��o: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 5176,
+        "content": "[ERRO] Erro ao preencher Tecnologia: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 5278,
+        "content": "[ERRO] Erro ao preencher Velocidade: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 5279,
+        "content": "[ERRO] Erro ao preencher CM: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 5280,
+        "content": "[ERRO] Erro ao preencher Agendamento ASTA: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 5281,
+        "content": "[ERRO] Erro ao preencher PABX: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 5282,
+        "content": "[ERRO] Erro ao preencher Propriet�rio do Roteador: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 5283,
+        "content": "[ERRO] Erro ao preencher Respons�vel pelo Agendamento: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 5284,
+        "content": "[ERRO] Erro ao preencher Unidade de Neg�cio: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 5287,
+        "content": "[ERRO] Falhas: 18",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 5385,
+        "content": "[ERRO] Falhas: 0 campos",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 5419,
+        "content": "[ERRO] Erro geral: 'charmap' codec can't encode character '\\u23f3' in position 0: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 5420,
+        "content": "[BUSCAR] URL atual quando erro ocorreu: https://secure.embratel.com.br/WFEP/projeto/item/default.aspx?ID=OLHoVtMJ+PDaV3qF3ph7ew%3d%3d",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 5445,
+        "content": "2025-07-30 06:58:13,690 - ERROR - ID 97574: Elemento n�o encontrado na tabela de regionais",
+        "timestamp": "2025-07-30 06:58:13"
+      },
+      {
+        "line_number": 5505,
+        "content": "2025-07-30 07:02:10,893 - ERROR - Nenhum bot�o encontrado ap�s rolagem.",
+        "timestamp": "2025-07-30 07:02:10"
+      },
+      {
+        "line_number": 5507,
+        "content": "2025-07-30 07:02:19,239 - ERROR - [ERRO] Erro geral na fun��o proximo_status: 'charmap' codec can't encode character '\\u23f3' in position 0: character maps to <undefined>",
+        "timestamp": "2025-07-30 07:02:19"
+      },
+      {
+        "line_number": 5568,
+        "content": "[AVISO] Seletor de projeto falhou: /html/body/form/div[3]/div[5]/div[2]/table/tbody/t... - Unexpected token \"/\" while parsing selector \"/html/body/form/div[3]/div[5]/div[2]/table/tbody/tr[2]/td/div/di",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 5573,
+        "content": "[AVISO] Seletor de status falhou: /html/body/form/div[3]/div[5]/div[2]/table/tbody/t... - Unexpected token \"/\" while parsing selector \"/html/body/form/div[3]/div[5]/div[2]/table/tbody/tr[2]/td/div/div",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 5584,
+        "content": "[ERRO] Erro ao preencher CIR: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 5585,
+        "content": "[ERRO] Erro ao preencher Ponta: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 5586,
+        "content": "[ERRO] Erro ao preencher SOLID: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 5587,
+        "content": "[ERRO] Erro ao preencher Prioriza��o: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 5588,
+        "content": "[ERRO] Erro ao preencher Designa��o: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 5589,
+        "content": "[ERRO] Erro ao preencher OE: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 5590,
+        "content": "[ERRO] Erro ao preencher OTS: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 5591,
+        "content": "[ERRO] Erro ao preencher Atividade: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 5592,
+        "content": "[ERRO] Erro ao preencher Servi�o: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 5593,
+        "content": "[ERRO] Erro ao preencher A��o: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 5594,
+        "content": "[ERRO] Erro ao preencher Tecnologia: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 5595,
+        "content": "[ERRO] Erro ao preencher Velocidade: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 5596,
+        "content": "[ERRO] Erro ao preencher CM: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 5597,
+        "content": "[ERRO] Erro ao preencher Agendamento ASTA: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 5598,
+        "content": "[ERRO] Erro ao preencher PABX: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 5599,
+        "content": "[ERRO] Erro ao preencher Propriet�rio do Roteador: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 5600,
+        "content": "[ERRO] Erro ao preencher Respons�vel pelo Agendamento: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 5601,
+        "content": "[ERRO] Erro ao preencher Unidade de Neg�cio: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 5604,
+        "content": "[ERRO] Falhas: 18",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 5720,
+        "content": "2025-07-30 07:05:59,736 - ERROR - ID 97575: Elemento n�o encontrado na tabela de regionais",
+        "timestamp": "2025-07-30 07:05:59"
+      },
+      {
+        "line_number": 5812,
+        "content": "[ERRO] Falhas: 0 campos",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 5846,
+        "content": "[ERRO] Erro geral: 'charmap' codec can't encode character '\\u23f3' in position 0: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 5847,
+        "content": "[BUSCAR] URL atual quando erro ocorreu: https://secure.embratel.com.br/WFEP/projeto/item/default.aspx?ID=y0XCN3T09uQXnTCeQ0oZ2Q%3d%3d",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 5952,
+        "content": "2025-07-30 07:09:57,384 - ERROR - Nenhum bot�o encontrado ap�s rolagem.",
+        "timestamp": "2025-07-30 07:09:57"
+      },
+      {
+        "line_number": 5954,
+        "content": "2025-07-30 07:10:05,711 - ERROR - [ERRO] Erro geral na fun��o proximo_status: 'charmap' codec can't encode character '\\u23f3' in position 0: character maps to <undefined>",
+        "timestamp": "2025-07-30 07:10:05"
+      },
+      {
+        "line_number": 5988,
+        "content": "[AVISO] Seletor de projeto falhou: /html/body/form/div[3]/div[5]/div[2]/table/tbody/t... - Unexpected token \"/\" while parsing selector \"/html/body/form/div[3]/div[5]/div[2]/table/tbody/tr[2]/td/div/di",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 5993,
+        "content": "[AVISO] Seletor de status falhou: /html/body/form/div[3]/div[5]/div[2]/table/tbody/t... - Unexpected token \"/\" while parsing selector \"/html/body/form/div[3]/div[5]/div[2]/table/tbody/tr[2]/td/div/div",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 6004,
+        "content": "[ERRO] Erro ao preencher CIR: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 6005,
+        "content": "[ERRO] Erro ao preencher Ponta: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 6006,
+        "content": "[ERRO] Erro ao preencher SOLID: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 6007,
+        "content": "[ERRO] Erro ao preencher Prioriza��o: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 6008,
+        "content": "[ERRO] Erro ao preencher Designa��o: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 6009,
+        "content": "[ERRO] Erro ao preencher OE: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 6010,
+        "content": "[ERRO] Erro ao preencher OTS: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 6011,
+        "content": "[ERRO] Erro ao preencher Atividade: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 6012,
+        "content": "[ERRO] Erro ao preencher Servi�o: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 6013,
+        "content": "[ERRO] Erro ao preencher A��o: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 6014,
+        "content": "[ERRO] Erro ao preencher Tecnologia: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 6015,
+        "content": "[ERRO] Erro ao preencher Velocidade: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 6016,
+        "content": "[ERRO] Erro ao preencher CM: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 6017,
+        "content": "[ERRO] Erro ao preencher Agendamento ASTA: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 6018,
+        "content": "[ERRO] Erro ao preencher PABX: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 6019,
+        "content": "[ERRO] Erro ao preencher Propriet�rio do Roteador: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 6020,
+        "content": "[ERRO] Erro ao preencher Respons�vel pelo Agendamento: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 6021,
+        "content": "[ERRO] Erro ao preencher Unidade de Neg�cio: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 6024,
+        "content": "[ERRO] Falhas: 18",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 6165,
+        "content": "2025-07-30 07:13:44,938 - ERROR - ID 97577: Elemento n�o encontrado na tabela de regionais",
+        "timestamp": "2025-07-30 07:13:44"
+      },
+      {
+        "line_number": 6268,
+        "content": "[ERRO] Falhas: 0 campos",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 6302,
+        "content": "[ERRO] Erro geral: 'charmap' codec can't encode character '\\u23f3' in position 0: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 6303,
+        "content": "[BUSCAR] URL atual quando erro ocorreu: https://secure.embratel.com.br/WFEP/projeto/item/default.aspx?ID=bSObk1Md+YOsI8ClcAd+dA%3d%3d",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 6393,
+        "content": "2025-07-30 07:17:41,863 - ERROR - Nenhum bot�o encontrado ap�s rolagem.",
+        "timestamp": "2025-07-30 07:17:41"
+      },
+      {
+        "line_number": 6395,
+        "content": "2025-07-30 07:17:50,152 - ERROR - [ERRO] Erro geral na fun��o proximo_status: 'charmap' codec can't encode character '\\u23f3' in position 0: character maps to <undefined>",
+        "timestamp": "2025-07-30 07:17:50"
+      },
+      {
+        "line_number": 6406,
+        "content": "[AVISO] Seletor de projeto falhou: /html/body/form/div[3]/div[5]/div[2]/table/tbody/t... - Unexpected token \"/\" while parsing selector \"/html/body/form/div[3]/div[5]/div[2]/table/tbody/tr[2]/td/div/di",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 6411,
+        "content": "[AVISO] Seletor de status falhou: /html/body/form/div[3]/div[5]/div[2]/table/tbody/t... - Unexpected token \"/\" while parsing selector \"/html/body/form/div[3]/div[5]/div[2]/table/tbody/tr[2]/td/div/div",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 6422,
+        "content": "[ERRO] Erro ao preencher CIR: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 6423,
+        "content": "[ERRO] Erro ao preencher Ponta: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 6424,
+        "content": "[ERRO] Erro ao preencher SOLID: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 6425,
+        "content": "[ERRO] Erro ao preencher Prioriza��o: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 6426,
+        "content": "[ERRO] Erro ao preencher Designa��o: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 6427,
+        "content": "[ERRO] Erro ao preencher OE: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 6428,
+        "content": "[ERRO] Erro ao preencher OTS: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 6429,
+        "content": "[ERRO] Erro ao preencher Atividade: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 6430,
+        "content": "[ERRO] Erro ao preencher Servi�o: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 6431,
+        "content": "[ERRO] Erro ao preencher A��o: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 6432,
+        "content": "[ERRO] Erro ao preencher Tecnologia: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 6433,
+        "content": "[ERRO] Erro ao preencher Velocidade: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 6434,
+        "content": "[ERRO] Erro ao preencher CM: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 6435,
+        "content": "[ERRO] Erro ao preencher Agendamento ASTA: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 6436,
+        "content": "[ERRO] Erro ao preencher PABX: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 6437,
+        "content": "[ERRO] Erro ao preencher Propriet�rio do Roteador: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 6438,
+        "content": "[ERRO] Erro ao preencher Respons�vel pelo Agendamento: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 6439,
+        "content": "[ERRO] Erro ao preencher Unidade de Neg�cio: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 6442,
+        "content": "[ERRO] Falhas: 18",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 6575,
+        "content": "2025-07-30 07:23:43,892 - ERROR - Todas as estrat�gias falharam para selecionar Unidade de Neg�cio: Empresarial",
+        "timestamp": "2025-07-30 07:23:43"
+      },
+      {
+        "line_number": 6582,
+        "content": "2025-07-30 07:24:20,538 - ERROR - Nenhum bot�o encontrado ap�s rolagem.",
+        "timestamp": "2025-07-30 07:24:20"
+      },
+      {
+        "line_number": 6584,
+        "content": "2025-07-30 07:24:29,027 - ERROR - [ERRO] Erro geral na fun��o proximo_status: 'charmap' codec can't encode character '\\u23f3' in position 0: character maps to <undefined>",
+        "timestamp": "2025-07-30 07:24:29"
+      },
+      {
+        "line_number": 6607,
+        "content": "[ERRO] Falhas: 0 campos",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 6641,
+        "content": "[ERRO] Erro geral: 'charmap' codec can't encode character '\\u23f3' in position 0: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 6642,
+        "content": "[BUSCAR] URL atual quando erro ocorreu: https://secure.embratel.com.br/WFEP/projeto/item/default.aspx?ID=jWEv2hmIp6bunMpYLq32rA%3d%3d",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 6723,
+        "content": "[AVISO] Seletor de projeto falhou: /html/body/form/div[3]/div[5]/div[2]/table/tbody/t... - Unexpected token \"/\" while parsing selector \"/html/body/form/div[3]/div[5]/div[2]/table/tbody/tr[2]/td/div/di",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 6728,
+        "content": "[AVISO] Seletor de status falhou: /html/body/form/div[3]/div[5]/div[2]/table/tbody/t... - Unexpected token \"/\" while parsing selector \"/html/body/form/div[3]/div[5]/div[2]/table/tbody/tr[2]/td/div/div",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 6832,
+        "content": "2025-07-30 07:26:10,063 - ERROR - ID 97582: Elemento n�o encontrado na tabela de regionais",
+        "timestamp": "2025-07-30 07:26:10"
+      },
+      {
+        "line_number": 6882,
+        "content": "[ERRO] Erro ao preencher CIR: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 6883,
+        "content": "[ERRO] Erro ao preencher Ponta: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 6884,
+        "content": "[ERRO] Erro ao preencher SOLID: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 6885,
+        "content": "[ERRO] Erro ao preencher Prioriza��o: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 6886,
+        "content": "[ERRO] Erro ao preencher Designa��o: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 6887,
+        "content": "[ERRO] Erro ao preencher OE: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 6888,
+        "content": "[ERRO] Erro ao preencher OTS: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 6889,
+        "content": "[ERRO] Erro ao preencher Atividade: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 6890,
+        "content": "[ERRO] Erro ao preencher Servi�o: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 6891,
+        "content": "[ERRO] Erro ao preencher A��o: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 6892,
+        "content": "[ERRO] Erro ao preencher Tecnologia: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 6893,
+        "content": "[ERRO] Erro ao preencher Velocidade: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 6894,
+        "content": "[ERRO] Erro ao preencher CM: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 6895,
+        "content": "[ERRO] Erro ao preencher Agendamento ASTA: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 6896,
+        "content": "[ERRO] Erro ao preencher PABX: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 6897,
+        "content": "[ERRO] Erro ao preencher Propriet�rio do Roteador: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 6898,
+        "content": "[ERRO] Erro ao preencher Respons�vel pelo Agendamento: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 6899,
+        "content": "[ERRO] Erro ao preencher Unidade de Neg�cio: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 6902,
+        "content": "[ERRO] Falhas: 18",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 6973,
+        "content": "[ERRO] Falhas: 0 campos",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 7007,
+        "content": "[ERRO] Erro geral: 'charmap' codec can't encode character '\\u23f3' in position 0: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 7028,
+        "content": "2025-07-30 07:30:07,851 - ERROR - Nenhum bot�o encontrado ap�s rolagem.",
+        "timestamp": "2025-07-30 07:30:07"
+      },
+      {
+        "line_number": 7030,
+        "content": "2025-07-30 07:30:16,204 - ERROR - [ERRO] Erro geral na fun��o proximo_status: 'charmap' codec can't encode character '\\u23f3' in position 0: character maps to <undefined>",
+        "timestamp": "2025-07-30 07:30:16"
+      },
+      {
+        "line_number": 7033,
+        "content": "[BUSCAR] URL atual quando erro ocorreu: https://secure.embratel.com.br/wfep/projeto/item/default.aspx?ID=SqwGOxYPXhPzxfJKJ/o/YA==",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 7070,
+        "content": "[ERRO] Erro ao preencher CIR: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 7071,
+        "content": "[ERRO] Erro ao preencher Ponta: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 7072,
+        "content": "[ERRO] Erro ao preencher SOLID: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 7073,
+        "content": "[ERRO] Erro ao preencher Prioriza��o: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 7074,
+        "content": "[ERRO] Erro ao preencher Designa��o: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 7075,
+        "content": "[ERRO] Erro ao preencher OE: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 7076,
+        "content": "[ERRO] Erro ao preencher OTS: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 7077,
+        "content": "[ERRO] Erro ao preencher Atividade: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 7078,
+        "content": "[ERRO] Erro ao preencher Servi�o: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 7079,
+        "content": "[ERRO] Erro ao preencher A��o: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 7080,
+        "content": "[ERRO] Erro ao preencher Tecnologia: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 7081,
+        "content": "[ERRO] Erro ao preencher Velocidade: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 7082,
+        "content": "[ERRO] Erro ao preencher CM: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 7083,
+        "content": "[ERRO] Erro ao preencher Agendamento ASTA: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 7084,
+        "content": "[ERRO] Erro ao preencher PABX: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 7085,
+        "content": "[ERRO] Erro ao preencher Propriet�rio do Roteador: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 7086,
+        "content": "[ERRO] Erro ao preencher Respons�vel pelo Agendamento: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 7087,
+        "content": "[ERRO] Erro ao preencher Unidade de Neg�cio: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 7090,
+        "content": "[ERRO] Falhas: 18",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 7264,
+        "content": "2025-07-30 07:33:56,079 - ERROR - ID 97583: Elemento n�o encontrado na tabela de regionais",
+        "timestamp": "2025-07-30 07:33:56"
+      },
+      {
+        "line_number": 7348,
+        "content": "[ERRO] Falhas: 0 campos",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 7382,
+        "content": "[ERRO] Erro geral: 'charmap' codec can't encode character '\\u23f3' in position 0: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 7383,
+        "content": "[BUSCAR] URL atual quando erro ocorreu: https://secure.embratel.com.br/WFEP/projeto/item/default.aspx?ID=qhPvJJ2LpAxxvU+KNrtf0A%3d%3d",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 7464,
+        "content": "[AVISO] Seletor de projeto falhou: /html/body/form/div[3]/div[5]/div[2]/table/tbody/t... - Unexpected token \"/\" while parsing selector \"/html/body/form/div[3]/div[5]/div[2]/table/tbody/tr[2]/td/div/di",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 7472,
+        "content": "2025-07-30 07:37:52,640 - ERROR - Nenhum bot�o encontrado ap�s rolagem.",
+        "timestamp": "2025-07-30 07:37:52"
+      },
+      {
+        "line_number": 7474,
+        "content": "2025-07-30 07:38:00,917 - ERROR - [ERRO] Erro geral na fun��o proximo_status: 'charmap' codec can't encode character '\\u23f3' in position 0: character maps to <undefined>",
+        "timestamp": "2025-07-30 07:38:00"
+      },
+      {
+        "line_number": 7478,
+        "content": "[AVISO] Seletor de status falhou: /html/body/form/div[3]/div[5]/div[2]/table/tbody/t... - Unexpected token \"/\" while parsing selector \"/html/body/form/div[3]/div[5]/div[2]/table/tbody/tr[2]/td/div/div",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 7489,
+        "content": "[ERRO] Erro ao preencher CIR: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 7490,
+        "content": "[ERRO] Erro ao preencher Ponta: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 7491,
+        "content": "[ERRO] Erro ao preencher SOLID: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 7492,
+        "content": "[ERRO] Erro ao preencher Prioriza��o: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 7493,
+        "content": "[ERRO] Erro ao preencher Designa��o: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 7494,
+        "content": "[ERRO] Erro ao preencher OE: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 7495,
+        "content": "[ERRO] Erro ao preencher OTS: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 7496,
+        "content": "[ERRO] Erro ao preencher Atividade: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 7497,
+        "content": "[ERRO] Erro ao preencher Servi�o: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 7498,
+        "content": "[ERRO] Erro ao preencher A��o: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 7499,
+        "content": "[ERRO] Erro ao preencher Tecnologia: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 7500,
+        "content": "[ERRO] Erro ao preencher Velocidade: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 7501,
+        "content": "[ERRO] Erro ao preencher CM: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 7502,
+        "content": "[ERRO] Erro ao preencher Agendamento ASTA: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 7503,
+        "content": "[ERRO] Erro ao preencher PABX: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 7504,
+        "content": "[ERRO] Erro ao preencher Propriet�rio do Roteador: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 7505,
+        "content": "[ERRO] Erro ao preencher Respons�vel pelo Agendamento: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 7506,
+        "content": "[ERRO] Erro ao preencher Unidade de Neg�cio: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 7509,
+        "content": "[ERRO] Falhas: 18",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 7607,
+        "content": "[ERRO] Falhas: 0 campos",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 7730,
+        "content": "2025-07-30 07:41:43,103 - ERROR - ID 97586: Elemento n�o encontrado na tabela de regionais",
+        "timestamp": "2025-07-30 07:41:43"
+      },
+      {
+        "line_number": 7790,
+        "content": "2025-07-30 07:45:41,807 - ERROR - Nenhum bot�o encontrado ap�s rolagem.",
+        "timestamp": "2025-07-30 07:45:41"
+      },
+      {
+        "line_number": 7792,
+        "content": "2025-07-30 07:45:50,130 - ERROR - [ERRO] Erro geral na fun��o proximo_status: 'charmap' codec can't encode character '\\u23f3' in position 0: character maps to <undefined>",
+        "timestamp": "2025-07-30 07:45:50"
+      },
+      {
+        "line_number": 7806,
+        "content": "[ERRO] Erro geral: 'charmap' codec can't encode character '\\u23f3' in position 0: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 7807,
+        "content": "[BUSCAR] URL atual quando erro ocorreu: https://secure.embratel.com.br/WFEP/projeto/item/default.aspx?ID=p0eKA3aSLG5Hz1ZxxJGlMw%3d%3d",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 7888,
+        "content": "[AVISO] Seletor de projeto falhou: /html/body/form/div[3]/div[5]/div[2]/table/tbody/t... - Unexpected token \"/\" while parsing selector \"/html/body/form/div[3]/div[5]/div[2]/table/tbody/tr[2]/td/div/di",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 7893,
+        "content": "[AVISO] Seletor de status falhou: /html/body/form/div[3]/div[5]/div[2]/table/tbody/t... - Unexpected token \"/\" while parsing selector \"/html/body/form/div[3]/div[5]/div[2]/table/tbody/tr[2]/td/div/div",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 7904,
+        "content": "[ERRO] Erro ao preencher CIR: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 7905,
+        "content": "[ERRO] Erro ao preencher Ponta: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 7906,
+        "content": "[ERRO] Erro ao preencher SOLID: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 7907,
+        "content": "[ERRO] Erro ao preencher Prioriza��o: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 7911,
+        "content": "[ERRO] Erro ao preencher Designa��o: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 7912,
+        "content": "[ERRO] Erro ao preencher OE: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 7913,
+        "content": "[ERRO] Erro ao preencher OTS: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 7914,
+        "content": "[ERRO] Erro ao preencher Atividade: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 7915,
+        "content": "[ERRO] Erro ao preencher Servi�o: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 7916,
+        "content": "[ERRO] Erro ao preencher A��o: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 7917,
+        "content": "[ERRO] Erro ao preencher Tecnologia: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 7918,
+        "content": "[ERRO] Erro ao preencher Velocidade: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 7919,
+        "content": "[ERRO] Erro ao preencher CM: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 7920,
+        "content": "[ERRO] Erro ao preencher Agendamento ASTA: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 7921,
+        "content": "[ERRO] Erro ao preencher PABX: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 7922,
+        "content": "[ERRO] Erro ao preencher Propriet�rio do Roteador: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 7923,
+        "content": "[ERRO] Erro ao preencher Respons�vel pelo Agendamento: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 7924,
+        "content": "[ERRO] Erro ao preencher Unidade de Neg�cio: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 7927,
+        "content": "[ERRO] Falhas: 18",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 8025,
+        "content": "[ERRO] Falhas: 0 campos",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 8059,
+        "content": "[ERRO] Erro geral: 'charmap' codec can't encode character '\\u23f3' in position 0: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 8060,
+        "content": "[BUSCAR] URL atual quando erro ocorreu: https://secure.embratel.com.br/WFEP/projeto/item/default.aspx?ID=d2Az2I5VmVX0p6k4%2fmN5gQ%3d%3d",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 8165,
+        "content": "2025-07-30 07:49:32,407 - ERROR - ID 97587: Elemento n�o encontrado na tabela de regionais",
+        "timestamp": "2025-07-30 07:49:32"
+      },
+      {
+        "line_number": 8225,
+        "content": "2025-07-30 07:53:29,206 - ERROR - Nenhum bot�o encontrado ap�s rolagem.",
+        "timestamp": "2025-07-30 07:53:29"
+      },
+      {
+        "line_number": 8227,
+        "content": "2025-07-30 07:53:37,527 - ERROR - [ERRO] Erro geral na fun��o proximo_status: 'charmap' codec can't encode character '\\u23f3' in position 0: character maps to <undefined>",
+        "timestamp": "2025-07-30 07:53:37"
+      },
+      {
+        "line_number": 8306,
+        "content": "[AVISO] Seletor de projeto falhou: /html/body/form/div[3]/div[5]/div[2]/table/tbody/t... - Unexpected token \"/\" while parsing selector \"/html/body/form/div[3]/div[5]/div[2]/table/tbody/tr[2]/td/div/di",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 8311,
+        "content": "[AVISO] Seletor de status falhou: /html/body/form/div[3]/div[5]/div[2]/table/tbody/t... - Unexpected token \"/\" while parsing selector \"/html/body/form/div[3]/div[5]/div[2]/table/tbody/tr[2]/td/div/div",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 8322,
+        "content": "[ERRO] Erro ao preencher CIR: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 8323,
+        "content": "[ERRO] Erro ao preencher Ponta: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 8324,
+        "content": "[ERRO] Erro ao preencher SOLID: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 8325,
+        "content": "[ERRO] Erro ao preencher Prioriza��o: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 8326,
+        "content": "[ERRO] Erro ao preencher Designa��o: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 8327,
+        "content": "[ERRO] Erro ao preencher OE: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 8328,
+        "content": "[ERRO] Erro ao preencher OTS: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 8329,
+        "content": "[ERRO] Erro ao preencher Atividade: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 8330,
+        "content": "[ERRO] Erro ao preencher Servi�o: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 8331,
+        "content": "[ERRO] Erro ao preencher A��o: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 8332,
+        "content": "[ERRO] Erro ao preencher Tecnologia: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 8333,
+        "content": "[ERRO] Erro ao preencher Velocidade: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 8334,
+        "content": "[ERRO] Erro ao preencher CM: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 8335,
+        "content": "[ERRO] Erro ao preencher Agendamento ASTA: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 8336,
+        "content": "[ERRO] Erro ao preencher PABX: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 8442,
+        "content": "2025-07-30 07:57:18,048 - ERROR - ID 97589: Elemento n�o encontrado na tabela de regionais",
+        "timestamp": "2025-07-30 07:57:18"
+      },
+      {
+        "line_number": 8445,
+        "content": "[ERRO] Erro ao preencher Propriet�rio do Roteador: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 8446,
+        "content": "[ERRO] Erro ao preencher Respons�vel pelo Agendamento: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 8447,
+        "content": "[ERRO] Erro ao preencher Unidade de Neg�cio: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 8450,
+        "content": "[ERRO] Falhas: 18",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 8548,
+        "content": "[ERRO] Falhas: 0 campos",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 8582,
+        "content": "[ERRO] Erro geral: 'charmap' codec can't encode character '\\u23f3' in position 0: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 8583,
+        "content": "[BUSCAR] URL atual quando erro ocorreu: https://secure.embratel.com.br/WFEP/projeto/item/default.aspx?ID=VHqgeZE0s5PsjgzOWBOTig%3d%3d",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 8671,
+        "content": "2025-07-30 08:01:16,653 - ERROR - Nenhum bot�o encontrado ap�s rolagem.",
+        "timestamp": "2025-07-30 08:01:16"
+      },
+      {
+        "line_number": 8673,
+        "content": "2025-07-30 08:01:24,959 - ERROR - [ERRO] Erro geral na fun��o proximo_status: 'charmap' codec can't encode character '\\u23f3' in position 0: character maps to <undefined>",
+        "timestamp": "2025-07-30 08:01:24"
+      },
+      {
+        "line_number": 8724,
+        "content": "[AVISO] Seletor de projeto falhou: /html/body/form/div[3]/div[5]/div[2]/table/tbody/t... - Unexpected token \"/\" while parsing selector \"/html/body/form/div[3]/div[5]/div[2]/table/tbody/tr[2]/td/div/di",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 8729,
+        "content": "[AVISO] Seletor de status falhou: /html/body/form/div[3]/div[5]/div[2]/table/tbody/t... - Unexpected token \"/\" while parsing selector \"/html/body/form/div[3]/div[5]/div[2]/table/tbody/tr[2]/td/div/div",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 8740,
+        "content": "[ERRO] Erro ao preencher CIR: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 8741,
+        "content": "[ERRO] Erro ao preencher Ponta: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 8742,
+        "content": "[ERRO] Erro ao preencher SOLID: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 8743,
+        "content": "[ERRO] Erro ao preencher Prioriza��o: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 8744,
+        "content": "[ERRO] Erro ao preencher Designa��o: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 8745,
+        "content": "[ERRO] Erro ao preencher OE: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 8746,
+        "content": "[ERRO] Erro ao preencher OTS: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 8747,
+        "content": "[ERRO] Erro ao preencher Atividade: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 8748,
+        "content": "[ERRO] Erro ao preencher Servi�o: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 8749,
+        "content": "[ERRO] Erro ao preencher A��o: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 8750,
+        "content": "[ERRO] Erro ao preencher Tecnologia: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 8751,
+        "content": "[ERRO] Erro ao preencher Velocidade: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 8752,
+        "content": "[ERRO] Erro ao preencher CM: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 8753,
+        "content": "[ERRO] Erro ao preencher Agendamento ASTA: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 8754,
+        "content": "[ERRO] Erro ao preencher PABX: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 8755,
+        "content": "[ERRO] Erro ao preencher Propriet�rio do Roteador: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 8756,
+        "content": "[ERRO] Erro ao preencher Respons�vel pelo Agendamento: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 8757,
+        "content": "[ERRO] Erro ao preencher Unidade de Neg�cio: 'charmap' codec can't encode character '\\u2192' in position 2: character maps to <undefined>",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 8760,
+        "content": "[ERRO] Falhas: 18",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 8800,
+        "content": "2025-07-30 08:06:41,688 - ERROR - ID 97592: Nenhum seletor de consulta funcionou. Verificando elementos dispon�veis...",
+        "timestamp": "2025-07-30 08:06:41"
+      },
+      {
+        "line_number": 8803,
+        "content": "2025-07-30 08:06:44,756 - ERROR - Elemento consulta n�o encontrado (97592).",
+        "timestamp": "2025-07-30 08:06:44"
+      },
+      {
+        "line_number": 8814,
+        "content": "2025-07-30 08:08:54,951 - ERROR - ID 97593: Nenhum seletor de consulta funcionou. Verificando elementos dispon�veis...",
+        "timestamp": "2025-07-30 08:08:54"
+      },
+      {
+        "line_number": 8817,
+        "content": "2025-07-30 08:08:58,029 - ERROR - Elemento consulta n�o encontrado (97593).",
+        "timestamp": "2025-07-30 08:08:58"
+      },
+      {
+        "line_number": 8828,
+        "content": "2025-07-30 08:11:08,197 - ERROR - ID 97595: Nenhum seletor de consulta funcionou. Verificando elementos dispon�veis...",
+        "timestamp": "2025-07-30 08:11:08"
+      },
+      {
+        "line_number": 8831,
+        "content": "2025-07-30 08:11:11,275 - ERROR - Elemento consulta n�o encontrado (97595).",
+        "timestamp": "2025-07-30 08:11:11"
+      },
+      {
+        "line_number": 8842,
+        "content": "2025-07-30 08:13:21,501 - ERROR - ID 97597: Nenhum seletor de consulta funcionou. Verificando elementos dispon�veis...",
+        "timestamp": "2025-07-30 08:13:21"
+      },
+      {
+        "line_number": 8845,
+        "content": "2025-07-30 08:13:24,570 - ERROR - Elemento consulta n�o encontrado (97597).",
+        "timestamp": "2025-07-30 08:13:24"
+      },
+      {
+        "line_number": 8856,
+        "content": "2025-07-30 08:15:34,801 - ERROR - ID 97599: Nenhum seletor de consulta funcionou. Verificando elementos dispon�veis...",
+        "timestamp": "2025-07-30 08:15:34"
+      },
+      {
+        "line_number": 8859,
+        "content": "2025-07-30 08:15:37,868 - ERROR - Elemento consulta n�o encontrado (97599).",
+        "timestamp": "2025-07-30 08:15:37"
+      },
+      {
+        "line_number": 8870,
+        "content": "2025-07-30 08:17:48,032 - ERROR - ID 97601: Nenhum seletor de consulta funcionou. Verificando elementos dispon�veis...",
+        "timestamp": "2025-07-30 08:17:48"
+      },
+      {
+        "line_number": 8873,
+        "content": "2025-07-30 08:17:51,095 - ERROR - Elemento consulta n�o encontrado (97601).",
+        "timestamp": "2025-07-30 08:17:51"
+      },
+      {
+        "line_number": 8884,
+        "content": "2025-07-30 08:20:01,334 - ERROR - ID 97603: Nenhum seletor de consulta funcionou. Verificando elementos dispon�veis...",
+        "timestamp": "2025-07-30 08:20:01"
+      },
+      {
+        "line_number": 8887,
+        "content": "2025-07-30 08:20:04,388 - ERROR - Elemento consulta n�o encontrado (97603).",
+        "timestamp": "2025-07-30 08:20:04"
+      },
+      {
+        "line_number": 8898,
+        "content": "2025-07-30 08:22:14,602 - ERROR - ID 97606: Nenhum seletor de consulta funcionou. Verificando elementos dispon�veis...",
+        "timestamp": "2025-07-30 08:22:14"
+      },
+      {
+        "line_number": 8901,
+        "content": "2025-07-30 08:22:17,694 - ERROR - Elemento consulta n�o encontrado (97606).",
+        "timestamp": "2025-07-30 08:22:17"
+      },
+      {
+        "line_number": 8912,
+        "content": "2025-07-30 08:24:27,891 - ERROR - ID 97607: Nenhum seletor de consulta funcionou. Verificando elementos dispon�veis...",
+        "timestamp": "2025-07-30 08:24:27"
+      },
+      {
+        "line_number": 8915,
+        "content": "2025-07-30 08:24:30,967 - ERROR - Elemento consulta n�o encontrado (97607).",
+        "timestamp": "2025-07-30 08:24:30"
+      },
+      {
+        "line_number": 8926,
+        "content": "2025-07-30 08:26:41,199 - ERROR - ID 97609: Nenhum seletor de consulta funcionou. Verificando elementos dispon�veis...",
+        "timestamp": "2025-07-30 08:26:41"
+      },
+      {
+        "line_number": 8929,
+        "content": "2025-07-30 08:26:44,281 - ERROR - Elemento consulta n�o encontrado (97609).",
+        "timestamp": "2025-07-30 08:26:44"
+      },
+      {
+        "line_number": 8940,
+        "content": "2025-07-30 08:28:54,476 - ERROR - ID 97611: Nenhum seletor de consulta funcionou. Verificando elementos dispon�veis...",
+        "timestamp": "2025-07-30 08:28:54"
+      },
+      {
+        "line_number": 8943,
+        "content": "2025-07-30 08:28:57,540 - ERROR - Elemento consulta n�o encontrado (97611).",
+        "timestamp": "2025-07-30 08:28:57"
+      },
+      {
+        "line_number": 8954,
+        "content": "2025-07-30 08:31:07,745 - ERROR - ID 97614: Nenhum seletor de consulta funcionou. Verificando elementos dispon�veis...",
+        "timestamp": "2025-07-30 08:31:07"
+      },
+      {
+        "line_number": 8957,
+        "content": "2025-07-30 08:31:10,831 - ERROR - Elemento consulta n�o encontrado (97614).",
+        "timestamp": "2025-07-30 08:31:10"
+      },
+      {
+        "line_number": 8968,
+        "content": "2025-07-30 08:33:21,045 - ERROR - ID 97615: Nenhum seletor de consulta funcionou. Verificando elementos dispon�veis...",
+        "timestamp": "2025-07-30 08:33:21"
+      },
+      {
+        "line_number": 8971,
+        "content": "2025-07-30 08:33:24,134 - ERROR - Elemento consulta n�o encontrado (97615).",
+        "timestamp": "2025-07-30 08:33:24"
+      }
+    ],
+    "timeout_error": [
+      {
+        "line_number": 992,
+        "content": "2025-07-30 05:34:49,713 - ERROR - Erro ao esperar elemento selecion�vel (//*[@id=\"MainContent_btnCancelarReplicarItem\"]): Timeout 60000ms exceeded.",
+        "timestamp": "2025-07-30 05:34:49"
+      },
+      {
+        "line_number": 1009,
+        "content": "2025-07-30 05:35:51,087 - ERROR - Erro ao esperar elemento selecion�vel (//*[@id=\"MainContent_btnCancelarReplicarItem\"]): Timeout 60000ms exceeded.",
+        "timestamp": "2025-07-30 05:35:51"
+      },
+      {
+        "line_number": 1333,
+        "content": "2025-07-30 05:42:34,428 - ERROR - Erro ao esperar elemento selecion�vel (//*[@id=\"MainContent_btnCancelarReplicarItem\"]): Timeout 60000ms exceeded.",
+        "timestamp": "2025-07-30 05:42:34"
+      },
+      {
+        "line_number": 1350,
+        "content": "2025-07-30 05:43:35,773 - ERROR - Erro ao esperar elemento selecion�vel (//*[@id=\"MainContent_btnCancelarReplicarItem\"]): Timeout 60000ms exceeded.",
+        "timestamp": "2025-07-30 05:43:35"
+      },
+      {
+        "line_number": 1388,
+        "content": "[ERRO] XPath 1 falhou: Timeout 10000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 1390,
+        "content": "[ERRO] XPath 2 falhou: Timeout 10000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 1397,
+        "content": "[AVISO] Seletor de projeto falhou: //*[@id=\"MainContent_pnlCampos\"]/span[1]... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 1398,
+        "content": "[AVISO] Seletor de projeto falhou: //*[@id=\"MainContent_pnlCampos\"]//span[1]... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 1399,
+        "content": "[AVISO] Seletor de projeto falhou: //span[contains(@id, \"MainContent_pnlCampos\")]//sp... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 1400,
+        "content": "[AVISO] Seletor de projeto falhou: #MainContent_pnlCampos span:first-child... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 1402,
+        "content": "[AVISO] Seletor de status falhou: //*[@id=\"MainContent_pnlCampos\"]/span[2]... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 1403,
+        "content": "[AVISO] Seletor de status falhou: //*[@id=\"MainContent_pnlCampos\"]//span[2]... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 1404,
+        "content": "[AVISO] Seletor de status falhou: //span[contains(@id, \"MainContent_pnlCampos\")]//sp... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 1405,
+        "content": "[AVISO] Seletor de status falhou: #MainContent_pnlCampos span:nth-child(2)... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 1606,
+        "content": "2025-07-30 05:50:18,982 - ERROR - Erro ao esperar elemento selecion�vel (//*[@id=\"MainContent_btnCancelarReplicarItem\"]): Timeout 60000ms exceeded.",
+        "timestamp": "2025-07-30 05:50:18"
+      },
+      {
+        "line_number": 1776,
+        "content": "[ERRO] XPath 1 falhou: Timeout 10000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 1793,
+        "content": "2025-07-30 05:51:20,355 - ERROR - Erro ao esperar elemento selecion�vel (//*[@id=\"MainContent_btnCancelarReplicarItem\"]): Timeout 60000ms exceeded.",
+        "timestamp": "2025-07-30 05:51:20"
+      },
+      {
+        "line_number": 1809,
+        "content": "[ERRO] XPath 2 falhou: Timeout 10000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 1816,
+        "content": "[AVISO] Seletor de projeto falhou: //*[@id=\"MainContent_pnlCampos\"]/span[1]... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 1817,
+        "content": "[AVISO] Seletor de projeto falhou: //*[@id=\"MainContent_pnlCampos\"]//span[1]... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 1818,
+        "content": "[AVISO] Seletor de projeto falhou: //span[contains(@id, \"MainContent_pnlCampos\")]//sp... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 1819,
+        "content": "[AVISO] Seletor de projeto falhou: #MainContent_pnlCampos span:first-child... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 1821,
+        "content": "[AVISO] Seletor de status falhou: //*[@id=\"MainContent_pnlCampos\"]/span[2]... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 1822,
+        "content": "[AVISO] Seletor de status falhou: //*[@id=\"MainContent_pnlCampos\"]//span[2]... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 1823,
+        "content": "[AVISO] Seletor de status falhou: //span[contains(@id, \"MainContent_pnlCampos\")]//sp... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 1824,
+        "content": "[AVISO] Seletor de status falhou: #MainContent_pnlCampos span:nth-child(2)... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 2057,
+        "content": "2025-07-30 05:58:05,695 - ERROR - Erro ao esperar elemento selecion�vel (//*[@id=\"MainContent_btnCancelarReplicarItem\"]): Timeout 60000ms exceeded.",
+        "timestamp": "2025-07-30 05:58:05"
+      },
+      {
+        "line_number": 2074,
+        "content": "2025-07-30 05:59:07,070 - ERROR - Erro ao esperar elemento selecion�vel (//*[@id=\"MainContent_btnCancelarReplicarItem\"]): Timeout 60000ms exceeded.",
+        "timestamp": "2025-07-30 05:59:07"
+      },
+      {
+        "line_number": 2216,
+        "content": "[ERRO] XPath 1 falhou: Timeout 10000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 2218,
+        "content": "[ERRO] XPath 2 falhou: Timeout 10000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 2225,
+        "content": "[AVISO] Seletor de projeto falhou: //*[@id=\"MainContent_pnlCampos\"]/span[1]... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 2226,
+        "content": "[AVISO] Seletor de projeto falhou: //*[@id=\"MainContent_pnlCampos\"]//span[1]... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 2227,
+        "content": "[AVISO] Seletor de projeto falhou: //span[contains(@id, \"MainContent_pnlCampos\")]//sp... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 2228,
+        "content": "[AVISO] Seletor de projeto falhou: #MainContent_pnlCampos span:first-child... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 2230,
+        "content": "[AVISO] Seletor de status falhou: //*[@id=\"MainContent_pnlCampos\"]/span[2]... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 2241,
+        "content": "[AVISO] Seletor de status falhou: //*[@id=\"MainContent_pnlCampos\"]//span[2]... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 2242,
+        "content": "[AVISO] Seletor de status falhou: //span[contains(@id, \"MainContent_pnlCampos\")]//sp... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 2243,
+        "content": "[AVISO] Seletor de status falhou: #MainContent_pnlCampos span:nth-child(2)... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 2509,
+        "content": "2025-07-30 06:05:50,016 - ERROR - Erro ao esperar elemento selecion�vel (//*[@id=\"MainContent_btnCancelarReplicarItem\"]): Timeout 60000ms exceeded.",
+        "timestamp": "2025-07-30 06:05:50"
+      },
+      {
+        "line_number": 2526,
+        "content": "2025-07-30 06:06:51,353 - ERROR - Erro ao esperar elemento selecion�vel (//*[@id=\"MainContent_btnCancelarReplicarItem\"]): Timeout 60000ms exceeded.",
+        "timestamp": "2025-07-30 06:06:51"
+      },
+      {
+        "line_number": 2641,
+        "content": "[ERRO] XPath 1 falhou: Timeout 10000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 2643,
+        "content": "[ERRO] XPath 2 falhou: Timeout 10000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 2650,
+        "content": "[AVISO] Seletor de projeto falhou: //*[@id=\"MainContent_pnlCampos\"]/span[1]... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 2651,
+        "content": "[AVISO] Seletor de projeto falhou: //*[@id=\"MainContent_pnlCampos\"]//span[1]... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 2652,
+        "content": "[AVISO] Seletor de projeto falhou: //span[contains(@id, \"MainContent_pnlCampos\")]//sp... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 2653,
+        "content": "[AVISO] Seletor de projeto falhou: #MainContent_pnlCampos span:first-child... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 2655,
+        "content": "[AVISO] Seletor de status falhou: //*[@id=\"MainContent_pnlCampos\"]/span[2]... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 2656,
+        "content": "[AVISO] Seletor de status falhou: //*[@id=\"MainContent_pnlCampos\"]//span[2]... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 2657,
+        "content": "[AVISO] Seletor de status falhou: //span[contains(@id, \"MainContent_pnlCampos\")]//sp... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 2658,
+        "content": "[AVISO] Seletor de status falhou: #MainContent_pnlCampos span:nth-child(2)... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 2960,
+        "content": "2025-07-30 06:13:35,315 - ERROR - Erro ao esperar elemento selecion�vel (//*[@id=\"MainContent_btnCancelarReplicarItem\"]): Timeout 60000ms exceeded.",
+        "timestamp": "2025-07-30 06:13:35"
+      },
+      {
+        "line_number": 2977,
+        "content": "2025-07-30 06:14:36,701 - ERROR - Erro ao esperar elemento selecion�vel (//*[@id=\"MainContent_btnCancelarReplicarItem\"]): Timeout 60000ms exceeded.",
+        "timestamp": "2025-07-30 06:14:36"
+      },
+      {
+        "line_number": 3059,
+        "content": "[ERRO] XPath 1 falhou: Timeout 10000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 3061,
+        "content": "[ERRO] XPath 2 falhou: Timeout 10000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 3068,
+        "content": "[AVISO] Seletor de projeto falhou: //*[@id=\"MainContent_pnlCampos\"]/span[1]... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 3069,
+        "content": "[AVISO] Seletor de projeto falhou: //*[@id=\"MainContent_pnlCampos\"]//span[1]... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 3070,
+        "content": "[AVISO] Seletor de projeto falhou: //span[contains(@id, \"MainContent_pnlCampos\")]//sp... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 3071,
+        "content": "[AVISO] Seletor de projeto falhou: #MainContent_pnlCampos span:first-child... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 3073,
+        "content": "[AVISO] Seletor de status falhou: //*[@id=\"MainContent_pnlCampos\"]/span[2]... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 3074,
+        "content": "[AVISO] Seletor de status falhou: //*[@id=\"MainContent_pnlCampos\"]//span[2]... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 3075,
+        "content": "[AVISO] Seletor de status falhou: //span[contains(@id, \"MainContent_pnlCampos\")]//sp... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 3076,
+        "content": "[AVISO] Seletor de status falhou: #MainContent_pnlCampos span:nth-child(2)... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 3403,
+        "content": "2025-07-30 06:21:14,064 - ERROR - Erro ao esperar elemento selecion�vel (//*[@id=\"MainContent_btnCancelarReplicarItem\"]): Timeout 60000ms exceeded.",
+        "timestamp": "2025-07-30 06:21:14"
+      },
+      {
+        "line_number": 3420,
+        "content": "2025-07-30 06:22:15,423 - ERROR - Erro ao esperar elemento selecion�vel (//*[@id=\"MainContent_btnCancelarReplicarItem\"]): Timeout 60000ms exceeded.",
+        "timestamp": "2025-07-30 06:22:15"
+      },
+      {
+        "line_number": 3475,
+        "content": "[ERRO] XPath 1 falhou: Timeout 10000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 3477,
+        "content": "[ERRO] XPath 2 falhou: Timeout 10000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 3484,
+        "content": "[AVISO] Seletor de projeto falhou: //*[@id=\"MainContent_pnlCampos\"]/span[1]... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 3485,
+        "content": "[AVISO] Seletor de projeto falhou: //*[@id=\"MainContent_pnlCampos\"]//span[1]... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 3486,
+        "content": "[AVISO] Seletor de projeto falhou: //span[contains(@id, \"MainContent_pnlCampos\")]//sp... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 3487,
+        "content": "[AVISO] Seletor de projeto falhou: #MainContent_pnlCampos span:first-child... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 3489,
+        "content": "[AVISO] Seletor de status falhou: //*[@id=\"MainContent_pnlCampos\"]/span[2]... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 3490,
+        "content": "[AVISO] Seletor de status falhou: //*[@id=\"MainContent_pnlCampos\"]//span[2]... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 3491,
+        "content": "[AVISO] Seletor de status falhou: //span[contains(@id, \"MainContent_pnlCampos\")]//sp... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 3492,
+        "content": "[AVISO] Seletor de status falhou: #MainContent_pnlCampos span:nth-child(2)... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 3848,
+        "content": "2025-07-30 06:28:53,258 - ERROR - Erro ao esperar elemento selecion�vel (//*[@id=\"MainContent_btnCancelarReplicarItem\"]): Timeout 60000ms exceeded.",
+        "timestamp": "2025-07-30 06:28:53"
+      },
+      {
+        "line_number": 3865,
+        "content": "2025-07-30 06:29:54,602 - ERROR - Erro ao esperar elemento selecion�vel (//*[@id=\"MainContent_btnCancelarReplicarItem\"]): Timeout 60000ms exceeded.",
+        "timestamp": "2025-07-30 06:29:54"
+      },
+      {
+        "line_number": 3889,
+        "content": "[ERRO] XPath 1 falhou: Timeout 10000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 3891,
+        "content": "[ERRO] XPath 2 falhou: Timeout 10000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 3898,
+        "content": "[AVISO] Seletor de projeto falhou: //*[@id=\"MainContent_pnlCampos\"]/span[1]... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 3899,
+        "content": "[AVISO] Seletor de projeto falhou: //*[@id=\"MainContent_pnlCampos\"]//span[1]... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 3900,
+        "content": "[AVISO] Seletor de projeto falhou: //span[contains(@id, \"MainContent_pnlCampos\")]//sp... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 3901,
+        "content": "[AVISO] Seletor de projeto falhou: #MainContent_pnlCampos span:first-child... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 3903,
+        "content": "[AVISO] Seletor de status falhou: //*[@id=\"MainContent_pnlCampos\"]/span[2]... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 3904,
+        "content": "[AVISO] Seletor de status falhou: //*[@id=\"MainContent_pnlCampos\"]//span[2]... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 3905,
+        "content": "[AVISO] Seletor de status falhou: //span[contains(@id, \"MainContent_pnlCampos\")]//sp... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 3906,
+        "content": "[AVISO] Seletor de status falhou: #MainContent_pnlCampos span:nth-child(2)... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 4129,
+        "content": "2025-07-30 06:36:42,057 - ERROR - Erro ao esperar elemento selecion�vel (//*[@id=\"MainContent_btnCancelarReplicarItem\"]): Timeout 60000ms exceeded.",
+        "timestamp": "2025-07-30 06:36:42"
+      },
+      {
+        "line_number": 4146,
+        "content": "2025-07-30 06:37:43,423 - ERROR - Erro ao esperar elemento selecion�vel (//*[@id=\"MainContent_btnCancelarReplicarItem\"]): Timeout 60000ms exceeded.",
+        "timestamp": "2025-07-30 06:37:43"
+      },
+      {
+        "line_number": 4291,
+        "content": "[ERRO] XPath 1 falhou: Timeout 10000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 4293,
+        "content": "[ERRO] XPath 2 falhou: Timeout 10000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 4300,
+        "content": "[AVISO] Seletor de projeto falhou: //*[@id=\"MainContent_pnlCampos\"]/span[1]... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 4301,
+        "content": "[AVISO] Seletor de projeto falhou: //*[@id=\"MainContent_pnlCampos\"]//span[1]... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 4302,
+        "content": "[AVISO] Seletor de projeto falhou: //span[contains(@id, \"MainContent_pnlCampos\")]//sp... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 4303,
+        "content": "[AVISO] Seletor de projeto falhou: #MainContent_pnlCampos span:first-child... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 4318,
+        "content": "[AVISO] Seletor de status falhou: //*[@id=\"MainContent_pnlCampos\"]/span[2]... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 4319,
+        "content": "[AVISO] Seletor de status falhou: //*[@id=\"MainContent_pnlCampos\"]//span[2]... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 4320,
+        "content": "[AVISO] Seletor de status falhou: //span[contains(@id, \"MainContent_pnlCampos\")]//sp... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 4321,
+        "content": "[AVISO] Seletor de status falhou: #MainContent_pnlCampos span:nth-child(2)... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 4580,
+        "content": "2025-07-30 06:44:28,762 - ERROR - Erro ao esperar elemento selecion�vel (//*[@id=\"MainContent_btnCancelarReplicarItem\"]): Timeout 60000ms exceeded.",
+        "timestamp": "2025-07-30 06:44:28"
+      },
+      {
+        "line_number": 4597,
+        "content": "2025-07-30 06:45:30,082 - ERROR - Erro ao esperar elemento selecion�vel (//*[@id=\"MainContent_btnCancelarReplicarItem\"]): Timeout 60000ms exceeded.",
+        "timestamp": "2025-07-30 06:45:30"
+      },
+      {
+        "line_number": 4718,
+        "content": "[ERRO] XPath 1 falhou: Timeout 10000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 4720,
+        "content": "[ERRO] XPath 2 falhou: Timeout 10000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 4727,
+        "content": "[AVISO] Seletor de projeto falhou: //*[@id=\"MainContent_pnlCampos\"]/span[1]... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 4728,
+        "content": "[AVISO] Seletor de projeto falhou: //*[@id=\"MainContent_pnlCampos\"]//span[1]... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 4729,
+        "content": "[AVISO] Seletor de projeto falhou: //span[contains(@id, \"MainContent_pnlCampos\")]//sp... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 4730,
+        "content": "[AVISO] Seletor de projeto falhou: #MainContent_pnlCampos span:first-child... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 4732,
+        "content": "[AVISO] Seletor de status falhou: //*[@id=\"MainContent_pnlCampos\"]/span[2]... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 4733,
+        "content": "[AVISO] Seletor de status falhou: //*[@id=\"MainContent_pnlCampos\"]//span[2]... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 4734,
+        "content": "[AVISO] Seletor de status falhou: //span[contains(@id, \"MainContent_pnlCampos\")]//sp... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 4735,
+        "content": "[AVISO] Seletor de status falhou: #MainContent_pnlCampos span:nth-child(2)... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 5036,
+        "content": "2025-07-30 06:52:18,948 - ERROR - Erro ao esperar elemento selecion�vel (//*[@id=\"MainContent_btnCancelarReplicarItem\"]): Timeout 60000ms exceeded.",
+        "timestamp": "2025-07-30 06:52:18"
+      },
+      {
+        "line_number": 5053,
+        "content": "2025-07-30 06:53:20,293 - ERROR - Erro ao esperar elemento selecion�vel (//*[@id=\"MainContent_btnCancelarReplicarItem\"]): Timeout 60000ms exceeded.",
+        "timestamp": "2025-07-30 06:53:20"
+      },
+      {
+        "line_number": 5137,
+        "content": "[ERRO] XPath 1 falhou: Timeout 10000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 5139,
+        "content": "[ERRO] XPath 2 falhou: Timeout 10000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 5146,
+        "content": "[AVISO] Seletor de projeto falhou: //*[@id=\"MainContent_pnlCampos\"]/span[1]... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 5147,
+        "content": "[AVISO] Seletor de projeto falhou: //*[@id=\"MainContent_pnlCampos\"]//span[1]... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 5148,
+        "content": "[AVISO] Seletor de projeto falhou: //span[contains(@id, \"MainContent_pnlCampos\")]//sp... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 5149,
+        "content": "[AVISO] Seletor de projeto falhou: #MainContent_pnlCampos span:first-child... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 5151,
+        "content": "[AVISO] Seletor de status falhou: //*[@id=\"MainContent_pnlCampos\"]/span[2]... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 5152,
+        "content": "[AVISO] Seletor de status falhou: //*[@id=\"MainContent_pnlCampos\"]//span[2]... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 5153,
+        "content": "[AVISO] Seletor de status falhou: //span[contains(@id, \"MainContent_pnlCampos\")]//sp... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 5154,
+        "content": "[AVISO] Seletor de status falhou: #MainContent_pnlCampos span:nth-child(2)... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 5478,
+        "content": "2025-07-30 07:00:03,547 - ERROR - Erro ao esperar elemento selecion�vel (//*[@id=\"MainContent_btnCancelarReplicarItem\"]): Timeout 60000ms exceeded.",
+        "timestamp": "2025-07-30 07:00:03"
+      },
+      {
+        "line_number": 5495,
+        "content": "2025-07-30 07:01:04,961 - ERROR - Erro ao esperar elemento selecion�vel (//*[@id=\"MainContent_btnCancelarReplicarItem\"]): Timeout 60000ms exceeded.",
+        "timestamp": "2025-07-30 07:01:04"
+      },
+      {
+        "line_number": 5555,
+        "content": "[ERRO] XPath 1 falhou: Timeout 10000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 5557,
+        "content": "[ERRO] XPath 2 falhou: Timeout 10000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 5564,
+        "content": "[AVISO] Seletor de projeto falhou: //*[@id=\"MainContent_pnlCampos\"]/span[1]... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 5565,
+        "content": "[AVISO] Seletor de projeto falhou: //*[@id=\"MainContent_pnlCampos\"]//span[1]... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 5566,
+        "content": "[AVISO] Seletor de projeto falhou: //span[contains(@id, \"MainContent_pnlCampos\")]//sp... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 5567,
+        "content": "[AVISO] Seletor de projeto falhou: #MainContent_pnlCampos span:first-child... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 5569,
+        "content": "[AVISO] Seletor de status falhou: //*[@id=\"MainContent_pnlCampos\"]/span[2]... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 5570,
+        "content": "[AVISO] Seletor de status falhou: //*[@id=\"MainContent_pnlCampos\"]//span[2]... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 5571,
+        "content": "[AVISO] Seletor de status falhou: //span[contains(@id, \"MainContent_pnlCampos\")]//sp... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 5572,
+        "content": "[AVISO] Seletor de status falhou: #MainContent_pnlCampos span:nth-child(2)... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 5925,
+        "content": "2025-07-30 07:07:50,102 - ERROR - Erro ao esperar elemento selecion�vel (//*[@id=\"MainContent_btnCancelarReplicarItem\"]): Timeout 60000ms exceeded.",
+        "timestamp": "2025-07-30 07:07:50"
+      },
+      {
+        "line_number": 5942,
+        "content": "2025-07-30 07:08:51,452 - ERROR - Erro ao esperar elemento selecion�vel (//*[@id=\"MainContent_btnCancelarReplicarItem\"]): Timeout 60000ms exceeded.",
+        "timestamp": "2025-07-30 07:08:51"
+      },
+      {
+        "line_number": 5975,
+        "content": "[ERRO] XPath 1 falhou: Timeout 10000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 5977,
+        "content": "[ERRO] XPath 2 falhou: Timeout 10000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 5984,
+        "content": "[AVISO] Seletor de projeto falhou: //*[@id=\"MainContent_pnlCampos\"]/span[1]... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 5985,
+        "content": "[AVISO] Seletor de projeto falhou: //*[@id=\"MainContent_pnlCampos\"]//span[1]... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 5986,
+        "content": "[AVISO] Seletor de projeto falhou: //span[contains(@id, \"MainContent_pnlCampos\")]//sp... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 5987,
+        "content": "[AVISO] Seletor de projeto falhou: #MainContent_pnlCampos span:first-child... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 5989,
+        "content": "[AVISO] Seletor de status falhou: //*[@id=\"MainContent_pnlCampos\"]/span[2]... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 5990,
+        "content": "[AVISO] Seletor de status falhou: //*[@id=\"MainContent_pnlCampos\"]//span[2]... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 5991,
+        "content": "[AVISO] Seletor de status falhou: //span[contains(@id, \"MainContent_pnlCampos\")]//sp... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 5992,
+        "content": "[AVISO] Seletor de status falhou: #MainContent_pnlCampos span:nth-child(2)... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 6198,
+        "content": "2025-07-30 07:15:34,333 - ERROR - Erro ao esperar elemento selecion�vel (//*[@id=\"MainContent_btnCancelarReplicarItem\"]): Timeout 60000ms exceeded.",
+        "timestamp": "2025-07-30 07:15:34"
+      },
+      {
+        "line_number": 6371,
+        "content": "[ERRO] XPath 1 falhou: Timeout 10000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 6373,
+        "content": "[ERRO] XPath 2 falhou: Timeout 10000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 6383,
+        "content": "2025-07-30 07:16:35,725 - ERROR - Erro ao esperar elemento selecion�vel (//*[@id=\"MainContent_btnCancelarReplicarItem\"]): Timeout 60000ms exceeded.",
+        "timestamp": "2025-07-30 07:16:35"
+      },
+      {
+        "line_number": 6402,
+        "content": "[AVISO] Seletor de projeto falhou: //*[@id=\"MainContent_pnlCampos\"]/span[1]... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 6403,
+        "content": "[AVISO] Seletor de projeto falhou: //*[@id=\"MainContent_pnlCampos\"]//span[1]... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 6404,
+        "content": "[AVISO] Seletor de projeto falhou: //span[contains(@id, \"MainContent_pnlCampos\")]//sp... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 6405,
+        "content": "[AVISO] Seletor de projeto falhou: #MainContent_pnlCampos span:first-child... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 6407,
+        "content": "[AVISO] Seletor de status falhou: //*[@id=\"MainContent_pnlCampos\"]/span[2]... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 6408,
+        "content": "[AVISO] Seletor de status falhou: //*[@id=\"MainContent_pnlCampos\"]//span[2]... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 6409,
+        "content": "[AVISO] Seletor de status falhou: //span[contains(@id, \"MainContent_pnlCampos\")]//sp... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 6410,
+        "content": "[AVISO] Seletor de status falhou: #MainContent_pnlCampos span:nth-child(2)... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 6555,
+        "content": "2025-07-30 07:22:32,354 - ERROR - Erro ao esperar elemento selecion�vel (//*[@id=\"MainContent_btnCancelarReplicarItem\"]): Timeout 60000ms exceeded.",
+        "timestamp": "2025-07-30 07:22:32"
+      },
+      {
+        "line_number": 6572,
+        "content": "2025-07-30 07:23:33,668 - ERROR - Erro ao esperar elemento selecion�vel (//*[@id=\"MainContent_btnCancelarReplicarItem\"]): Timeout 60000ms exceeded.",
+        "timestamp": "2025-07-30 07:23:33"
+      },
+      {
+        "line_number": 6710,
+        "content": "[ERRO] XPath 1 falhou: Timeout 10000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 6712,
+        "content": "[ERRO] XPath 2 falhou: Timeout 10000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 6719,
+        "content": "[AVISO] Seletor de projeto falhou: //*[@id=\"MainContent_pnlCampos\"]/span[1]... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 6720,
+        "content": "[AVISO] Seletor de projeto falhou: //*[@id=\"MainContent_pnlCampos\"]//span[1]... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 6721,
+        "content": "[AVISO] Seletor de projeto falhou: //span[contains(@id, \"MainContent_pnlCampos\")]//sp... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 6722,
+        "content": "[AVISO] Seletor de projeto falhou: #MainContent_pnlCampos span:first-child... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 6724,
+        "content": "[AVISO] Seletor de status falhou: //*[@id=\"MainContent_pnlCampos\"]/span[2]... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 6725,
+        "content": "[AVISO] Seletor de status falhou: //*[@id=\"MainContent_pnlCampos\"]//span[2]... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 6726,
+        "content": "[AVISO] Seletor de status falhou: //span[contains(@id, \"MainContent_pnlCampos\")]//sp... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 6727,
+        "content": "[AVISO] Seletor de status falhou: #MainContent_pnlCampos span:nth-child(2)... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 6865,
+        "content": "2025-07-30 07:28:00,613 - ERROR - Erro ao esperar elemento selecion�vel (//*[@id=\"MainContent_btnCancelarReplicarItem\"]): Timeout 60000ms exceeded.",
+        "timestamp": "2025-07-30 07:28:00"
+      },
+      {
+        "line_number": 7018,
+        "content": "2025-07-30 07:29:01,947 - ERROR - Erro ao esperar elemento selecion�vel (//*[@id=\"MainContent_btnCancelarReplicarItem\"]): Timeout 60000ms exceeded.",
+        "timestamp": "2025-07-30 07:29:01"
+      },
+      {
+        "line_number": 7050,
+        "content": "[ERRO] XPath 1 falhou: Timeout 10000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 7052,
+        "content": "[ERRO] XPath 2 falhou: Timeout 10000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 7297,
+        "content": "2025-07-30 07:35:45,478 - ERROR - Erro ao esperar elemento selecion�vel (//*[@id=\"MainContent_btnCancelarReplicarItem\"]): Timeout 60000ms exceeded.",
+        "timestamp": "2025-07-30 07:35:45"
+      },
+      {
+        "line_number": 7314,
+        "content": "2025-07-30 07:36:46,814 - ERROR - Erro ao esperar elemento selecion�vel (//*[@id=\"MainContent_btnCancelarReplicarItem\"]): Timeout 60000ms exceeded.",
+        "timestamp": "2025-07-30 07:36:46"
+      },
+      {
+        "line_number": 7451,
+        "content": "[ERRO] XPath 1 falhou: Timeout 10000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 7453,
+        "content": "[ERRO] XPath 2 falhou: Timeout 10000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 7460,
+        "content": "[AVISO] Seletor de projeto falhou: //*[@id=\"MainContent_pnlCampos\"]/span[1]... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 7461,
+        "content": "[AVISO] Seletor de projeto falhou: //*[@id=\"MainContent_pnlCampos\"]//span[1]... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 7462,
+        "content": "[AVISO] Seletor de projeto falhou: //span[contains(@id, \"MainContent_pnlCampos\")]//sp... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 7463,
+        "content": "[AVISO] Seletor de projeto falhou: #MainContent_pnlCampos span:first-child... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 7465,
+        "content": "[AVISO] Seletor de status falhou: //*[@id=\"MainContent_pnlCampos\"]/span[2]... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 7466,
+        "content": "[AVISO] Seletor de status falhou: //*[@id=\"MainContent_pnlCampos\"]//span[2]... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 7467,
+        "content": "[AVISO] Seletor de status falhou: //span[contains(@id, \"MainContent_pnlCampos\")]//sp... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 7468,
+        "content": "[AVISO] Seletor de status falhou: #MainContent_pnlCampos span:nth-child(2)... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 7763,
+        "content": "2025-07-30 07:43:34,143 - ERROR - Erro ao esperar elemento selecion�vel (//*[@id=\"MainContent_btnCancelarReplicarItem\"]): Timeout 60000ms exceeded.",
+        "timestamp": "2025-07-30 07:43:34"
+      },
+      {
+        "line_number": 7780,
+        "content": "2025-07-30 07:44:35,473 - ERROR - Erro ao esperar elemento selecion�vel (//*[@id=\"MainContent_btnCancelarReplicarItem\"]): Timeout 60000ms exceeded.",
+        "timestamp": "2025-07-30 07:44:35"
+      },
+      {
+        "line_number": 7875,
+        "content": "[ERRO] XPath 1 falhou: Timeout 10000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 7877,
+        "content": "[ERRO] XPath 2 falhou: Timeout 10000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 7884,
+        "content": "[AVISO] Seletor de projeto falhou: //*[@id=\"MainContent_pnlCampos\"]/span[1]... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 7885,
+        "content": "[AVISO] Seletor de projeto falhou: //*[@id=\"MainContent_pnlCampos\"]//span[1]... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 7886,
+        "content": "[AVISO] Seletor de projeto falhou: //span[contains(@id, \"MainContent_pnlCampos\")]//sp... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 7887,
+        "content": "[AVISO] Seletor de projeto falhou: #MainContent_pnlCampos span:first-child... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 7889,
+        "content": "[AVISO] Seletor de status falhou: //*[@id=\"MainContent_pnlCampos\"]/span[2]... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 7890,
+        "content": "[AVISO] Seletor de status falhou: //*[@id=\"MainContent_pnlCampos\"]//span[2]... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 7891,
+        "content": "[AVISO] Seletor de status falhou: //span[contains(@id, \"MainContent_pnlCampos\")]//sp... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 7892,
+        "content": "[AVISO] Seletor de status falhou: #MainContent_pnlCampos span:nth-child(2)... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 8198,
+        "content": "2025-07-30 07:51:21,701 - ERROR - Erro ao esperar elemento selecion�vel (//*[@id=\"MainContent_btnCancelarReplicarItem\"]): Timeout 60000ms exceeded.",
+        "timestamp": "2025-07-30 07:51:21"
+      },
+      {
+        "line_number": 8215,
+        "content": "2025-07-30 07:52:23,054 - ERROR - Erro ao esperar elemento selecion�vel (//*[@id=\"MainContent_btnCancelarReplicarItem\"]): Timeout 60000ms exceeded.",
+        "timestamp": "2025-07-30 07:52:23"
+      },
+      {
+        "line_number": 8293,
+        "content": "[ERRO] XPath 1 falhou: Timeout 10000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 8295,
+        "content": "[ERRO] XPath 2 falhou: Timeout 10000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 8302,
+        "content": "[AVISO] Seletor de projeto falhou: //*[@id=\"MainContent_pnlCampos\"]/span[1]... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 8303,
+        "content": "[AVISO] Seletor de projeto falhou: //*[@id=\"MainContent_pnlCampos\"]//span[1]... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 8304,
+        "content": "[AVISO] Seletor de projeto falhou: //span[contains(@id, \"MainContent_pnlCampos\")]//sp... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 8305,
+        "content": "[AVISO] Seletor de projeto falhou: #MainContent_pnlCampos span:first-child... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 8307,
+        "content": "[AVISO] Seletor de status falhou: //*[@id=\"MainContent_pnlCampos\"]/span[2]... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 8308,
+        "content": "[AVISO] Seletor de status falhou: //*[@id=\"MainContent_pnlCampos\"]//span[2]... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 8309,
+        "content": "[AVISO] Seletor de status falhou: //span[contains(@id, \"MainContent_pnlCampos\")]//sp... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 8310,
+        "content": "[AVISO] Seletor de status falhou: #MainContent_pnlCampos span:nth-child(2)... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 8644,
+        "content": "2025-07-30 07:59:09,244 - ERROR - Erro ao esperar elemento selecion�vel (//*[@id=\"MainContent_btnCancelarReplicarItem\"]): Timeout 60000ms exceeded.",
+        "timestamp": "2025-07-30 07:59:09"
+      },
+      {
+        "line_number": 8661,
+        "content": "2025-07-30 08:00:10,605 - ERROR - Erro ao esperar elemento selecion�vel (//*[@id=\"MainContent_btnCancelarReplicarItem\"]): Timeout 60000ms exceeded.",
+        "timestamp": "2025-07-30 08:00:10"
+      },
+      {
+        "line_number": 8711,
+        "content": "[ERRO] XPath 1 falhou: Timeout 10000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 8713,
+        "content": "[ERRO] XPath 2 falhou: Timeout 10000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 8720,
+        "content": "[AVISO] Seletor de projeto falhou: //*[@id=\"MainContent_pnlCampos\"]/span[1]... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 8721,
+        "content": "[AVISO] Seletor de projeto falhou: //*[@id=\"MainContent_pnlCampos\"]//span[1]... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 8722,
+        "content": "[AVISO] Seletor de projeto falhou: //span[contains(@id, \"MainContent_pnlCampos\")]//sp... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 8723,
+        "content": "[AVISO] Seletor de projeto falhou: #MainContent_pnlCampos span:first-child... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 8725,
+        "content": "[AVISO] Seletor de status falhou: //*[@id=\"MainContent_pnlCampos\"]/span[2]... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 8726,
+        "content": "[AVISO] Seletor de status falhou: //*[@id=\"MainContent_pnlCampos\"]//span[2]... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 8727,
+        "content": "[AVISO] Seletor de status falhou: //span[contains(@id, \"MainContent_pnlCampos\")]//sp... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 8728,
+        "content": "[AVISO] Seletor de status falhou: #MainContent_pnlCampos span:nth-child(2)... - Timeout 5000ms exceeded.",
+        "timestamp": "unknown"
+      },
+      {
+        "line_number": 8793,
+        "content": "2025-07-30 08:05:11,585 - WARNING - ID 97592: Seletor //a[@href=\"/wfep/relatorios/consulta/default.aspx\"] falhou: Timeout 15000ms exceeded.",
+        "timestamp": "2025-07-30 08:05:11"
+      },
+      {
+        "line_number": 8794,
+        "content": "2025-07-30 08:05:26,600 - WARNING - ID 97592: Seletor //a[normalize-space(text())=\"Consulta\"] falhou: Timeout 15000ms exceeded.",
+        "timestamp": "2025-07-30 08:05:26"
+      },
+      {
+        "line_number": 8795,
+        "content": "2025-07-30 08:05:41,611 - WARNING - ID 97592: Seletor //*[@id=\"NavigationMenu\"]/ul/li[5]/a falhou: Timeout 15000ms exceeded.",
+        "timestamp": "2025-07-30 08:05:41"
+      },
+      {
+        "line_number": 8796,
+        "content": "2025-07-30 08:05:56,630 - WARNING - ID 97592: Seletor //a[contains(@href, \"consulta/default.aspx\")] falhou: Timeout 15000ms exceeded.",
+        "timestamp": "2025-07-30 08:05:56"
+      },
+      {
+        "line_number": 8797,
+        "content": "2025-07-30 08:06:11,654 - WARNING - ID 97592: Seletor //a[@class=\"popout level1 static\"][contains(@href, \"consulta\")] falhou: Timeout 15000ms exceeded.",
+        "timestamp": "2025-07-30 08:06:11"
+      },
+      {
+        "line_number": 8798,
+        "content": "2025-07-30 08:06:26,670 - WARNING - ID 97592: Seletor #NavigationMenu a[href*=\"consulta\"] falhou: Timeout 15000ms exceeded.",
+        "timestamp": "2025-07-30 08:06:26"
+      },
+      {
+        "line_number": 8799,
+        "content": "2025-07-30 08:06:41,688 - WARNING - ID 97592: Seletor text=Consulta falhou: Timeout 15000ms exceeded.",
+        "timestamp": "2025-07-30 08:06:41"
+      },
+      {
+        "line_number": 8807,
+        "content": "2025-07-30 08:07:24,838 - WARNING - ID 97593: Seletor //a[@href=\"/wfep/relatorios/consulta/default.aspx\"] falhou: Timeout 15000ms exceeded.",
+        "timestamp": "2025-07-30 08:07:24"
+      },
+      {
+        "line_number": 8808,
+        "content": "2025-07-30 08:07:39,862 - WARNING - ID 97593: Seletor //a[normalize-space(text())=\"Consulta\"] falhou: Timeout 15000ms exceeded.",
+        "timestamp": "2025-07-30 08:07:39"
+      },
+      {
+        "line_number": 8809,
+        "content": "2025-07-30 08:07:54,886 - WARNING - ID 97593: Seletor //*[@id=\"NavigationMenu\"]/ul/li[5]/a falhou: Timeout 15000ms exceeded.",
+        "timestamp": "2025-07-30 08:07:54"
+      },
+      {
+        "line_number": 8810,
+        "content": "2025-07-30 08:08:09,902 - WARNING - ID 97593: Seletor //a[contains(@href, \"consulta/default.aspx\")] falhou: Timeout 15000ms exceeded.",
+        "timestamp": "2025-07-30 08:08:09"
+      },
+      {
+        "line_number": 8811,
+        "content": "2025-07-30 08:08:24,919 - WARNING - ID 97593: Seletor //a[@class=\"popout level1 static\"][contains(@href, \"consulta\")] falhou: Timeout 15000ms exceeded.",
+        "timestamp": "2025-07-30 08:08:24"
+      },
+      {
+        "line_number": 8812,
+        "content": "2025-07-30 08:08:39,939 - WARNING - ID 97593: Seletor #NavigationMenu a[href*=\"consulta\"] falhou: Timeout 15000ms exceeded.",
+        "timestamp": "2025-07-30 08:08:39"
+      },
+      {
+        "line_number": 8813,
+        "content": "2025-07-30 08:08:54,951 - WARNING - ID 97593: Seletor text=Consulta falhou: Timeout 15000ms exceeded.",
+        "timestamp": "2025-07-30 08:08:54"
+      },
+      {
+        "line_number": 8821,
+        "content": "2025-07-30 08:09:38,095 - WARNING - ID 97595: Seletor //a[@href=\"/wfep/relatorios/consulta/default.aspx\"] falhou: Timeout 15000ms exceeded.",
+        "timestamp": "2025-07-30 08:09:38"
+      },
+      {
+        "line_number": 8822,
+        "content": "2025-07-30 08:09:53,107 - WARNING - ID 97595: Seletor //a[normalize-space(text())=\"Consulta\"] falhou: Timeout 15000ms exceeded.",
+        "timestamp": "2025-07-30 08:09:53"
+      },
+      {
+        "line_number": 8823,
+        "content": "2025-07-30 08:10:08,123 - WARNING - ID 97595: Seletor //*[@id=\"NavigationMenu\"]/ul/li[5]/a falhou: Timeout 15000ms exceeded.",
+        "timestamp": "2025-07-30 08:10:08"
+      },
+      {
+        "line_number": 8824,
+        "content": "2025-07-30 08:10:23,141 - WARNING - ID 97595: Seletor //a[contains(@href, \"consulta/default.aspx\")] falhou: Timeout 15000ms exceeded.",
+        "timestamp": "2025-07-30 08:10:23"
+      },
+      {
+        "line_number": 8825,
+        "content": "2025-07-30 08:10:38,163 - WARNING - ID 97595: Seletor //a[@class=\"popout level1 static\"][contains(@href, \"consulta\")] falhou: Timeout 15000ms exceeded.",
+        "timestamp": "2025-07-30 08:10:38"
+      },
+      {
+        "line_number": 8826,
+        "content": "2025-07-30 08:10:53,185 - WARNING - ID 97595: Seletor #NavigationMenu a[href*=\"consulta\"] falhou: Timeout 15000ms exceeded.",
+        "timestamp": "2025-07-30 08:10:53"
+      },
+      {
+        "line_number": 8827,
+        "content": "2025-07-30 08:11:08,197 - WARNING - ID 97595: Seletor text=Consulta falhou: Timeout 15000ms exceeded.",
+        "timestamp": "2025-07-30 08:11:08"
+      },
+      {
+        "line_number": 8835,
+        "content": "2025-07-30 08:11:51,395 - WARNING - ID 97597: Seletor //a[@href=\"/wfep/relatorios/consulta/default.aspx\"] falhou: Timeout 15000ms exceeded.",
+        "timestamp": "2025-07-30 08:11:51"
+      },
+      {
+        "line_number": 8836,
+        "content": "2025-07-30 08:12:06,415 - WARNING - ID 97597: Seletor //a[normalize-space(text())=\"Consulta\"] falhou: Timeout 15000ms exceeded.",
+        "timestamp": "2025-07-30 08:12:06"
+      },
+      {
+        "line_number": 8837,
+        "content": "2025-07-30 08:12:21,441 - WARNING - ID 97597: Seletor //*[@id=\"NavigationMenu\"]/ul/li[5]/a falhou: Timeout 15000ms exceeded.",
+        "timestamp": "2025-07-30 08:12:21"
+      },
+      {
+        "line_number": 8838,
+        "content": "2025-07-30 08:12:36,453 - WARNING - ID 97597: Seletor //a[contains(@href, \"consulta/default.aspx\")] falhou: Timeout 15000ms exceeded.",
+        "timestamp": "2025-07-30 08:12:36"
+      },
+      {
+        "line_number": 8839,
+        "content": "2025-07-30 08:12:51,464 - WARNING - ID 97597: Seletor //a[@class=\"popout level1 static\"][contains(@href, \"consulta\")] falhou: Timeout 15000ms exceeded.",
+        "timestamp": "2025-07-30 08:12:51"
+      },
+      {
+        "line_number": 8840,
+        "content": "2025-07-30 08:13:06,477 - WARNING - ID 97597: Seletor #NavigationMenu a[href*=\"consulta\"] falhou: Timeout 15000ms exceeded.",
+        "timestamp": "2025-07-30 08:13:06"
+      },
+      {
+        "line_number": 8841,
+        "content": "2025-07-30 08:13:21,501 - WARNING - ID 97597: Seletor text=Consulta falhou: Timeout 15000ms exceeded.",
+        "timestamp": "2025-07-30 08:13:21"
+      },
+      {
+        "line_number": 8849,
+        "content": "2025-07-30 08:14:04,672 - WARNING - ID 97599: Seletor //a[@href=\"/wfep/relatorios/consulta/default.aspx\"] falhou: Timeout 15000ms exceeded.",
+        "timestamp": "2025-07-30 08:14:04"
+      },
+      {
+        "line_number": 8850,
+        "content": "2025-07-30 08:14:19,694 - WARNING - ID 97599: Seletor //a[normalize-space(text())=\"Consulta\"] falhou: Timeout 15000ms exceeded.",
+        "timestamp": "2025-07-30 08:14:19"
+      },
+      {
+        "line_number": 8851,
+        "content": "2025-07-30 08:14:34,712 - WARNING - ID 97599: Seletor //*[@id=\"NavigationMenu\"]/ul/li[5]/a falhou: Timeout 15000ms exceeded.",
+        "timestamp": "2025-07-30 08:14:34"
+      },
+      {
+        "line_number": 8852,
+        "content": "2025-07-30 08:14:49,725 - WARNING - ID 97599: Seletor //a[contains(@href, \"consulta/default.aspx\")] falhou: Timeout 15000ms exceeded.",
+        "timestamp": "2025-07-30 08:14:49"
+      },
+      {
+        "line_number": 8853,
+        "content": "2025-07-30 08:15:04,751 - WARNING - ID 97599: Seletor //a[@class=\"popout level1 static\"][contains(@href, \"consulta\")] falhou: Timeout 15000ms exceeded.",
+        "timestamp": "2025-07-30 08:15:04"
+      },
+      {
+        "line_number": 8854,
+        "content": "2025-07-30 08:15:19,775 - WARNING - ID 97599: Seletor #NavigationMenu a[href*=\"consulta\"] falhou: Timeout 15000ms exceeded.",
+        "timestamp": "2025-07-30 08:15:19"
+      },
+      {
+        "line_number": 8855,
+        "content": "2025-07-30 08:15:34,801 - WARNING - ID 97599: Seletor text=Consulta falhou: Timeout 15000ms exceeded.",
+        "timestamp": "2025-07-30 08:15:34"
+      },
+      {
+        "line_number": 8863,
+        "content": "2025-07-30 08:16:17,930 - WARNING - ID 97601: Seletor //a[@href=\"/wfep/relatorios/consulta/default.aspx\"] falhou: Timeout 15000ms exceeded.",
+        "timestamp": "2025-07-30 08:16:17"
+      },
+      {
+        "line_number": 8864,
+        "content": "2025-07-30 08:16:32,943 - WARNING - ID 97601: Seletor //a[normalize-space(text())=\"Consulta\"] falhou: Timeout 15000ms exceeded.",
+        "timestamp": "2025-07-30 08:16:32"
+      },
+      {
+        "line_number": 8865,
+        "content": "2025-07-30 08:16:47,955 - WARNING - ID 97601: Seletor //*[@id=\"NavigationMenu\"]/ul/li[5]/a falhou: Timeout 15000ms exceeded.",
+        "timestamp": "2025-07-30 08:16:47"
+      },
+      {
+        "line_number": 8866,
+        "content": "2025-07-30 08:17:02,967 - WARNING - ID 97601: Seletor //a[contains(@href, \"consulta/default.aspx\")] falhou: Timeout 15000ms exceeded.",
+        "timestamp": "2025-07-30 08:17:02"
+      },
+      {
+        "line_number": 8867,
+        "content": "2025-07-30 08:17:17,989 - WARNING - ID 97601: Seletor //a[@class=\"popout level1 static\"][contains(@href, \"consulta\")] falhou: Timeout 15000ms exceeded.",
+        "timestamp": "2025-07-30 08:17:17"
+      },
+      {
+        "line_number": 8868,
+        "content": "2025-07-30 08:17:33,009 - WARNING - ID 97601: Seletor #NavigationMenu a[href*=\"consulta\"] falhou: Timeout 15000ms exceeded.",
+        "timestamp": "2025-07-30 08:17:33"
+      },
+      {
+        "line_number": 8869,
+        "content": "2025-07-30 08:17:48,032 - WARNING - ID 97601: Seletor text=Consulta falhou: Timeout 15000ms exceeded.",
+        "timestamp": "2025-07-30 08:17:48"
+      },
+      {
+        "line_number": 8877,
+        "content": "2025-07-30 08:18:31,218 - WARNING - ID 97603: Seletor //a[@href=\"/wfep/relatorios/consulta/default.aspx\"] falhou: Timeout 15000ms exceeded.",
+        "timestamp": "2025-07-30 08:18:31"
+      },
+      {
+        "line_number": 8878,
+        "content": "2025-07-30 08:18:46,242 - WARNING - ID 97603: Seletor //a[normalize-space(text())=\"Consulta\"] falhou: Timeout 15000ms exceeded.",
+        "timestamp": "2025-07-30 08:18:46"
+      },
+      {
+        "line_number": 8879,
+        "content": "2025-07-30 08:19:01,266 - WARNING - ID 97603: Seletor //*[@id=\"NavigationMenu\"]/ul/li[5]/a falhou: Timeout 15000ms exceeded.",
+        "timestamp": "2025-07-30 08:19:01"
+      },
+      {
+        "line_number": 8880,
+        "content": "2025-07-30 08:19:16,284 - WARNING - ID 97603: Seletor //a[contains(@href, \"consulta/default.aspx\")] falhou: Timeout 15000ms exceeded.",
+        "timestamp": "2025-07-30 08:19:16"
+      },
+      {
+        "line_number": 8881,
+        "content": "2025-07-30 08:19:31,311 - WARNING - ID 97603: Seletor //a[@class=\"popout level1 static\"][contains(@href, \"consulta\")] falhou: Timeout 15000ms exceeded.",
+        "timestamp": "2025-07-30 08:19:31"
+      },
+      {
+        "line_number": 8882,
+        "content": "2025-07-30 08:19:46,322 - WARNING - ID 97603: Seletor #NavigationMenu a[href*=\"consulta\"] falhou: Timeout 15000ms exceeded.",
+        "timestamp": "2025-07-30 08:19:46"
+      },
+      {
+        "line_number": 8883,
+        "content": "2025-07-30 08:20:01,334 - WARNING - ID 97603: Seletor text=Consulta falhou: Timeout 15000ms exceeded.",
+        "timestamp": "2025-07-30 08:20:01"
+      },
+      {
+        "line_number": 8891,
+        "content": "2025-07-30 08:20:44,499 - WARNING - ID 97606: Seletor //a[@href=\"/wfep/relatorios/consulta/default.aspx\"] falhou: Timeout 15000ms exceeded.",
+        "timestamp": "2025-07-30 08:20:44"
+      },
+      {
+        "line_number": 8892,
+        "content": "2025-07-30 08:20:59,513 - WARNING - ID 97606: Seletor //a[normalize-space(text())=\"Consulta\"] falhou: Timeout 15000ms exceeded.",
+        "timestamp": "2025-07-30 08:20:59"
+      },
+      {
+        "line_number": 8893,
+        "content": "2025-07-30 08:21:14,534 - WARNING - ID 97606: Seletor //*[@id=\"NavigationMenu\"]/ul/li[5]/a falhou: Timeout 15000ms exceeded.",
+        "timestamp": "2025-07-30 08:21:14"
+      },
+      {
+        "line_number": 8894,
+        "content": "2025-07-30 08:21:29,551 - WARNING - ID 97606: Seletor //a[contains(@href, \"consulta/default.aspx\")] falhou: Timeout 15000ms exceeded.",
+        "timestamp": "2025-07-30 08:21:29"
+      },
+      {
+        "line_number": 8895,
+        "content": "2025-07-30 08:21:44,577 - WARNING - ID 97606: Seletor //a[@class=\"popout level1 static\"][contains(@href, \"consulta\")] falhou: Timeout 15000ms exceeded.",
+        "timestamp": "2025-07-30 08:21:44"
+      },
+      {
+        "line_number": 8896,
+        "content": "2025-07-30 08:21:59,589 - WARNING - ID 97606: Seletor #NavigationMenu a[href*=\"consulta\"] falhou: Timeout 15000ms exceeded.",
+        "timestamp": "2025-07-30 08:21:59"
+      },
+      {
+        "line_number": 8897,
+        "content": "2025-07-30 08:22:14,602 - WARNING - ID 97606: Seletor text=Consulta falhou: Timeout 15000ms exceeded.",
+        "timestamp": "2025-07-30 08:22:14"
+      },
+      {
+        "line_number": 8905,
+        "content": "2025-07-30 08:22:57,800 - WARNING - ID 97607: Seletor //a[@href=\"/wfep/relatorios/consulta/default.aspx\"] falhou: Timeout 15000ms exceeded.",
+        "timestamp": "2025-07-30 08:22:57"
+      },
+      {
+        "line_number": 8906,
+        "content": "2025-07-30 08:23:12,811 - WARNING - ID 97607: Seletor //a[normalize-space(text())=\"Consulta\"] falhou: Timeout 15000ms exceeded.",
+        "timestamp": "2025-07-30 08:23:12"
+      },
+      {
+        "line_number": 8907,
+        "content": "2025-07-30 08:23:27,831 - WARNING - ID 97607: Seletor //*[@id=\"NavigationMenu\"]/ul/li[5]/a falhou: Timeout 15000ms exceeded.",
+        "timestamp": "2025-07-30 08:23:27"
+      },
+      {
+        "line_number": 8908,
+        "content": "2025-07-30 08:23:42,845 - WARNING - ID 97607: Seletor //a[contains(@href, \"consulta/default.aspx\")] falhou: Timeout 15000ms exceeded.",
+        "timestamp": "2025-07-30 08:23:42"
+      },
+      {
+        "line_number": 8909,
+        "content": "2025-07-30 08:23:57,858 - WARNING - ID 97607: Seletor //a[@class=\"popout level1 static\"][contains(@href, \"consulta\")] falhou: Timeout 15000ms exceeded.",
+        "timestamp": "2025-07-30 08:23:57"
+      },
+      {
+        "line_number": 8910,
+        "content": "2025-07-30 08:24:12,880 - WARNING - ID 97607: Seletor #NavigationMenu a[href*=\"consulta\"] falhou: Timeout 15000ms exceeded.",
+        "timestamp": "2025-07-30 08:24:12"
+      },
+      {
+        "line_number": 8911,
+        "content": "2025-07-30 08:24:27,891 - WARNING - ID 97607: Seletor text=Consulta falhou: Timeout 15000ms exceeded.",
+        "timestamp": "2025-07-30 08:24:27"
+      },
+      {
+        "line_number": 8919,
+        "content": "2025-07-30 08:25:11,093 - WARNING - ID 97609: Seletor //a[@href=\"/wfep/relatorios/consulta/default.aspx\"] falhou: Timeout 15000ms exceeded.",
+        "timestamp": "2025-07-30 08:25:11"
+      },
+      {
+        "line_number": 8920,
+        "content": "2025-07-30 08:25:26,113 - WARNING - ID 97609: Seletor //a[normalize-space(text())=\"Consulta\"] falhou: Timeout 15000ms exceeded.",
+        "timestamp": "2025-07-30 08:25:26"
+      },
+      {
+        "line_number": 8921,
+        "content": "2025-07-30 08:25:41,130 - WARNING - ID 97609: Seletor //*[@id=\"NavigationMenu\"]/ul/li[5]/a falhou: Timeout 15000ms exceeded.",
+        "timestamp": "2025-07-30 08:25:41"
+      },
+      {
+        "line_number": 8922,
+        "content": "2025-07-30 08:25:56,150 - WARNING - ID 97609: Seletor //a[contains(@href, \"consulta/default.aspx\")] falhou: Timeout 15000ms exceeded.",
+        "timestamp": "2025-07-30 08:25:56"
+      },
+      {
+        "line_number": 8923,
+        "content": "2025-07-30 08:26:11,166 - WARNING - ID 97609: Seletor //a[@class=\"popout level1 static\"][contains(@href, \"consulta\")] falhou: Timeout 15000ms exceeded.",
+        "timestamp": "2025-07-30 08:26:11"
+      },
+      {
+        "line_number": 8924,
+        "content": "2025-07-30 08:26:26,183 - WARNING - ID 97609: Seletor #NavigationMenu a[href*=\"consulta\"] falhou: Timeout 15000ms exceeded.",
+        "timestamp": "2025-07-30 08:26:26"
+      },
+      {
+        "line_number": 8925,
+        "content": "2025-07-30 08:26:41,199 - WARNING - ID 97609: Seletor text=Consulta falhou: Timeout 15000ms exceeded.",
+        "timestamp": "2025-07-30 08:26:41"
+      },
+      {
+        "line_number": 8933,
+        "content": "2025-07-30 08:27:24,366 - WARNING - ID 97611: Seletor //a[@href=\"/wfep/relatorios/consulta/default.aspx\"] falhou: Timeout 15000ms exceeded.",
+        "timestamp": "2025-07-30 08:27:24"
+      },
+      {
+        "line_number": 8934,
+        "content": "2025-07-30 08:27:39,376 - WARNING - ID 97611: Seletor //a[normalize-space(text())=\"Consulta\"] falhou: Timeout 15000ms exceeded.",
+        "timestamp": "2025-07-30 08:27:39"
+      },
+      {
+        "line_number": 8935,
+        "content": "2025-07-30 08:27:54,396 - WARNING - ID 97611: Seletor //*[@id=\"NavigationMenu\"]/ul/li[5]/a falhou: Timeout 15000ms exceeded.",
+        "timestamp": "2025-07-30 08:27:54"
+      },
+      {
+        "line_number": 8936,
+        "content": "2025-07-30 08:28:09,417 - WARNING - ID 97611: Seletor //a[contains(@href, \"consulta/default.aspx\")] falhou: Timeout 15000ms exceeded.",
+        "timestamp": "2025-07-30 08:28:09"
+      },
+      {
+        "line_number": 8937,
+        "content": "2025-07-30 08:28:24,442 - WARNING - ID 97611: Seletor //a[@class=\"popout level1 static\"][contains(@href, \"consulta\")] falhou: Timeout 15000ms exceeded.",
+        "timestamp": "2025-07-30 08:28:24"
+      },
+      {
+        "line_number": 8938,
+        "content": "2025-07-30 08:28:39,458 - WARNING - ID 97611: Seletor #NavigationMenu a[href*=\"consulta\"] falhou: Timeout 15000ms exceeded.",
+        "timestamp": "2025-07-30 08:28:39"
+      },
+      {
+        "line_number": 8939,
+        "content": "2025-07-30 08:28:54,476 - WARNING - ID 97611: Seletor text=Consulta falhou: Timeout 15000ms exceeded.",
+        "timestamp": "2025-07-30 08:28:54"
+      },
+      {
+        "line_number": 8947,
+        "content": "2025-07-30 08:29:37,649 - WARNING - ID 97614: Seletor //a[@href=\"/wfep/relatorios/consulta/default.aspx\"] falhou: Timeout 15000ms exceeded.",
+        "timestamp": "2025-07-30 08:29:37"
+      },
+      {
+        "line_number": 8948,
+        "content": "2025-07-30 08:29:52,669 - WARNING - ID 97614: Seletor //a[normalize-space(text())=\"Consulta\"] falhou: Timeout 15000ms exceeded.",
+        "timestamp": "2025-07-30 08:29:52"
+      },
+      {
+        "line_number": 8949,
+        "content": "2025-07-30 08:30:07,682 - WARNING - ID 97614: Seletor //*[@id=\"NavigationMenu\"]/ul/li[5]/a falhou: Timeout 15000ms exceeded.",
+        "timestamp": "2025-07-30 08:30:07"
+      },
+      {
+        "line_number": 8950,
+        "content": "2025-07-30 08:30:22,701 - WARNING - ID 97614: Seletor //a[contains(@href, \"consulta/default.aspx\")] falhou: Timeout 15000ms exceeded.",
+        "timestamp": "2025-07-30 08:30:22"
+      },
+      {
+        "line_number": 8951,
+        "content": "2025-07-30 08:30:37,713 - WARNING - ID 97614: Seletor //a[@class=\"popout level1 static\"][contains(@href, \"consulta\")] falhou: Timeout 15000ms exceeded.",
+        "timestamp": "2025-07-30 08:30:37"
+      },
+      {
+        "line_number": 8952,
+        "content": "2025-07-30 08:30:52,728 - WARNING - ID 97614: Seletor #NavigationMenu a[href*=\"consulta\"] falhou: Timeout 15000ms exceeded.",
+        "timestamp": "2025-07-30 08:30:52"
+      },
+      {
+        "line_number": 8953,
+        "content": "2025-07-30 08:31:07,745 - WARNING - ID 97614: Seletor text=Consulta falhou: Timeout 15000ms exceeded.",
+        "timestamp": "2025-07-30 08:31:07"
+      },
+      {
+        "line_number": 8961,
+        "content": "2025-07-30 08:31:50,941 - WARNING - ID 97615: Seletor //a[@href=\"/wfep/relatorios/consulta/default.aspx\"] falhou: Timeout 15000ms exceeded.",
+        "timestamp": "2025-07-30 08:31:50"
+      },
+      {
+        "line_number": 8962,
+        "content": "2025-07-30 08:32:05,963 - WARNING - ID 97615: Seletor //a[normalize-space(text())=\"Consulta\"] falhou: Timeout 15000ms exceeded.",
+        "timestamp": "2025-07-30 08:32:05"
+      },
+      {
+        "line_number": 8963,
+        "content": "2025-07-30 08:32:20,975 - WARNING - ID 97615: Seletor //*[@id=\"NavigationMenu\"]/ul/li[5]/a falhou: Timeout 15000ms exceeded.",
+        "timestamp": "2025-07-30 08:32:20"
+      },
+      {
+        "line_number": 8964,
+        "content": "2025-07-30 08:32:35,998 - WARNING - ID 97615: Seletor //a[contains(@href, \"consulta/default.aspx\")] falhou: Timeout 15000ms exceeded.",
+        "timestamp": "2025-07-30 08:32:35"
+      },
+      {
+        "line_number": 8965,
+        "content": "2025-07-30 08:32:51,010 - WARNING - ID 97615: Seletor //a[@class=\"popout level1 static\"][contains(@href, \"consulta\")] falhou: Timeout 15000ms exceeded.",
+        "timestamp": "2025-07-30 08:32:51"
+      },
+      {
+        "line_number": 8966,
+        "content": "2025-07-30 08:33:06,022 - WARNING - ID 97615: Seletor #NavigationMenu a[href*=\"consulta\"] falhou: Timeout 15000ms exceeded.",
+        "timestamp": "2025-07-30 08:33:06"
+      },
+      {
+        "line_number": 8967,
+        "content": "2025-07-30 08:33:21,045 - WARNING - ID 97615: Seletor text=Consulta falhou: Timeout 15000ms exceeded.",
+        "timestamp": "2025-07-30 08:33:21"
+      },
+      {
+        "line_number": 8975,
+        "content": "2025-07-30 08:34:04,213 - WARNING - ID 97618: Seletor //a[@href=\"/wfep/relatorios/consulta/default.aspx\"] falhou: Timeout 15000ms exceeded.",
+        "timestamp": "2025-07-30 08:34:04"
+      },
+      {
+        "line_number": 8976,
+        "content": "2025-07-30 08:34:19,227 - WARNING - ID 97618: Seletor //a[normalize-space(text())=\"Consulta\"] falhou: Timeout 15000ms exceeded.",
+        "timestamp": "2025-07-30 08:34:19"
+      },
+      {
+        "line_number": 8977,
+        "content": "2025-07-30 08:34:34,250 - WARNING - ID 97618: Seletor //*[@id=\"NavigationMenu\"]/ul/li[5]/a falhou: Timeout 15000ms exceeded.",
+        "timestamp": "2025-07-30 08:34:34"
+      },
+      {
+        "line_number": 8978,
+        "content": "2025-07-30 08:34:49,267 - WARNING - ID 97618: Seletor //a[contains(@href, \"consulta/default.aspx\")] falhou: Timeout 15000ms exceeded.",
+        "timestamp": "2025-07-30 08:34:49"
+      }
+    ]
+  },
+  "error_counts": {
+    "outros": 550,
+    "timeout_error": 317
+  },
+  "errors_by_time": {
+    "05": 20,
+    "06": 43,
+    "07": 41,
+    "08": 124
+  },
+  "top_errors": [
+    [
+      "outros",
+      550
+    ],
+    [
+      "timeout_error",
+      317
+    ]
+  ]
+}

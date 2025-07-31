@@ -2,6 +2,7 @@ import asyncio
 import logging
 from ..services.tratar_alerta import tratar_alerta, limpar_handlers_alertas
 from ..services.espera_gif import espera_gif_carregamento
+from Config.timeouts import *  # Importa todas as configurações de timeout
 from Execucao.utils.acao import selecionar_acao
 from Execucao.utils.atividade import selecionar_atividade
 from Execucao.utils.cidade import selecionar_cidade

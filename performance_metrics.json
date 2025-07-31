@@ -1,0 +1,38 @@
+[
+  {
+    "name": "teste_configuracao_utf8",
+    "start_time": 1753963251.5251417,
+    "timestamp": "2025-07-31T09:00:51.525141",
+    "details": {
+      "function": "teste_configuracao_utf8"
+    },
+    "end_time": 1753963251.5251417,
+    "duration_seconds": 0.0,
+    "success": true,
+    "error_message": null
+  },
+  {
+    "name": "teste_timeouts_configurados",
+    "start_time": 1753963251.5271597,
+    "timestamp": "2025-07-31T09:00:51.527159",
+    "details": {
+      "function": "teste_timeouts_configurados"
+    },
+    "end_time": 1753963251.5271597,
+    "duration_seconds": 0.0,
+    "success": true,
+    "error_message": null
+  },
+  {
+    "name": "operacao_teste",
+    "start_time": 1753963251.5271597,
+    "timestamp": "2025-07-31T09:00:51.527159",
+    "details": {
+      "tipo": "teste"
+    },
+    "end_time": 1753963251.628743,
+    "duration_seconds": 0.10158324241638184,
+    "success": true,
+    "error_message": null
+  }
+]

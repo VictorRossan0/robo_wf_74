@@ -3,8 +3,14 @@ import mysql.connector
 from dotenv import load_dotenv
 import logging
 
-# Configuração do logger
-logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s")
+# Configuração do logger com suporte UTF-8
+logging.basicConfig(
+    level=logging.INFO, 
+    format="%(asctime)s - %(levelname)s - %(message)s",
+    filename="log.txt",
+    encoding="utf-8",
+    filemode="a"
+)
 
 # Carrega variáveis de ambiente do arquivo .env
 load_dotenv()

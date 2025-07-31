@@ -1,6 +1,7 @@
 import logging
 import asyncio
 import os
+from Config.timeouts import *
 from Models.resolver_captcha import quebrar_captcha
 from Models.baixar_imagem import baixar_imagem
 
@@ -39,7 +40,7 @@ async def preencher_captcha_e_enviar(page, login, senha):
     
     try:
         await page.goto('https://secure.embratel.com.br/wfep/NovoLogin.aspx')
-        await page.wait_for_selector('#Login1', timeout=10000)
+        await page.wait_for_selector('#Login1', timeout=ELEMENT_TIMEOUT)
 
         element_login = await page.wait_for_selector('#Login1')
         await element_login.fill(login)
@@ -90,7 +91,7 @@ async def preencher_captcha_e_enviar(page, login, senha):
             # Aguarda mais um pouco para verificar se a página mudou (login bem-sucedido)
             try:
                 # Tenta detectar se houve redirecionamento ou mudança na página
-                await page.wait_for_url('**/*', timeout=10000)  # Aguarda mudança na URL
+                await page.wait_for_url('**/*', timeout=NAVIGATION_TIMEOUT)  # Aguarda mudança na URL
                 
                 # Verifica se ainda está na página de login
                 login_elements = await page.query_selector_all('#Login1')

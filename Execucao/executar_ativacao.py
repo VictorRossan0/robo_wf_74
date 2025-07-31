@@ -2,6 +2,7 @@ import logging
 import asyncio
 import traceback
 from Config.config import atualizar_observacao
+from Config.timeouts import *
 from Execucao.services.dados_cliente import dados_cliente
 from Execucao.services.espera_gif import espera_elemento_selecionavel, espera_gif_carregamento
 from Execucao.utils.preenchimento import (
@@ -55,7 +56,7 @@ async def executar_ativacao_otimizada(
         if aberturaNovoProjeto == True:
             print('Buscando o botão Executar Mux para novos projetos...')
             botao_executar_mux_novo = await page.wait_for_selector(
-                '//a[contains(text(), "Executar Mux e Ativar Serviço")]', timeout=30000)
+                '//a[contains(text(), "Executar Mux e Ativar Serviço")]', timeout=NAVIGATION_TIMEOUT)
             await asyncio.sleep(10)  # Reduzido de 15 para 10 segundos
             
             if botao_executar_mux_novo:
@@ -67,7 +68,7 @@ async def executar_ativacao_otimizada(
 
                 # Acessa a pré-ativação
                 pre_ativacao_novo = await page.wait_for_selector(
-                    '//a[contains(text(), "Pré-Ativação")]', timeout=30000)
+                    '//a[contains(text(), "Pré-Ativação")]', timeout=NAVIGATION_TIMEOUT)
                 await pre_ativacao_novo.hover()
                 await pre_ativacao_novo.click()
                 print("Mouse movido e clicado sobre o botão 'Pré-Ativação'.")
@@ -132,9 +133,9 @@ async def executar_ativacao_otimizada(
         if not status_element:
             # Última tentativa com aguardo de carregamento da página
             print("[CARREGANDO] Última tentativa - aguardando estabilização da página...")
-            await page.wait_for_load_state('networkidle', timeout=30000)
+            await page.wait_for_load_state('networkidle', timeout=NETWORK_TIMEOUT)
             await asyncio.sleep(2)
-            status_element = await page.wait_for_selector('//*[@id="MainContent_pnlCampos"]/span[2]', timeout=20000)
+            status_element = await page.wait_for_selector('//*[@id="MainContent_pnlCampos"]/span[2]', timeout=STATUS_CHECK_TIMEOUT)
         
         validacaoStatus = await status_element.text_content()
         print(f"[SUCESSO] Status do projeto: {validacaoStatus}")
