@@ -75,7 +75,7 @@ def corrigir_arquivo(caminho_arquivo):
         if conteudo != conteudo_original:
             with open(caminho_arquivo, 'w', encoding='utf-8') as f:
                 f.write(conteudo)
-            print(f"✓ Corrigido: {caminho_arquivo} ({alteracoes} emojis substituídos)")
+            print(f"OK Corrigido: {caminho_arquivo} ({alteracoes} emojis substituídos)")
             return True
         else:
             return False

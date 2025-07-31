@@ -512,7 +512,7 @@ async def navegar_para_ativacao_corrigido(page):
                     texto_elemento = await elemento_ativacao.text_content()
                     href_elemento = await elemento_ativacao.get_attribute('href')
                     
-                    print(f"  ✓ Elemento encontrado: '{texto_elemento}' | href: {href_elemento}")
+                    print(f"  OK Elemento encontrado: '{texto_elemento}' | href: {href_elemento}")
                     
                     if texto_elemento and 'ativação' in texto_elemento.lower():
                         # Garante visibilidade forçada para elementos ocultos
@@ -845,7 +845,7 @@ async def navegar_para_ativacao_simplificado(page):
             
             if botao_executar_mux:
                 await botao_executar_mux.hover()
-                print("✓ Hover no menu 'Executar Mux' realizado")
+                print("OK Hover no menu 'Executar Mux' realizado")
                 await asyncio.sleep(2)
                 
                 # Procura submenu Pré-Ativação
@@ -857,7 +857,7 @@ async def navegar_para_ativacao_simplificado(page):
                     )
                     if pre_ativacao_menu:
                         await pre_ativacao_menu.hover()
-                        print("✓ Hover no submenu 'Pré-Ativação' realizado")
+                        print("OK Hover no submenu 'Pré-Ativação' realizado")
                         await asyncio.sleep(2)
                         
                         # Agora procura ativação
@@ -869,7 +869,7 @@ async def navegar_para_ativacao_simplificado(page):
                         
                         if ativacao_link:
                             await ativacao_link.click()
-                            print("✓ SUCESSO: Clique na 'Ativação' realizado!")
+                            print("OK SUCESSO: Clique na 'Ativação' realizado!")
                             await espera_gif_carregamento(page)
                             await asyncio.sleep(2)
                             return True
@@ -895,7 +895,7 @@ async def navegar_para_ativacao_simplificado(page):
                     ativacao_element = await page.wait_for_selector(seletor, state='visible', timeout=3000)
                     if ativacao_element:
                         await ativacao_element.click()
-                        print(f"✓ SUCESSO: Clique na 'Ativação' realizado via seletor: {seletor}")
+                        print(f"OK SUCESSO: Clique na 'Ativação' realizado via seletor: {seletor}")
                         await espera_gif_carregamento(page)
                         await asyncio.sleep(2)
                         return True
@@ -937,7 +937,7 @@ async def navegar_para_ativacao_simplificado(page):
             """)
             
             if result:
-                print("✓ SUCESSO: JavaScript conseguiu clicar na 'Ativação'!")
+                print("OK SUCESSO: JavaScript conseguiu clicar na 'Ativação'!")
                 await espera_gif_carregamento(page)
                 await asyncio.sleep(2)
                 return True
@@ -963,7 +963,7 @@ async def navegar_para_ativacao_simplificado(page):
                         await page.evaluate("arguments[0].scrollIntoView()", element)
                         await asyncio.sleep(0.5)
                         await element.click()
-                        print(f"✓ SUCESSO: Estrutura específica funcionou: {structure}")
+                        print(f"OK SUCESSO: Estrutura específica funcionou: {structure}")
                         await espera_gif_carregamento(page)
                         await asyncio.sleep(2)
                         return True
@@ -1328,7 +1328,7 @@ async def executar_preenchimentos_ativacao(page, cod_cir, ponta, solid, oe, desi
         try:
             # Verifica se existe algum indicador de que estamos na ativação
             await page.wait_for_selector('//*[@id="MainContent_pnlCampos"]', timeout=10000)
-            print("✓ Página da ativação carregada com sucesso")
+            print("OK Página da ativação carregada com sucesso")
         except Exception:
             print("[AVISO]  Aviso: Página da ativação pode não ter carregado corretamente")
         
@@ -1446,7 +1446,7 @@ async def executar_preenchimentos_ativacao(page, cod_cir, ponta, solid, oe, desi
             )
             if lista_ativacao and len(lista_ativacao) > 0:
                 await lista_ativacao[-1].click()
-                print(f"✓ Última ativação clicada (encontradas {len(lista_ativacao)} ativações)")
+                print(f"OK Última ativação clicada (encontradas {len(lista_ativacao)} ativações)")
                 await espera_gif_carregamento(page)
             else:
                 print("[INFO]  Nenhuma ativação específica encontrada na lista, continuando...")
@@ -1459,7 +1459,7 @@ async def executar_preenchimentos_ativacao(page, cod_cir, ponta, solid, oe, desi
             iniciar_btn = await page.wait_for_selector('//*[@id="MainContent_btnStart"]', state='visible', timeout=8000)
             if iniciar_btn:
                 await iniciar_btn.click()
-                print("✓ Botão 'Iniciar' da ativação clicado com sucesso")
+                print("OK Botão 'Iniciar' da ativação clicado com sucesso")
                 await espera_gif_carregamento(page)
             else:
                 print("[INFO]  Botão 'Iniciar' não encontrado")
@@ -1499,9 +1499,9 @@ async def executar_preenchimentos_ativacao(page, cod_cir, ponta, solid, oe, desi
         
         for nome, funcao in preenchimentos:
             try:
-                print(f"  → Preenchendo {nome}...")
+                print(f"  - Preenchendo {nome}...")
                 await funcao()
-                print(f"  ✓ {nome} preenchido com sucesso")
+                print(f"  OK {nome} preenchido com sucesso")
                 sucessos += 1
                 await asyncio.sleep(0.5)  # Pequena pausa entre preenchimentos
             except Exception as e:
@@ -1510,7 +1510,7 @@ async def executar_preenchimentos_ativacao(page, cod_cir, ponta, solid, oe, desi
                 continue
 
         print(f"=== RESUMO PREENCHIMENTOS ATIVAÇÃO ===")
-        print(f"✓ Sucessos: {sucessos}")
+        print(f"OK Sucessos: {sucessos}")
         print(f"[ERRO] Falhas: {falhas}")
         print(f"[DADOS] Taxa de sucesso: {(sucessos/(sucessos+falhas)*100):.1f}%")
         print(f"[RELATORIO] Projeto na Ativação: {numero_projeto_ativacao}")

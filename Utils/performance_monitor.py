@@ -42,7 +42,7 @@ class PerformanceMonitor:
         
         self.metrics.append(self.current_operation.copy())
         
-        status = "✅ SUCESSO" if success else "❌ ERRO"
+        status = "[SUCESSO] SUCESSO" if success else "[ERRO] ERRO"
         logging.info(f"[PERFORMANCE] {status}: {self.current_operation['name']} - {duration:.2f}s")
         
         if error_message:
@@ -132,23 +132,23 @@ class PerformanceMonitor:
         recommendations = self.get_timeout_recommendations()
         
         report = f"""
-📊 RELATÓRIO DE PERFORMANCE
+[RELATORIO] RELATÓRIO DE PERFORMANCE
 {'='*50}
 
-📈 Estatísticas Gerais:
+[ESTATISTICAS] Estatísticas Gerais:
 • Total de operações: {total_operations}
 • Operações falharam: {failed_operations}
 • Taxa de sucesso: {success_rate:.1f}%
 
-⏱️ Operações mais lentas:
+[TEMPO] Operações mais lentas:
 """
         
         for i, op in enumerate(slowest, 1):
-            status = "✅" if op.get('success') else "❌"
+            status = "[SUCESSO]" if op.get('success') else "[ERRO]"
             report += f"{i}. {status} {op['name']}: {op['duration_seconds']:.2f}s\n"
             
         if recommendations:
-            report += f"\n🎯 Recomendações de Timeout:\n"
+            report += f"\n[OBJETIVO] Recomendações de Timeout:\n"
             for operation, timeout in recommendations.items():
                 report += f"• {operation}: {timeout}ms\n"
                 

@@ -95,13 +95,13 @@ class ErrorAnalyzer:
     def generate_solutions_report(self, analysis: Dict) -> str:
         """Gera relatório com análise e soluções sugeridas"""
         if 'error' in analysis:
-            return f"❌ Erro na análise: {analysis['error']}"
+            return f"[ERRO] Erro na análise: {analysis['error']}"
             
         report = f"""
-🔍 ANÁLISE DE ERROS - {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}
+[ANALISE] ANÁLISE DE ERROS - {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}
 {'='*80}
 
-📊 RESUMO ESTATÍSTICO:
+[RELATORIO] RESUMO ESTATÍSTICO:
 • Total de linhas no log: {analysis['summary']['total_lines']:,}
 • Linhas com erros: {analysis['summary']['error_lines']:,}
 • Taxa de erro: {analysis['summary']['error_rate']:.2f}%
@@ -123,30 +123,30 @@ class ErrorAnalyzer:
         # Soluções específicas por categoria
         solutions = {
             'unicode_error': """
-🔧 SOLUÇÕES PARA ERROS DE UNICODE:
-• ✅ IMPLEMENTADO: Configuração UTF-8 no logging (Config/config.py)
-• ✅ IMPLEMENTADO: Remoção de emojis problemáticos
+[CORRECAO] SOLUÇÕES PARA ERROS DE UNICODE:
+• [SUCESSO] IMPLEMENTADO: Configuração UTF-8 no logging (Config/config.py)
+• [SUCESSO] IMPLEMENTADO: Remoção de emojis problemáticos
 • Verificar se ainda existem caracteres especiais não tratados
 • Considerar usar encoding='utf-8', errors='ignore' em todas as operações de arquivo
 """,
             'timeout_error': """
-🔧 SOLUÇÕES PARA ERROS DE TIMEOUT:
-• ✅ IMPLEMENTADO: Sistema de timeouts configuráveis (Config/timeouts.py)
-• ✅ IMPLEMENTADO: Timeouts aumentados para operações críticas
+[CORRECAO] SOLUÇÕES PARA ERROS DE TIMEOUT:
+• [SUCESSO] IMPLEMENTADO: Sistema de timeouts configuráveis (Config/timeouts.py)
+• [SUCESSO] IMPLEMENTADO: Timeouts aumentados para operações críticas
 • Implementar retry automático com backoff exponencial
 • Monitorar performance para ajustar timeouts dinamicamente
 • Considerar usar wait_for_function() em vez de wait_for_selector() para elementos dinâmicos
 """,
             'element_not_found': """
-🔧 SOLUÇÕES PARA ELEMENTOS NÃO ENCONTRADOS:
-• ✅ IMPLEMENTADO: Sistema de seletores de fallback (Execucao/utils/elementos_robustos.py)
+[CORRECAO] SOLUÇÕES PARA ELEMENTOS NÃO ENCONTRADOS:
+• [SUCESSO] IMPLEMENTADO: Sistema de seletores de fallback (Execucao/utils/elementos_robustos.py)
 • Implementar aguardo mais inteligente com múltiplas tentativas
 • Verificar se elementos são carregados dinamicamente via JavaScript
 • Usar seletores mais robustos (XPath vs CSS vs texto)
 • Implementar verificação de estado da página antes de buscar elementos
 """,
             'network_error': """
-🔧 SOLUÇÕES PARA ERROS DE REDE:
+[CORRECAO] SOLUÇÕES PARA ERROS DE REDE:
 • Implementar retry automático para falhas de rede
 • Configurar timeout de rede mais generoso
 • Verificar estabilidade da conexão
@@ -154,7 +154,7 @@ class ErrorAnalyzer:
 • Monitorar status HTTP das requisições
 """,
             'captcha_error': """
-🔧 SOLUÇÕES PARA ERROS DE CAPTCHA:
+[CORRECAO] SOLUÇÕES PARA ERROS DE CAPTCHA:
 • Melhorar modelo de IA para reconhecimento
 • Implementar fallback manual para captchas difíceis
 • Adicionar mais dados de treinamento ao modelo
@@ -163,7 +163,7 @@ class ErrorAnalyzer:
 """
         }
         
-        report += f"\n💡 SOLUÇÕES RECOMENDADAS:\n"
+        report += f"\n[DICA] SOLUÇÕES RECOMENDADAS:\n"
         for category, count in analysis['top_errors'][:5]:  # Top 5 categorias
             if category in solutions:
                 report += solutions[category]
@@ -224,20 +224,20 @@ def analyze_errors_and_generate_report(log_file="log.txt"):
     """Executa análise completa e gera relatório"""
     analyzer = ErrorAnalyzer(log_file)
     
-    print("🔍 Analisando arquivo de log...")
+    print("[ANALISE] Analisando arquivo de log...")
     analysis = analyzer.analyze_log_file()
     
     if 'error' in analysis:
-        print(f"❌ Erro na análise: {analysis['error']}")
+        print(f"[ERRO] Erro na análise: {analysis['error']}")
         return
     
-    print("📊 Gerando relatório...")
+    print("[RELATORIO] Gerando relatório...")
     report = analyzer.generate_solutions_report(analysis)
     
     print("💾 Salvando análise...")
     analyzer.save_analysis(analysis)
     
-    print("✅ Análise concluída!")
+    print("[SUCESSO] Análise concluída!")
     return report
 
 if __name__ == "__main__":

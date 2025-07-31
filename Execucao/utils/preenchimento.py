@@ -512,7 +512,7 @@ async def preencher_tecnologia(page, tecnologia):
     tecnologia_mapeada = tecnologias_mapeamento.get(tecnologia, tecnologia)
     
     if tecnologia != tecnologia_mapeada:
-        logging.info(f"Tecnologia mapeada: '{tecnologia}' → '{tecnologia_mapeada}'")
+        logging.info(f"Tecnologia mapeada: '{tecnologia}' para '{tecnologia_mapeada}'")
     
     await selecionar_option_select2(page, "Tecnologia", tecnologia_mapeada)
 

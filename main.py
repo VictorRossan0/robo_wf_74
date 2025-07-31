@@ -1,6 +1,7 @@
 import os
 import asyncio
 import logging
+import Config.config  # Importa configuração de logging UTF-8
 from Execucao.limpeza import limpar_diretorio, limpar_todos_pycache
 from Execucao.login import preencher_captcha_e_enviar
 from Execucao.consulta import fazer_consulta
