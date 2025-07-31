@@ -121,13 +121,15 @@ async def preencher_captcha_e_enviar(page, login, senha):
         
         # Se for erro de CAPTCHA, força encerramento
         if "CAPTCHA_ERROR" in error_message or "CAPTCHA_EXTRACTION_ERROR" in error_message:
-            logging.error(f"[ALERTA] ERRO CRÍTICO DE CAPTCHA: {error_message}")
+            # Sanitiza a mensagem de erro para evitar problemas de charset
+            safe_error_message = error_message.encode('ascii', 'ignore').decode('ascii')
+            logging.error(f"[ALERTA] ERRO CRÍTICO DE CAPTCHA: {safe_error_message}")
             logging.error("[FINALIZANDO] FINALIZANDO EXECUÇÃO DEVIDO A ERRO DE CAPTCHA")
             
             # Força encerramento da aplicação
             import sys
             sys.exit(1)  # Encerra com código de erro
             
-        logging.error(f"[ERRO] Erro durante o login: {e}")
+        logging.error(f"[ERRO] Erro durante o login: {str(e).encode('ascii', 'ignore').decode('ascii')}")
         return False
 

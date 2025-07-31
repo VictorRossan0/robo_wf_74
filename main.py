@@ -12,8 +12,8 @@ from dotenv import load_dotenv
 # Load environment variables from the .env file (if present)
 load_dotenv()
 
-# Configurações - Interface Gráfica (Funciona 100%)
-HEADLESS = False  # DESATIVADO: Headless causava problemas, interface gráfica funciona perfeitamente
+# Configurações - Modo Headless Ativo para Teste
+HEADLESS = True   # ATIVADO: Modo headless para teste de performance
 WINDOW_WIDTH = 1920
 WINDOW_HEIGHT = 1080
 MAX_CASOS = 50    # LIMITADO: Máximo de 50 casos por execução
@@ -25,9 +25,13 @@ async def executar_playwright():
         resetar_sistema_alertas()
         
         async with async_playwright() as p:
+            # Configurações otimizadas para modo headless
+            browser_args = ['--no-sandbox', '--disable-dev-shm-usage'] if HEADLESS else []
+            
             browser = await p.chromium.launch(
                 headless=HEADLESS,
-                channel="msedge"  # Usa Microsoft Edge
+                channel="msedge",  # Usa Microsoft Edge
+                args=browser_args
             )
             context = await browser.new_context(
                 viewport={'width': WINDOW_WIDTH, 'height': WINDOW_HEIGHT},
@@ -43,15 +47,18 @@ async def executar_playwright():
             limpar_diretorio('Images')
 
             print("[LOGIN] Iniciando processo de login...")
+            logging.info("[HEADLESS] Executando em modo headless - login iniciado")
             login_ok = await preencher_captcha_e_enviar(
                 page, os.getenv('LOGIN_WF'), os.getenv('SENHA_WF')
             )
 
             if login_ok:
                 print("[SUCESSO] Login realizado com sucesso! Iniciando consulta...")
+                logging.info("[HEADLESS] Login bem-sucedido - iniciando consulta")
                 await fazer_consulta(page)
             else:
                 logging.error("[ERRO] Login falhou. Encerrando execução.")
+                logging.error("[HEADLESS] Falha no login em modo headless")
                 
     except Exception as e:
         error_message = str(e)
@@ -71,7 +78,7 @@ async def executar_playwright():
             sys.exit(1)
             
         else:
-            logging.error(f"[ERRO] Erro inesperado durante execução: {e}")
+            logging.error(f"[ERRO] Erro inesperado durante execução: {str(e).encode('ascii', 'ignore').decode('ascii')}")
             raise  # Re-lança outros erros
             
     finally:
@@ -84,6 +91,12 @@ async def executar_playwright():
 
 def main():
     logging.info("[INICIO] Iniciando o robô de workflow 74.")
+    if HEADLESS:
+        logging.info("[HEADLESS] Executando em modo headless - sem interface gráfica")
+        print("[HEADLESS] Modo headless ativo - acompanhe o progresso pelos logs")
+    else:
+        logging.info("[GUI] Executando em modo interface gráfica")
+        
     try:
         asyncio.run(executar_playwright())
         logging.info("[SUCESSO] Processamento finalizado com sucesso.")

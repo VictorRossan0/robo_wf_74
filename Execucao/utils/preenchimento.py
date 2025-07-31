@@ -1202,7 +1202,7 @@ async def proximo_status(page):
         return True
         
     except Exception as e:
-        logging.error(f"[ERRO] Erro geral na função proximo_status: {e}")
+        logging.error(f"[ERRO] Erro geral na função proximo_status: {str(e).encode('ascii', 'ignore').decode('ascii')}")
         print(f"[ERRO] Erro geral: {e}")
         
         # Debug adicional: captura estado da página
