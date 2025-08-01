@@ -26,8 +26,20 @@ async def executar_playwright():
         
         async with async_playwright() as p:
             # Configurações otimizadas para modo headless
-            browser_args = ['--no-sandbox', '--disable-dev-shm-usage'] if HEADLESS else []
-            
+            browser_args = [
+                '--no-sandbox',
+                '--disable-dev-shm-usage',
+                '--disable-gpu',
+                '--disable-extensions',
+                '--disable-infobars',
+                '--disable-software-rasterizer',
+                '--mute-audio',
+                '--disable-background-timer-throttling',
+                '--disable-backgrounding-occluded-windows',
+                '--disable-renderer-backgrounding',
+                f'--window-size={WINDOW_WIDTH},{WINDOW_HEIGHT}'
+            ] if HEADLESS else []
+
             browser = await p.chromium.launch(
                 headless=HEADLESS,
                 channel="msedge",  # Usa Microsoft Edge
@@ -78,7 +90,8 @@ async def executar_playwright():
             sys.exit(1)
             
         else:
-            logging.error(f"[ERRO] Erro inesperado durante execução: {str(e).encode('ascii', 'ignore').decode('ascii')}")
+            logging.exception(f"[ERRO] Erro inesperado durante execução: {e}")
+            print(f"[ERRO] Erro inesperado durante execução: {e}")
             raise  # Re-lança outros erros
             
     finally:
@@ -100,7 +113,7 @@ def main():
     try:
         asyncio.run(executar_playwright())
         logging.info("[SUCESSO] Processamento finalizado com sucesso.")
-        
+
     except SystemExit as e:
         # Captura sys.exit() chamado por erro de CAPTCHA
         if e.code == 1:
@@ -108,15 +121,15 @@ def main():
             print("[ERRO] PROGRAMA ENCERRADO: Erro no CAPTCHA detectado")
         else:
             logging.error(f"[FINALIZANDO] EXECUÇÃO FINALIZADA: Código de saída {e.code}")
-        
+
     except KeyboardInterrupt:
         logging.info("[AVISO] Execução interrompida pelo usuário (Ctrl+C)")
         print("[AVISO] Execução cancelada pelo usuário")
-        
+
     except Exception as e:
-        logging.exception("[ERRO] Erro inesperado no fluxo principal")
+        logging.exception(f"[ERRO] Erro inesperado no fluxo principal: {e}")
         print(f"[ERRO] Erro inesperado: {e}")
-        
+
     finally:
         logging.info("[FINALIZADO] Processamento finalizado.")
         print("[FINALIZADO] Programa finalizado.")

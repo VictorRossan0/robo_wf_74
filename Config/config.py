@@ -2,6 +2,17 @@ import os
 import mysql.connector
 from dotenv import load_dotenv
 import logging
+# Garante que o arquivo de log seja criado em UTF-8, evitando mistura de encodings antigos
+log_path = "log.txt"
+if os.path.exists(log_path):
+    try:
+        with open(log_path, 'r', encoding='utf-8') as f:
+            f.read()
+    except UnicodeDecodeError:
+        # Se o arquivo não estiver em UTF-8, renomeia para backup e cria novo
+        os.rename(log_path, log_path + ".bak")
+        with open(log_path, 'w', encoding='utf-8') as f:
+            f.write("")
 
 # Configuração do logger com suporte UTF-8
 logging.basicConfig(
