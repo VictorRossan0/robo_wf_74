@@ -649,10 +649,35 @@ async def preencher_campo_fantasia_2(page, cliente):
 
 @handle_exceptions_async
 async def preencher_campo_cnpj(page, cnpj):
-    await preencher_campo_ctrl_a(
-        page,
-        '//*[@id="MainContent_txtCnpj"]',
-        cnpj)
+    """Preenche o campo CNPJ com clique e colagem otimizada"""
+    try:
+        # Localizar o campo CNPJ
+        xpath_cnpj = '//*[@id="MainContent_txtCnpj"]'
+        campo_cnpj = await page.wait_for_selector(xpath_cnpj, state='visible', timeout=15000)
+        
+        # 1. Clicar no campo para focar
+        await campo_cnpj.click()
+        logging.info("Campo CNPJ clicado para foco")
+        
+        # 2. Selecionar todo o conteúdo e limpar
+        await campo_cnpj.press("Control+a")
+        await campo_cnpj.press("Delete")
+        
+        # 3. Colar/preencher o CNPJ
+        await campo_cnpj.type(str(cnpj), delay=50)  # Digitação com delay para garantir
+        logging.info(f"CNPJ preenchido: {cnpj}")
+        
+        # 4. Validar se foi preenchido corretamente
+        valor_atual = await campo_cnpj.input_value()
+        if valor_atual:
+            logging.info(f"CNPJ preenchido com sucesso: {valor_atual}")
+        else:
+            logging.warning("CNPJ pode não ter sido preenchido corretamente")
+            
+    except Exception as e:
+        logging.error(f"Erro ao preencher CNPJ: {e}")
+        # Fallback para método anterior
+        await preencher_campo_ctrl_a(page, '//*[@id="MainContent_txtCnpj"]', cnpj)
 
 
 @handle_exceptions_async
@@ -713,10 +738,38 @@ async def preencher_campo_bairro(page, bairro):
 
 @handle_exceptions_async
 async def preencher_campo_cep(page, cep):
-    await preencher_campo_ctrl_a(
-        page,
-        '//*[@id="MainContent_txtCEP"]',
-        cep)
+    """Preenche o campo CEP com clique e colagem otimizada"""
+    try:
+        # Localizar o campo CEP
+        xpath_cep = '//*[@id="MainContent_txtCEP"]'
+        campo_cep = await page.wait_for_selector(xpath_cep, state='visible', timeout=15000)
+        
+        # 1. Clicar no campo para focar
+        await campo_cep.click()
+        logging.info("Campo CEP clicado para foco")
+        
+        # 2. Selecionar todo o conteúdo e limpar
+        await campo_cep.press("Control+a")
+        await campo_cep.press("Delete")
+        
+        # 3. Colar/preencher o CEP
+        await campo_cep.type(str(cep), delay=50)  # Digitação com delay para garantir
+        logging.info(f"CEP preenchido: {cep}")
+        
+        # 4. Pressionar Tab para validar o CEP (comum em sistemas web)
+        await campo_cep.press("Tab")
+        
+        # 5. Validar se foi preenchido corretamente
+        valor_atual = await campo_cep.input_value()
+        if valor_atual:
+            logging.info(f"CEP preenchido com sucesso: {valor_atual}")
+        else:
+            logging.warning("CEP pode não ter sido preenchido corretamente")
+            
+    except Exception as e:
+        logging.error(f"Erro ao preencher CEP: {e}")
+        # Fallback para método anterior
+        await preencher_campo_ctrl_a(page, '//*[@id="MainContent_txtCEP"]', cep)
 
 
 @handle_exceptions_async

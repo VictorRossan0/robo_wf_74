@@ -2,6 +2,7 @@ import logging
 import asyncio
 import traceback
 from Config.config import atualizar_observacao
+from Config.excel_reader import atualizar_observacao_excel
 from Config.timeouts import *
 from Execucao.services.dados_cliente import dados_cliente
 from Execucao.services.espera_gif import espera_elemento_selecionavel, espera_gif_carregamento
@@ -16,26 +17,32 @@ from Execucao.utils.preenchimento import (
 async def executar_ativacao_completa(
         page, aberturaNovoProjeto, id, cod_cir, ponta, solid, oe, 
         designacao, servico, tecnologia, velocidade, 
-        cm, pvt, telefone, novaobs, modalidade, razao, cliente, endereco, uf, cidade, agendamento_asta, proprietario_router, unidade_negocio, ots, priorizacao):
+        cm, pvt, telefone, novaobs, modalidade, razao, cliente, endereco, uf, cidade, agendamento_asta, proprietario_router, unidade_negocio, atividade_remota, pcl, ots, priorizacao):
 
-    logging.info('Início da lógica do preenchimento da ativação otimizada')
+    logging.info('Início da lógica do preenchimento da ativação - APENAS ATIVAÇÃO')
 
-    # Executa pré-ativação e ativação de forma otimizada (sem verificação duplicada)
-    success_condition, numero_projeto_final = await executar_ativacao_otimizada(
+    # =====================================
+    # CONFIGURAÇÃO: APENAS ATIVAÇÃO
+    # Pulando pré-ativação conforme solicitado
+    # =====================================
+    print(f"[CONFIG] Processando APENAS ATIVAÇÃO - pré-ativação DESABILITADA")
+    
+    # Executa APENAS ativação (sem pré-ativação)
+    success_condition, numero_projeto_final = await executar_apenas_ativacao(
         page, aberturaNovoProjeto, id, cod_cir, ponta, solid, oe, 
         designacao, servico, tecnologia, velocidade, 
-        cm, pvt, telefone, novaobs, modalidade, razao, cliente, endereco, uf, cidade, agendamento_asta, proprietario_router, unidade_negocio, ots, priorizacao)
+        cm, pvt, telefone, novaobs, modalidade, razao, cliente, endereco, uf, cidade, agendamento_asta, proprietario_router, unidade_negocio, atividade_remota, pcl, ots, priorizacao)
 
     if not success_condition:
-        logging.error("Falha na ativação completa. Cancelando o processo.")
+        logging.error("Falha na ativação. Cancelando o processo.")
         return False
 
-    # Atualiza a observação no banco de dados
-    novaobs_atualizada = f"Pré Ativação e Ativação completa finalizada"
-    atualizar_observacao(id, novaobs_atualizada)
+    # Atualiza a observação no Excel
+    novaobs_atualizada = f"Processo finalizado"
+    atualizar_observacao_excel(id, novaobs_atualizada)
 
     # Mensagem de confirmação
-    logging.info(f"Pré Ativação e Ativação completa finalizada com sucesso. Projeto: {numero_projeto_final}")
+    logging.info(f"Processo finalizado com sucesso. Projeto: {numero_projeto_final}")
     logging.info('Processo de ativação concluído com sucesso.')
 
     return True
@@ -44,7 +51,7 @@ async def executar_ativacao_completa(
 async def executar_ativacao_otimizada(
         page, aberturaNovoProjeto, id, cod_cir, ponta, solid, oe, 
         designacao, servico, tecnologia, velocidade, 
-        cm, pvt, telefone, novaobs, modalidade, razao, cliente, endereco, uf, cidade, agendamento_asta, proprietario_router, unidade_negocio, ots, priorizacao):
+        cm, pvt, telefone, novaobs, modalidade, razao, cliente, endereco, uf, cidade, agendamento_asta, proprietario_router, unidade_negocio, atividade_remota, pcl, ots, priorizacao):
     """
     Versão otimizada que executa pré-ativação e ativação sem verificação duplicada de status.
     """
@@ -66,12 +73,53 @@ async def executar_ativacao_otimizada(
 
                 await asyncio.sleep(1)  # Reduzido de 2 para 1 segundo
 
-                # Acessa a pré-ativação
-                pre_ativacao_novo = await page.wait_for_selector(
+                # =====================================
+                # NAVEGAÇÃO HIERÁRQUICA CORRETA
+                # Hover em "Pré-Ativação" primeiro, depois clicar em "Ativação"
+                # =====================================
+                print("[CONFIG] Navegação hierárquica: Hover em Pré-Ativação → Clicar em Ativação")
+                
+                # PASSO 1: Hover em "Pré-Ativação" para expor o submenu
+                print("  [PASSO 1] Fazendo hover em 'Pré-Ativação' para expor submenu...")
+                pre_ativacao_hover = await page.wait_for_selector(
                     '//a[contains(text(), "Pré-Ativação")]', timeout=NAVIGATION_TIMEOUT)
-                await pre_ativacao_novo.hover()
-                await pre_ativacao_novo.click()
-                print("Mouse movido e clicado sobre o botão 'Pré-Ativação'.")
+                await pre_ativacao_hover.hover()
+                print("  [SUCESSO] Hover em 'Pré-Ativação' realizado")
+                
+                # Aguarda o submenu aparecer
+                await asyncio.sleep(2)
+                
+                # PASSO 2: Agora clica em "Ativação" que deve estar visível no submenu
+                print("  [PASSO 2] Procurando e clicando em 'Ativação' no submenu...")
+                
+                # XPaths específicos fornecidos pelo usuário para link da Ativação
+                xpaths_ativacao = [
+                    '//*[@id="BodyTop_mnEsteira:submenu:20"]/li/a/table/tbody/tr/td[2]/a',
+                    '/html/body/form/div[3]/div[4]/div/table/tbody/tr/td[1]/div[1]/ul/li/ul/li[2]/ul/li/a/table/tbody/tr/td[2]/a',
+                    '//a[contains(text(), "Ativação") and contains(@href, "default.aspx?ID=")]'
+                ]
+                
+                ativacao_novo = None
+                for i, xpath in enumerate(xpaths_ativacao, 1):
+                    try:
+                        print(f"    Tentativa {i}: {xpath}")
+                        ativacao_novo = await page.wait_for_selector(xpath, timeout=NAVIGATION_TIMEOUT)
+                        if ativacao_novo:
+                            print(f"    [SUCESSO] XPath {i} funcionou!")
+                            break
+                    except Exception as e:
+                        print(f"    [AVISO] XPath {i} falhou: {e}")
+                        continue
+                
+                if not ativacao_novo:
+                    # Fallback: busca genérica por "Ativação"
+                    print("    [FALLBACK] Tentando busca genérica por 'Ativação'...")
+                    ativacao_novo = await page.wait_for_selector(
+                        '//a[contains(text(), "Ativação")]', timeout=NAVIGATION_TIMEOUT)
+                
+                await ativacao_novo.hover()
+                await ativacao_novo.click()
+                print("  [SUCESSO] Clique em 'Ativação' realizado após hover em Pré-Ativação")
 
                 await asyncio.sleep(2)  # Reduzido de 3 para 2 segundos
                 await espera_gif_carregamento(page)
@@ -162,73 +210,60 @@ async def executar_ativacao_otimizada(
 
         status_lower = segura_lower(validacaoStatus)
 
-        # Verifica estados finalizados/cancelados
+        # === FLUXO DE STATUS MELHORADO ===
+        
+        # CASO 1: Status "Finalizado/Cancelado" - pular para próxima consulta
         if 'finalizado' in status_lower:
-            novaobs = "Ativação finalizada. Consulta atualizada."
-            atualizar_observacao(id, novaobs)
-            logging.info(novaobs)
-            return success_condition, numero_projeto
+            novaobs = "Ativação já finalizada. Prosseguindo para próximo caso."
+            atualizar_observacao_excel(id, novaobs)
+            logging.info(f"[SUCESSO] {novaobs}")
+            print(f"[SUCESSO] Ativação já está FINALIZADA")
+            return False, numero_projeto  # RETORNA FALSE para pular para próximo caso
 
         if 'cancelado' in status_lower:
-            novaobs = "Ativação cancelada. Consulta atualizada."
-            atualizar_observacao(id, novaobs)
-            logging.info(novaobs)
-            return success_condition, numero_projeto
+            novaobs = "Ativação cancelada. Prosseguindo para próximo caso."
+            atualizar_observacao_excel(id, novaobs)
+            logging.info(f"[AVISO] {novaobs}")
+            print(f"[AVISO] Ativação está CANCELADA")
+            return False, numero_projeto  # RETORNA FALSE para pular para próximo caso
 
-        # Se não está aberto ou agendado, replica a ficha UMA ÚNICA VEZ
-        if not ('aberto' in status_lower or 'agendamento' in status_lower):
-            print("Replicando ficha devido ao status diferente de 'aberto' ou 'agendamento'.")
-            await replicar_ficha_otimizada(page)
+        # CASO 2: Status "Aberto" ou "Em Agendamento" - prosseguir com preenchimento
+        if 'aberto' in status_lower or 'agendamento' in status_lower:
+            if 'aberto' in status_lower:
+                print(f"[CONFIG] Status 'Aberto' - prosseguir com preenchimento → transformar em 'Em Agendamento'")
+            else:
+                print(f"[CONFIG] Status 'Em Agendamento' - preencher apenas uma vez e salvar")
+            # Continua para execução dos preenchimentos
+        else:
+            # CASO 3: QUALQUER OUTRO STATUS - replicar projeto obrigatoriamente
+            print(f"[CONFIG] Status '{validacaoStatus}' NÃO é 'Aberto' nem 'Em Agendamento'")
+            print(f"[CONFIG] Status identificado: '{validacaoStatus}' - REPLICANDO PROJETO...")
             
-            # Após replicar, executa recursivamente para o novo item
-            return await executar_ativacao_otimizada(
-                page, aberturaNovoProjeto, id, cod_cir, ponta, solid, oe,
-                designacao, servico, tecnologia, velocidade, cm, pvt, telefone,
-                novaobs, modalidade, razao, cliente, endereco, uf, cidade,
-                agendamento_asta, proprietario_router, unidade_negocio, ots, priorizacao)
-
-        # Executa preenchimentos de pré-ativação
-        print('Status válido, executando preenchimentos de pré-ativação...')
-        await executar_preenchimentos_pre_ativacao(page, cod_cir, ponta, solid, oe, designacao, servico, tecnologia, velocidade, cm, razao, cliente, endereco, uf, cidade, agendamento_asta, proprietario_router, unidade_negocio, ots, priorizacao, modalidade)
-
-        # Salva e avança para ativação
-        await clicar_salvar_avancar(page)
-        await espera_gif_carregamento(page)
-        await asyncio.sleep(3)  # Reduzido de 5 para 3 segundos
-        await proximo_status(page)
-        await asyncio.sleep(2)  # Aumentado para garantir estabilidade
-
-        # AGUARDA O STATUS MUDAR PARA "EM AGENDAMENTO" ANTES DE NAVEGAR
-        print('=== AGUARDANDO STATUS "EM AGENDAMENTO" ===')
-        status_agendamento = await aguardar_status_em_agendamento(page)
-        
-        if not status_agendamento:
-            logging.warning("Status não mudou para 'Em Agendamento'. Tentando navegar mesmo assim...")
-        
-        # Navega para a ativação após status correto
-        print('=== NAVEGANDO PARA A ATIVAÇÃO (MÉTODO CORRETO) ===')
-        navegacao_sucesso = await navegar_para_ativacao_corrigido(page)
-        
-        if not navegacao_sucesso:
-            print("AVISO: Falha na navegação corrigida. Tentando método fallback...")
-            await asyncio.sleep(3)
-            navegacao_sucesso = await navegar_para_ativacao_direto(page)
-            
-            if not navegacao_sucesso:
-                print("AVISO: Falha no método direto. Tentando método simplificado...")
-                await asyncio.sleep(3)
-                navegacao_sucesso = await navegar_para_ativacao_simplificado(page)
+            try:
+                await replicar_ficha_otimizada(page)
+                print(f"[SUCESSO] Projeto replicado para status: '{validacaoStatus}'")
                 
-                if not navegacao_sucesso:
-                    logging.warning("Todas as tentativas de navegação para ativação falharam.")
-                    novaobs_final = f"Ativação parcial finalizada: {numero_projeto} - Pré-Ativação - {numero_projeto_ativacao} - Falha na navegação para Ativação"
-                    atualizar_observacao(id, novaobs_final)
-                    logging.info(novaobs_final)
-                    return success_condition, numero_projeto
+                # Após replicar, executa recursivamente para o novo item
+                return await executar_apenas_ativacao(
+                    page, aberturaNovoProjeto, id, cod_cir, ponta, solid, oe,
+                    designacao, servico, tecnologia, velocidade, cm, pvt, telefone,
+                    novaobs, modalidade, razao, cliente, endereco, uf, cidade,
+                    agendamento_asta, proprietario_router, unidade_negocio, atividade_remota, pcl, ots, priorizacao)
+            except Exception as e:
+                print(f"[ERRO] Falha na replicação para status '{validacaoStatus}': {e}")
+                logging.error(f"Erro na replicação para status '{validacaoStatus}': {e}")
+                return False, numero_projeto
 
-        # Executa preenchimentos de ativação (sem verificação duplicada de status)
-        print('Executando preenchimentos finais de ativação...')
-        resultado_ativacao, numero_projeto_ativacao = await executar_preenchimentos_ativacao(page, cod_cir, ponta, solid, oe, designacao, servico, tecnologia, velocidade, cm, agendamento_asta, priorizacao, modalidade)
+        # =====================================
+        # EXECUTAR APENAS ATIVAÇÃO (SEM PRÉ-ATIVAÇÃO)
+        # REMOVIDO: Toda lógica de pré-ativação
+        # =====================================
+        print("=== EXECUTANDO PREENCHIMENTOS DIRETO NA ATIVAÇÃO (SEM PRÉ-ATIVAÇÃO) ===")
+
+        # EXECUTAR PREENCHIMENTOS DA ATIVAÇÃO DIRETAMENTE
+        resultado_ativacao, numero_projeto_ativacao = await executar_preenchimentos_ativacao(
+            page, cod_cir, ponta, solid, oe, designacao, servico, tecnologia, 
+            velocidade, cm, agendamento_asta, priorizacao, modalidade)
         
         # Verifica se a ativação foi bem-sucedida
         if not resultado_ativacao:
@@ -279,8 +314,37 @@ async def executar_ativacao_otimizada(
                 print(f"[RELATORIO] Erro na captura, usando número da pré-ativação: {numero_projeto_final}")
             logging.warning(f"Erro ao capturar número do projeto final: {e}")
 
-        novaobs_final = f"Pré Ativação e Ativação completa finalizada: {numero_projeto_final} - Pré-Ativação - {numero_projeto_ativacao} - Ativação"
-        atualizar_observacao(id, novaobs_final)
+        novaobs_final = f"Processo finalizado: {numero_projeto_final} - Pré-Ativação - {numero_projeto_ativacao} - Ativação"
+        atualizar_observacao_excel(id, novaobs_final)
+        
+        # SALVAR PROJETO E STATUS NO EXCEL
+        try:
+            print("[EXCEL] Salvando projeto e status final...")
+            from Config.excel_reader import atualizar_projeto_status_excel
+            
+            # Salvar projeto
+            await asyncio.get_event_loop().run_in_executor(
+                None, atualizar_projeto_status_excel, id, numero_projeto_final
+            )
+            print(f"[EXCEL] Projeto {numero_projeto_final} salvo para ID {id}")
+            
+            # Capturar e salvar status final
+            try:
+                status_element_final = await page.wait_for_selector('//*[@id="MainContent_pnlCampos"]/span[2]', timeout=10000)
+                if status_element_final:
+                    status_final = await status_element_final.text_content()
+                    await asyncio.get_event_loop().run_in_executor(
+                        None, atualizar_projeto_status_excel, id, "", status_final
+                    )
+                    print(f"[EXCEL] Status '{status_final}' salvo para ID {id}")
+                else:
+                    print("[AVISO] Não foi possível capturar o status final")
+            except Exception as e:
+                print(f"[AVISO] Erro ao capturar/salvar status: {e}")
+                
+        except Exception as e:
+            print(f"[AVISO] Erro ao salvar projeto/status no Excel: {e}")
+        
         logging.info(novaobs_final)
 
         return success_condition, numero_projeto_final
@@ -290,32 +354,367 @@ async def executar_ativacao_otimizada(
         return False, None
 
 
-async def replicar_ficha_otimizada(page):
-    """Versão otimizada da replicação de ficha com timeouts reduzidos"""
+async def executar_apenas_ativacao(
+        page, aberturaNovoProjeto, id, cod_cir, ponta, solid, oe, 
+        designacao, servico, tecnologia, velocidade, 
+        cm, pvt, telefone, novaobs, modalidade, razao, cliente, endereco, uf, cidade, agendamento_asta, proprietario_router, unidade_negocio, atividade_remota, pcl, ots, priorizacao):
+    """
+    Executa APENAS a ativação, pulando completamente a pré-ativação.
+    """
+    success_condition = True
+    numero_projeto_ativacao = "N/A"
+
     try:
-        # Clica no botão de replicar
-        botao_replicar = await page.wait_for_selector(
-            '//*[@id="MainContent_imgReplicar"]', timeout=15000)  # Reduzido de 20 para 15 segundos
+        # =====================================
+        # CONFIGURAÇÃO: PULAR PRÉ-ATIVAÇÃO
+        # Ir DIRETO para ativação
+        # =====================================
+        
+        if aberturaNovoProjeto == True:
+            print('Buscando o botão Executar Mux para novos projetos...')
+            botao_executar_mux_novo = await page.wait_for_selector(
+                '//a[contains(text(), "Executar Mux e Ativar Serviço")]', timeout=NAVIGATION_TIMEOUT)
+            await asyncio.sleep(5)
+            
+            if botao_executar_mux_novo:
+                print("Botão 'Executar Mux' novo encontrado.")
+                await botao_executar_mux_novo.hover()
+                print("Mouse movido sobre o botão 'Executar Mux e Ativar Serviço'.")
+
+                await asyncio.sleep(1)
+
+                # =====================================
+                # NAVEGAÇÃO HIERÁRQUICA CORRETA
+                # Hover em "Pré-Ativação" primeiro, depois clicar em "Ativação"
+                # =====================================
+                print("[CONFIG] Navegação hierárquica: Hover em Pré-Ativação → Clicar em Ativação")
+                
+                # PASSO 1: Hover em "Pré-Ativação" para expor o submenu
+                print("  [PASSO 1] Fazendo hover em 'Pré-Ativação' para expor submenu...")
+                pre_ativacao_hover = await page.wait_for_selector(
+                    '//a[contains(text(), "Pré-Ativação")]', timeout=NAVIGATION_TIMEOUT)
+                await pre_ativacao_hover.hover()
+                print("  [SUCESSO] Hover em 'Pré-Ativação' realizado")
+                
+                # Aguarda o submenu aparecer
+                await asyncio.sleep(2)
+                
+                # PASSO 2: Agora clica em "Ativação" que deve estar visível no submenu
+                print("  [PASSO 2] Procurando e clicando em 'Ativação' no submenu...")
+                
+                # XPaths específicos fornecidos pelo usuário para link da Ativação
+                xpaths_ativacao = [
+                    '//*[@id="BodyTop_mnEsteira:submenu:20"]/li/a/table/tbody/tr/td[2]/a',
+                    '/html/body/form/div[3]/div[4]/div/table/tbody/tr/td[1]/div[1]/ul/li/ul/li[2]/ul/li/a/table/tbody/tr/td[2]/a',
+                    '//a[contains(text(), "Ativação") and contains(@href, "default.aspx?ID=")]'
+                ]
+                
+                ativacao_novo = None
+                for i, xpath in enumerate(xpaths_ativacao, 1):
+                    try:
+                        print(f"    Tentativa {i}: {xpath}")
+                        ativacao_novo = await page.wait_for_selector(xpath, timeout=NAVIGATION_TIMEOUT)
+                        if ativacao_novo:
+                            print(f"    [SUCESSO] XPath {i} funcionou!")
+                            break
+                    except Exception as e:
+                        print(f"    [AVISO] XPath {i} falhou: {e}")
+                        continue
+                
+                if not ativacao_novo:
+                    # Fallback: busca genérica por "Ativação"
+                    print("    [FALLBACK] Tentando busca genérica por 'Ativação'...")
+                    ativacao_novo = await page.wait_for_selector(
+                        '//a[contains(text(), "Ativação")]', timeout=NAVIGATION_TIMEOUT)
+                
+                await ativacao_novo.hover()
+                await ativacao_novo.click()
+                print("  [SUCESSO] Clique em 'Ativação' realizado após hover em Pré-Ativação")
+
+                await asyncio.sleep(2)
+                await espera_gif_carregamento(page)
+
+                # Clica no botão "Iniciar" se disponível
+                try:
+                    print('[BUSCAR] Procurando botão "Iniciar" para ativação...')
+                    iniciarItem = await espera_elemento_selecionavel(
+                        page, '//*[@id="MainContent_btnStart"]')
+                    if iniciarItem:
+                        await iniciarItem.click()
+                        print('[SUCESSO] Botão "Iniciar" clicado com sucesso na ativação.')
+                        await asyncio.sleep(3)
+                        await espera_gif_carregamento(page)
+                        print("[CARREGANDO] Aguardando carregamento após clicar em 'Iniciar' na ativação...")
+                    else:
+                        print('[AVISO] Botão "Iniciar" não encontrado na ativação')
+                except Exception as e:
+                    print(f'[ERRO] Erro ao clicar no item "Iniciar" na ativação: {e}')
+                    logging.warning(f'Erro ao clicar no botão Iniciar na ativação: {e}')
+        else:
+            print('Projeto antigo, navegando diretamente para ativação...')
+            print("[CARREGANDO] Aguardando carregamento da página para projeto antigo...")
+
+        # Aguardar carregamento da página
+        await espera_gif_carregamento(page)
+        print("[BUSCAR] Aguardando carregamento da página de ativação...")
+
+        # Capturar informações da ativação
+        await asyncio.sleep(2)
+        
+        # EXECUTAR PREENCHIMENTOS DIRETO NA ATIVAÇÃO
+        print("=== EXECUTANDO PREENCHIMENTOS DIRETO NA ATIVAÇÃO ===")
+        resultado_ativacao, numero_projeto_ativacao = await executar_preenchimentos_ativacao(
+            page, cod_cir, ponta, solid, oe, designacao, servico, tecnologia, 
+            velocidade, cm, agendamento_asta, priorizacao, modalidade)
+
+        if not resultado_ativacao:
+            print("[ERRO] Falha nos preenchimentos da ativação")
+            return False, numero_projeto_ativacao
+
+        # VERIFICAÇÃO ADICIONAL: Se a ativação já estava finalizada, não tentar salvar/avançar
+        try:
+            # Verifica o status atual da ativação
+            status_element = await page.wait_for_selector('//*[@id="MainContent_pnlCampos"]/span[2]', timeout=5000)
+            if status_element:
+                status_atual = await status_element.text_content()
+                status_lower = status_atual.lower() if status_atual else ""
+                
+                if 'finalizado' in status_lower:
+                    print("[SUCESSO] Ativação já está FINALIZADA - pulando salvamento e avanço de status")
+                    novaobs_final = f"Ativação já finalizada: {numero_projeto_ativacao}"
+                    print(f"[SUCESSO] {novaobs_final}")
+                    return True, numero_projeto_ativacao  # Retorna sucesso sem tentar salvar
+                    
+        except Exception as e:
+            print(f"[AVISO] Não foi possível verificar status final: {e}")
+
+        print("[SUCESSO] Preenchimentos da ativação concluídos com sucesso")
+
+        # Salvar ativação (REMOVIDO: proximo_status() duplicado - já é feito em executar_preenchimentos_ativacao)
+        print("=== SALVANDO DADOS DA ATIVAÇÃO ===")
+        await clicar_salvar_avancar(page)
+        await espera_gif_carregamento(page)
+
+        # OTIMIZAÇÃO: proximo_status() já foi executado em executar_preenchimentos_ativacao()
+        # await proximo_status(page)  # REMOVIDO para evitar duplicação
+
+        # Capturar número final do projeto
+        try:
+            print("[BUSCAR] Capturando número do projeto final após ativação...")
+            dados_element = await page.wait_for_selector(
+                '//*[@id="MainContent_pnlCampos"]//span[position()=1]', timeout=10000)
+            numero_projeto_final = await dados_element.text_content() if dados_element else numero_projeto_ativacao
+            print(f"[SUCESSO] Número do projeto final capturado: {numero_projeto_final}")
+            
+            # SALVAR PROJETO NO EXCEL
+            try:
+                from Config.excel_reader import atualizar_projeto_status_excel
+                await asyncio.get_event_loop().run_in_executor(
+                    None, atualizar_projeto_status_excel, id, numero_projeto_final
+                )
+                print(f"[EXCEL] Projeto {numero_projeto_final} salvo para ID {id}")
+            except Exception as e:
+                print(f"[AVISO] Erro ao salvar projeto no Excel: {e}")
+                
+        except:
+            numero_projeto_final = numero_projeto_ativacao
+            print(f"[RELATORIO] Usando número da ativação: {numero_projeto_final}")
+            
+            # TENTAR SALVAR PROJETO MESMO COM FALLBACK
+            try:
+                from Config.excel_reader import atualizar_projeto_status_excel
+                await asyncio.get_event_loop().run_in_executor(
+                    None, atualizar_projeto_status_excel, id, numero_projeto_final
+                )
+                print(f"[EXCEL] Projeto {numero_projeto_final} (fallback) salvo para ID {id}")
+            except Exception as e:
+                print(f"[AVISO] Erro ao salvar projeto (fallback) no Excel: {e}")
+
+        # CAPTURAR E SALVAR STATUS FINAL
+        try:
+            print("[STATUS] Capturando status final da ativação...")
+            status_element_final = await page.wait_for_selector('//*[@id="MainContent_pnlCampos"]/span[2]', timeout=10000)
+            if status_element_final:
+                status_final = await status_element_final.text_content()
+                print(f"[STATUS] Status final capturado: {status_final}")
+                
+                # SALVAR STATUS NO EXCEL
+                try:
+                    from Config.excel_reader import atualizar_projeto_status_excel
+                    await asyncio.get_event_loop().run_in_executor(
+                        None, atualizar_projeto_status_excel, id, "", status_final
+                    )
+                    print(f"[EXCEL] Status '{status_final}' salvo para ID {id}")
+                except Exception as e:
+                    print(f"[AVISO] Erro ao salvar status no Excel: {e}")
+            else:
+                print("[AVISO] Não foi possível capturar o status final")
+        except Exception as e:
+            print(f"[AVISO] Erro ao capturar status final: {e}")
+
+        # Mensagem de sucesso
+        novaobs_final = f"Processo finalizado: {numero_projeto_final} - Ativação"
+        print(f"[SUCESSO] {novaobs_final}")
+        
+        return success_condition, numero_projeto_final
+
+    except Exception as e:
+        logging.error(f"Erro na execução apenas ativação: {e}")
+        print(f"[ERRO] Erro na execução apenas ativação: {e}")
+        return False, None
+
+
+async def replicar_ficha_otimizada(page):
+    """Versão SUPER ROBUSTA da replicação de ficha com múltiplas estratégias"""
+    try:
+        print("[REPLICAÇÃO] Iniciando processo de replicação...")
+        
+        # MÚLTIPLAS ESTRATÉGIAS PARA BOTÃO REPLICAR
+        print("[REPLICAÇÃO] Procurando botão de replicar...")
+        botao_replicar = None
+        seletores_replicar = [
+            '//*[@id="MainContent_imgReplicar"]',  # Seletor original
+            '//img[@id="MainContent_imgReplicar"]',  # XPath mais específico
+            '#MainContent_imgReplicar',  # CSS
+            '//img[contains(@src, "replicar") or contains(@alt, "replicar")]',  # Por atributos
+            '//img[contains(@onclick, "replicar")]',  # Por evento
+            '//*[contains(@class, "replicar")]',  # Por classe
+            '//input[@type="image" and contains(@src, "replicar")]'  # Input tipo imagem
+        ]
+        
+        for i, seletor in enumerate(seletores_replicar, 1):
+            try:
+                print(f"  [REPLICAÇÃO] Tentativa {i}: {seletor}")
+                botao_replicar = await page.wait_for_selector(seletor, timeout=10000)
+                if botao_replicar:
+                    print(f"  [SUCESSO] Botão replicar encontrado com seletor {i}")
+                    break
+            except Exception as e:
+                print(f"  [AVISO] Seletor {i} falhou: {e}")
+                continue
+        
+        if not botao_replicar:
+            raise Exception("Botão de replicar não encontrado com nenhum seletor")
+            
         await botao_replicar.click()
-        print("Botão de replicar clicado.")
+        print("[SUCESSO] Botão de replicar clicado.")
+        await asyncio.sleep(2)
 
-        # Replicar atributos
-        botao_replicar_atributes = await page.wait_for_selector(
-            '//*[@id="MainContent_chkReplicarDados"]', timeout=15000)
-        await botao_replicar_atributes.click()
-        print("Botão de replicar atributos clicado.")
+        # MÚLTIPLAS ESTRATÉGIAS PARA REPLICAR ATRIBUTOS
+        print("[REPLICAÇÃO] Procurando checkbox de replicar atributos...")
+        botao_replicar_atributes = None
+        seletores_atributos = [
+            '//*[@id="MainContent_chkReplicarDados"]',  # Original
+            '#MainContent_chkReplicarDados',  # CSS
+            '//input[@type="checkbox" and contains(@id, "chkReplicarDados")]',  # XPath específico
+            '//input[@type="checkbox" and contains(@name, "ReplicarDados")]',  # Por name
+            '//input[contains(@onclick, "ReplicarDados")]'  # Por evento
+        ]
+        
+        for i, seletor in enumerate(seletores_atributos, 1):
+            try:
+                print(f"  [REPLICAÇÃO] Tentativa {i}: {seletor}")
+                botao_replicar_atributes = await page.wait_for_selector(seletor, timeout=10000)
+                if botao_replicar_atributes:
+                    print(f"  [SUCESSO] Checkbox atributos encontrado com seletor {i}")
+                    break
+            except Exception as e:
+                print(f"  [AVISO] Seletor {i} falhou: {e}")
+                continue
+        
+        if botao_replicar_atributes:
+            await botao_replicar_atributes.click()
+            print("[SUCESSO] Checkbox de replicar atributos clicado.")
+        else:
+            print("[AVISO] Checkbox de atributos não encontrado, continuando...")
+        
+        await asyncio.sleep(1)
 
-        # OK de replicar item
-        botao_ok_replicar_item = await page.wait_for_selector(
-            '//*[@id="MainContent_btnOKReplicarItem"]', state='visible', timeout=15000)
-        await botao_ok_replicar_item.click()
-        print("Botão 'OK' de Replicar Item clicado.")
+        # MÚLTIPLAS ESTRATÉGIAS PARA OK REPLICAR ITEM
+        print("[REPLICAÇÃO] Procurando botão OK de replicar item...")
+        botao_ok_replicar_item = None
+        seletores_ok_item = [
+            '//*[@id="MainContent_btnOKReplicarItem"]',  # Original
+            '#MainContent_btnOKReplicarItem',  # CSS
+            '//input[@type="button" and contains(@id, "btnOKReplicarItem")]',  # XPath específico
+            '//input[@type="submit" and contains(@value, "OK")]',  # Por value
+            '//button[contains(text(), "OK")]',  # Button com texto
+            '//*[contains(@onclick, "OKReplicarItem")]'  # Por evento
+        ]
+        
+        for i, seletor in enumerate(seletores_ok_item, 1):
+            try:
+                print(f"  [REPLICAÇÃO] Tentativa {i}: {seletor}")
+                botao_ok_replicar_item = await page.wait_for_selector(seletor, state='visible', timeout=10000)
+                if botao_ok_replicar_item:
+                    print(f"  [SUCESSO] OK replicar item encontrado com seletor {i}")
+                    break
+            except Exception as e:
+                print(f"  [AVISO] Seletor {i} falhou: {e}")
+                continue
+        
+        if botao_ok_replicar_item:
+            await botao_ok_replicar_item.click()
+            print("[SUCESSO] Botão 'OK' de Replicar Item clicado.")
+        else:
+            print("[AVISO] Botão OK replicar item não encontrado, continuando...")
+        
+        await asyncio.sleep(2)
 
-        # OK final
-        botao_ok = await page.wait_for_selector(
-            '//span[text()="OK"]/parent::button', state='visible', timeout=30000)  # Mantido timeout maior para OK final
-        await botao_ok.click()
-        print("Botão 'OK' clicado.")
+        # MÚLTIPLAS ESTRATÉGIAS PARA OK FINAL
+        print("[REPLICAÇÃO] Procurando botão OK final...")
+        botao_ok = None
+        seletores_ok_final = [
+            '//span[text()="OK"]/parent::button',  # Original
+            '//button[contains(text(), "OK")]',  # Button genérico
+            '//input[@type="button" and @value="OK"]',  # Input button
+            '//input[@type="submit" and @value="OK"]',  # Input submit
+            '//*[contains(@onclick, "OK") or contains(@onclick, "ok")]',  # Por evento
+            '//button[span[text()="OK"]]',  # Button com span interno
+            '//*[@id="OK" or @name="OK"]'  # Por ID ou name
+        ]
+        
+        for i, seletor in enumerate(seletores_ok_final, 1):
+            try:
+                print(f"  [REPLICAÇÃO] Tentativa {i}: {seletor}")
+                botao_ok = await page.wait_for_selector(seletor, state='visible', timeout=15000)
+                if botao_ok:
+                    print(f"  [SUCESSO] OK final encontrado com seletor {i}")
+                    break
+            except Exception as e:
+                print(f"  [AVISO] Seletor {i} falhou: {e}")
+                continue
+        
+        if not botao_ok:
+            # Última tentativa com JavaScript
+            print("[REPLICAÇÃO] Tentando JavaScript para encontrar botão OK...")
+            try:
+                botao_ok_js = await page.evaluate("""
+                    () => {
+                        const buttons = Array.from(document.querySelectorAll('button, input[type="button"], input[type="submit"]'));
+                        const okButton = buttons.find(btn => 
+                            btn.textContent && btn.textContent.toLowerCase().includes('ok') ||
+                            btn.value && btn.value.toLowerCase().includes('ok')
+                        );
+                        if (okButton) {
+                            okButton.click();
+                            return true;
+                        }
+                        return false;
+                    }
+                """)
+                if botao_ok_js:
+                    print("[SUCESSO] JavaScript encontrou e clicou no botão OK!")
+                else:
+                    raise Exception("JavaScript também não encontrou botão OK")
+            except Exception as e:
+                print(f"[ERRO] JavaScript falhou: {e}")
+                raise Exception("Nenhuma estratégia conseguiu encontrar o botão OK final")
+        else:
+            await botao_ok.click()
+            print("[SUCESSO] Botão 'OK' final clicado.")
+        
+        await asyncio.sleep(3)
 
         # Entra na ativação replicada
         print('Entrando na ativação replicada...')
@@ -325,12 +724,53 @@ async def replicar_ficha_otimizada(page):
 
         await asyncio.sleep(1)  # Reduzido de 2 para 1 segundo
 
-        # Acessa a pré-ativação replicada
-        pre_ativacao_novo = await page.wait_for_selector(
+        # =====================================
+        # NAVEGAÇÃO HIERÁRQUICA CORRETA NA REPLICAÇÃO
+        # Hover em "Pré-Ativação" primeiro, depois clicar em "Ativação"
+        # =====================================
+        print("[CONFIG] Replicação - Navegação hierárquica: Hover em Pré-Ativação → Clicar em Ativação")
+        
+        # PASSO 1: Hover em "Pré-Ativação" para expor o submenu
+        print("  [PASSO 1] Replicação - Fazendo hover em 'Pré-Ativação' para expor submenu...")
+        pre_ativacao_hover = await page.wait_for_selector(
             '//a[contains(text(), "Pré-Ativação")]', timeout=30000)
-        await pre_ativacao_novo.hover()
-        await pre_ativacao_novo.click()
-        print("Mouse movido e clicado sobre o botão 'Pré-Ativação' replicado.")
+        await pre_ativacao_hover.hover()
+        print("  [SUCESSO] Replicação - Hover em 'Pré-Ativação' realizado")
+        
+        # Aguarda o submenu aparecer
+        await asyncio.sleep(2)
+        
+        # PASSO 2: Agora clica em "Ativação" que deve estar visível no submenu
+        print("  [PASSO 2] Replicação - Procurando e clicando em 'Ativação' no submenu...")
+        
+        # XPaths específicos fornecidos pelo usuário para link da Ativação
+        xpaths_ativacao = [
+            '//*[@id="BodyTop_mnEsteira:submenu:20"]/li/a/table/tbody/tr/td[2]/a',
+            '/html/body/form/div[3]/div[4]/div/table/tbody/tr/td[1]/div[1]/ul/li/ul/li[2]/ul/li/a/table/tbody/tr/td[2]/a',
+            '//a[contains(text(), "Ativação") and contains(@href, "default.aspx?ID=")]'
+        ]
+        
+        ativacao_replicado = None
+        for i, xpath in enumerate(xpaths_ativacao, 1):
+            try:
+                print(f"    Replicação - Tentativa {i}: {xpath}")
+                ativacao_replicado = await page.wait_for_selector(xpath, timeout=30000)
+                if ativacao_replicado:
+                    print(f"    [SUCESSO] Replicação - XPath {i} funcionou!")
+                    break
+            except Exception as e:
+                print(f"    [AVISO] Replicação - XPath {i} falhou: {e}")
+                continue
+        
+        if not ativacao_replicado:
+            # Fallback: busca genérica por "Ativação"
+            print("    [FALLBACK] Replicação - Tentando busca genérica por 'Ativação'...")
+            ativacao_replicado = await page.wait_for_selector(
+                '//a[contains(text(), "Ativação")]', timeout=30000)
+        
+        await ativacao_replicado.hover()
+        await ativacao_replicado.click()
+        print("  [SUCESSO] Replicação - Clique em 'Ativação' realizado após hover em Pré-Ativação")
 
         await asyncio.sleep(2)  # Reduzido de 3 para 2 segundos
         await espera_gif_carregamento(page)
@@ -1543,21 +1983,60 @@ async def executar_preenchimentos_ativacao(page, cod_cir, ponta, solid, oe, desi
                     except Exception as e:
                         print(f"[AVISO] Erro ao tratar alertas pós-salvamento: {e}")
                     
-                    # AVANÇAR STATUS PARA "EM AGENDAMENTO" - IGUAL À PRÉ-ATIVAÇÃO
-                    print("=== AVANÇANDO STATUS DA ATIVAÇÃO ===")
+                    # VERIFICAÇÃO INTELIGENTE: Implementa fluxo de status otimizado
                     try:
-                        # Importar a função de próximo status
-                        from Execucao.utils.preenchimento import proximo_status
-                        
-                        print("[CARREGANDO] Mudando status da ativação para 'Em Agendamento'...")
-                        await proximo_status(page)
-                        
-                        # Aguardar um pouco após mudança de status
-                        await asyncio.sleep(2)
-                        print("[SUCESSO] Status da ativação avançado com sucesso!")
+                        # Verifica status atual antes de decidir ação
+                        status_element = await page.wait_for_selector('//*[@id="MainContent_pnlCampos"]/span[2]', timeout=5000)
+                        if status_element:
+                            status_atual = await status_element.text_content()
+                            status_lower = status_atual.lower() if status_atual else ""
+                            
+                            print(f"[CONFIG] Status atual detectado: '{status_atual}'")
+                            
+                            if 'agendamento' in status_lower:
+                                # CASO 2: Status já é "Em Agendamento" - preencher apenas uma vez e salvar
+                                print(f"[OTIMIZAÇÃO] Status já é 'Em Agendamento' - APENAS PREENCHER E SALVAR")
+                                print(f"[CONFIG] Não será necessário avançar status - apenas salvar dados")
+                                
+                            elif 'aberto' in status_lower:
+                                # CASO 1: Status "Aberto" - prosseguir com preenchimento → transformar em "Em Agendamento"
+                                print(f"[CONFIG] Status 'Aberto' detectado - prosseguir com preenchimento completo")
+                                print(f"[CONFIG] Status será avançado: 'Aberto' → 'Em Agendamento'")
+                                
+                                # AVANÇAR STATUS PARA "EM AGENDAMENTO" - APENAS PARA STATUS "ABERTO"
+                                print("=== AVANÇANDO STATUS DA ATIVAÇÃO ===")
+                                print(f"[CONFIG] Transformando status '{status_atual}' → 'Em Agendamento'...")
+                                
+                                # Importar a função de próximo status
+                                from Execucao.utils.preenchimento import proximo_status
+                                
+                                print("[CARREGANDO] Mudando status da ativação para 'Em Agendamento'...")
+                                await proximo_status(page)
+                                
+                                # Aguardar um pouco após mudança de status
+                                await asyncio.sleep(2)
+                                print("[SUCESSO] Status da ativação avançado com sucesso!")
+                                
+                            elif 'finalizado' in status_lower or 'cancelado' in status_lower:
+                                # CASO 3: Status "Finalizado/Cancelado" - já tratado em executar_preenchimentos_ativacao
+                                print(f"[CONFIG] Status '{status_atual}' - caso já tratado anteriormente")
+                                
+                            else:
+                                # CASO 4: Outros status - replicar projeto (já tratado na lógica principal)
+                                print(f"[CONFIG] Status '{status_atual}' - outros casos tratados na lógica principal")
+                                
+                        else:
+                            print("[AVISO] Não foi possível verificar status - aplicando comportamento padrão")
+                            # Comportamento padrão: tentar avançar status
+                            print("=== AVANÇANDO STATUS DA ATIVAÇÃO (PADRÃO) ===")
+                            from Execucao.utils.preenchimento import proximo_status
+                            print("[CARREGANDO] Mudando status da ativação para 'Em Agendamento'...")
+                            await proximo_status(page)
+                            await asyncio.sleep(2)
+                            print("[SUCESSO] Status da ativação avançado com sucesso!")
                         
                     except Exception as e:
-                        print(f"[AVISO] Erro ao avançar status da ativação: {e}")
+                        print(f"[AVISO] Erro ao verificar/avançar status da ativação: {e}")
                         logging.error(f"Erro ao avançar status da ativação: {e}")
                         # Não retorna erro aqui pois o salvamento foi feito com sucesso
                     

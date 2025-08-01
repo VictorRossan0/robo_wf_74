@@ -12,11 +12,18 @@ from dotenv import load_dotenv
 # Load environment variables from the .env file (if present)
 load_dotenv()
 
-# Configurações - Modo Headless Ativo para Teste
-HEADLESS = True   # ATIVADO: Modo headless para teste de performance
+# Configurações - Modo Headless Ativado para Execução em Background
+HEADLESS = False  # ATIVADO: Execução sem interface gráfica (funciona mesmo com tela bloqueada)
 WINDOW_WIDTH = 1920
 WINDOW_HEIGHT = 1080
-MAX_CASOS = 50    # LIMITADO: Máximo de 50 casos por execução
+# CONFIGURAÇÃO DE CASOS PARA TESTE:
+# 3 casos = ~1-2 minutos (teste rápido)
+# 50 casos = ~25 minutos (recomendado para teste)
+# 100 casos = ~50 minutos (produção pequena)
+# 200 casos = ~100 minutos (produção média)
+# 500 casos = ~250 minutos (produção grande)
+# Para processar todos os 4000+, execute múltiplas vezes ou aumente o limite
+MAX_CASOS = 50   # TESTE: Configurado para teste com acompanhamento visual
 
 async def executar_playwright():
     browser = None

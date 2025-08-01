@@ -25,7 +25,7 @@ def processar_velocidade(velocidade_planilha):
     ]
     lista_velocidade_giga = [
         '1000M', '2000M', '3000M', '4000M', '5000M', '6000M', '7000M',
-        '8000M', '9000M', '10000M'
+        '8000M', '9000M', '10000M', '15000M', '20000M'
     ]
 
     if velocidade_planilha is None:
