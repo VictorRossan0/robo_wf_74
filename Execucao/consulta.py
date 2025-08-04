@@ -288,7 +288,7 @@ async def processar_linha(page, linha):
 
         await espera_gif_carregamento(page)
         pesquisa_ok = await preencher_pesquisa(page, cod_cir)
-        if not pesquisa_ok:
+        if pesquisa_ok == False:
             logging.error(f"ID {id}: Erro durante a execução da pesquisa")
             novaobs = "Erro durante a execução da pesquisa"
             atualizar_observacao_excel(id, novaobs)
@@ -296,70 +296,19 @@ async def processar_linha(page, linha):
 
         try:
             consulta = ''
-            try:
-                # Verifica se existe a mensagem "Nenhum resultado encontrado" com seletores baseados na estrutura real
-                seletores_nenhum_resultado = [
-                    # Seletor baseado na estrutura exata fornecida
-                    '//*[@id="MainContent_grdResultadoPesquisa"]/tbody/tr/td[contains(text(), "Nenhum resultado encontrado")]',
-                    # Seletor mais específico com colspan
-                    '//*[@id="MainContent_grdResultadoPesquisa"]//td[@colspan="12"][contains(text(), "Nenhum resultado encontrado")]',
-                    # Seletor CSS equivalente
-                    '#MainContent_grdResultadoPesquisa tbody tr td',
-                    # Seletores alternativos
-                    '//*[@id="MainContent_grdResultadoPesquisa"]//td[contains(text(), "Nenhum resultado")]',
-                    '//td[contains(text(), "Nenhum resultado encontrado")]',
-                    '//*[contains(text(), "Nenhum resultado encontrado")]'
-                ]
-
-                imagem_nenhum_resultado = None
-                for seletor in seletores_nenhum_resultado:
-                    try:
-                        elementos = await page.query_selector_all(seletor)
-                        if elementos:
-                            # Verificar se algum elemento contém realmente o texto esperado
-                            for elemento in elementos:
-                                texto = await elemento.text_content()
-                                if texto and "nenhum resultado encontrado" in texto.lower(
-                                ):
-                                    imagem_nenhum_resultado = elementos
-                                    consulta = "nenhum resultado encontrado"
-                                    logging.info(
-                                        f"ID {id}: Mensagem 'Nenhum resultado encontrado' detectada com seletor: {seletor}, texto: '{texto.strip()}'"
-                                    )
-                                    break
-                        if imagem_nenhum_resultado:
-                            break
-                    except Exception as e:
-                        logging.debug(
-                            f"ID {id}: Seletor {seletor} falhou: {e}")
-                        continue
-
-                if not imagem_nenhum_resultado:
-                    logging.info(
-                        f"ID {id}: Nenhuma mensagem de 'resultado não encontrado' detectada - projeto pode existir"
-                    )
-                    # Vamos também verificar se há dados na tabela de resultados
-                    try:
-                        linhas_resultado = await page.query_selector_all(
-                            '//*[@id="MainContent_grdResultadoPesquisa"]/tbody/tr'
-                        )
-                        logging.info(
-                            f"ID {id}: Encontradas {len(linhas_resultado)} linhas na tabela de resultados"
-                        )
-                    except Exception as e:
-                        logging.debug(
-                            f"ID {id}: Erro ao verificar linhas da tabela: {e}"
-                        )
-
-            except Exception as e:
-                logging.exception(
-                    f"ID {id}: Erro ao verificar a existência do projeto: {e}")
-
             aberturaNovoProjeto = False
 
-            if 'nenhum' in consulta.lower():
+            # Usar o resultado da função preencher_pesquisa
+            if pesquisa_ok == "novo_projeto":
+                consulta = "nenhum resultado encontrado"
                 logging.info(f"ID {id}: Início novo projeto")
                 aberturaNovoProjeto = True
+            elif pesquisa_ok == "projeto_existe":
+                consulta = "projeto existe"
+                logging.info(f"ID {id}: Projeto já existe, prosseguindo com a execução.")
+                
+            # Se for um novo projeto, executar lógica de criação
+            if aberturaNovoProjeto:
                 await remover_overlay_js(page)
 
                 # =====================================
@@ -435,37 +384,42 @@ async def processar_linha(page, linha):
                     await tratar_alerta(page)
                     logging.info(f"ID {id}: Novo projeto salvo com sucesso")
                     await espera_gif_carregamento(page)
-                else:
-                    regional_element = await page.query_selector_all(
-                        '//*[@id="MainContent_grdResultadoPesquisa"]/tbody/tr[2]/td[1]'
-                    )
-                    if regional_element:
-                        await regional_element[0].click()
-                        await espera_gif_carregamento(page)
-                        logging.info(
-                            f"ID {id}: Elemento encontrado na tabela de regionais"
-                        )
-                    else:
-                        logging.error(
-                            f"ID {id}: Elemento não encontrado na tabela de regionais"
-                        )
-            else:
-                logging.info(
-                    f"ID {id}: Projeto já existe, prosseguindo com a execução."
-                )
-
-            # Verifica se existe linha de resultado para clicar
-            regional_element = await page.query_selector_all(
-                '//*[@id="MainContent_grdResultadoPesquisa"]/tbody/tr[2]/td[1]'
-            )
-            if regional_element:
-                await regional_element[0].click()
-                await espera_gif_carregamento(page)
-                logging.info(
-                    f"ID {id}: Elemento encontrado na tabela de regionais")
-            else:
-                logging.error(
-                    f"ID {id}: Elemento não encontrado na tabela de regionais")
+            
+            # Para projetos existentes ou após criação de novo projeto, 
+            # verificar se há elementos clicáveis na tabela de resultados
+            if not aberturaNovoProjeto:
+                # Buscar elementos clicáveis na tabela de resultados
+                seletores_tabela = [
+                    '//*[@id="MainContent_grdResultadoPesquisa"]/tbody/tr[position()>1]/td[1]',
+                    '//*[@id="MainContent_grdResultadoPesquisa"]/tbody/tr[2]/td[1]',
+                    '//*[@id="MainContent_grdResultadoPesquisa"]/tbody/tr/td[1]'
+                ]
+                
+                elemento_encontrado = False
+                for seletor in seletores_tabela:
+                    try:
+                        elementos = await page.query_selector_all(seletor)
+                        if elementos:
+                            for elemento in elementos:
+                                onclick_attr = await elemento.get_attribute('onclick')
+                                texto_elemento = await elemento.text_content()
+                                
+                                if onclick_attr and texto_elemento and texto_elemento.strip():
+                                    await elemento.click()
+                                    await espera_gif_carregamento(page)
+                                    logging.info(f"ID {id}: ✅ Elemento clicado na tabela - Projeto: {texto_elemento.strip()}")
+                                    elemento_encontrado = True
+                                    break
+                        
+                        if elemento_encontrado:
+                            break
+                            
+                    except Exception as e:
+                        logging.debug(f"ID {id}: Erro com seletor {seletor}: {e}")
+                        continue
+                
+                if not elemento_encontrado:
+                    logging.error(f"ID {id}: Nenhum elemento clicável encontrado na tabela de resultados")
 
             await remover_overlay_js(page)
 
@@ -554,9 +508,9 @@ async def fazer_consulta(page):
         logging.error("Arquivo Excel não encontrado ou estrutura inválida. Criando arquivo exemplo...")
         criar_arquivo_excel_exemplo()
         return
-    
-    # Lê dados do Excel (limitado a 50 casos como configurado no main.py)
-    dados = obter_dados_excel("cir_wf.xlsx", limite=50)
+
+    # Lê dados do Excel (limitado a 500 casos como configurado no main.py)
+    dados = obter_dados_excel("cir_wf.xlsx", limite=500)
     logging.info(f"{len(dados)} registros encontrados no Excel para processar.")
     print(f"[EXCEL] Processando {len(dados)} casos do arquivo cir_wf.xlsx")
     
