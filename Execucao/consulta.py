@@ -339,7 +339,7 @@ async def processar_linha(page, linha):
                     
                     # 2º Passo: Executar cadastro de cliente
                     from Execucao.novo_cliente import novo_cliente
-                    await novo_cliente(page, cliente, cnpj, endereco, contato, cidade, telefone)
+                    await novo_cliente(page, razao, cliente, cnpj, cc, endereco, cnl, contato)
                     logging.info(f"ID {id}: Cadastro de cliente concluído")
                 else:
                     logging.warning(f"ID {id}: Elemento 'Cliente' não encontrado")

@@ -1,22 +1,22 @@
-# Configurações de Timeout - Otimizadas para HEADLESS MODE
+# Configurações de Timeout - Otimizadas para PRODUÇÃO HEADLESS MODE
 
-# Timeouts padrão (em milissegundos) - AUMENTADOS para headless
-DEFAULT_TIMEOUT = 45000        # 45 segundos (headless precisa de mais tempo)
-NAVIGATION_TIMEOUT = 90000     # 90 segundos (navegação headless é mais lenta)
-ELEMENT_TIMEOUT = 60000        # 60 segundos (elementos demoram mais para aparecer)
-LOADING_TIMEOUT = 120000       # 120 segundos (carregamento completo)
-NETWORK_TIMEOUT = 150000       # 150 segundos para rede (headless pode ser mais lento)
+# Timeouts padrão (em milissegundos) - AUMENTADOS para estabilidade em produção
+DEFAULT_TIMEOUT = 60000        # 60 segundos (produção headless precisa de mais tempo)
+NAVIGATION_TIMEOUT = 120000    # 120 segundos (navegação headless é mais lenta)
+ELEMENT_TIMEOUT = 90000        # 90 segundos (elementos demoram mais para aparecer)
+LOADING_TIMEOUT = 180000       # 180 segundos (carregamento completo)
+NETWORK_TIMEOUT = 210000       # 210 segundos para rede (máxima estabilidade)
 
-# Timeouts específicos para elementos críticos - OTIMIZADOS
-CAPTCHA_TIMEOUT = 45000        # 45 segundos para CAPTCHA (headless precisa de mais tempo)
-LOGIN_TIMEOUT = 60000          # 60 segundos para login
-SAVE_TIMEOUT = 90000           # 90 segundos para salvar (operações críticas)
-DIALOG_TIMEOUT = 20000         # 20 segundos para diálogos
+# Timeouts específicos para elementos críticos - PRODUÇÃO OPTIMIZED
+CAPTCHA_TIMEOUT = 60000        # 60 segundos para CAPTCHA (produção precisa de mais tempo)
+LOGIN_TIMEOUT = 90000          # 90 segundos para login
+SAVE_TIMEOUT = 120000          # 120 segundos para salvar (operações críticas)
+DIALOG_TIMEOUT = 30000         # 30 segundos para diálogos
 
-# Timeouts para consultas e navegação - HEADLESS OPTIMIZED
-CONSULTATION_TIMEOUT = 90000   # 90 segundos para consultas
-JQUERY_TIMEOUT = 60000         # 60 segundos para jQuery carregar
-MENU_TIMEOUT = 45000           # 45 segundos para menus
+# Timeouts para consultas e navegação - PRODUÇÃO HEADLESS OPTIMIZED  
+CONSULTATION_TIMEOUT = 120000  # 120 segundos para consultas
+JQUERY_TIMEOUT = 90000         # 90 segundos para jQuery carregar
+MENU_TIMEOUT = 60000           # 60 segundos para menus
 
 # Delays entre ações (em segundos) - AUMENTADOS para headless
 SHORT_DELAY = 3                # 3 segundos (mais tempo para estabilizar)
