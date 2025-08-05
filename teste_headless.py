@@ -120,8 +120,8 @@ def main():
         return
     
     if MAX_CASOS > 10:
-        print(f"⚠️  AVISO: MAX_CASOS={MAX_CASOS} pode ser muito para teste")
-        print("✅ Recomenda-se MAX_CASOS=5 para teste headless")
+        print(f"⚠️  AVISO: MAX_CASOS={MAX_CASOS} pode ser muito para teste rápido")
+        print("✅ Para testes rápidos, considere MAX_CASOS=5 temporariamente")
     
     # Exibir informações do teste
     print_header()

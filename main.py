@@ -21,7 +21,7 @@ WINDOW_HEIGHT = 1080
 # 5 casos = ~3-4 minutos (teste headless recomendado)
 # 10 casos = ~5-8 minutos (teste mais abrangente)
 # 50 casos = ~25 minutos (produção)
-MAX_CASOS = 5   # TESTE HEADLESS: Configurado para teste pequeno com acompanhamento via logs
+MAX_CASOS = 500   # PRODUÇÃO: Processamento de alta capacidade com 500 casos por execução
 
 async def executar_playwright():
     browser = None

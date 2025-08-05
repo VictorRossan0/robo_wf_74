@@ -50,7 +50,7 @@ def conectar_bd():
         logging.error(f"Erro ao conectar ao banco de dados: {err}")
         return None, None
 
-def obter_dados(obs_filtros=None, limite=10):
+def obter_dados(obs_filtros=None, limite=500):
     """
     Obtém os dados da tabela relatorios74 do banco de dados, com filtragem específica e limite de registros.
 
@@ -58,7 +58,7 @@ def obter_dados(obs_filtros=None, limite=10):
     - obs_filtros (list): Lista de valores para filtrar o campo 'obs'. 
                           Exemplo: ['Faltando dado', 'Alerta não previsto'].
                           Se None, utiliza os valores padrão.
-    - limite (int): Número máximo de registros a serem retornados. Default é 10.
+    - limite (int): Número máximo de registros a serem retornados. Default é 500.
 
     Retorna:
     - Uma lista de registros encontrados ou uma lista vazia em caso de erro.

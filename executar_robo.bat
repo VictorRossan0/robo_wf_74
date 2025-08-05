@@ -1,9 +1,10 @@
 @echo off
+chcp 65001
 echo [INICIANDO] Robô WF 74 - Execução Automática
 echo ==========================================
 
 :: Define o diretório do projeto
-set PROJECT_DIR=C:\Users\victo\robo_wf_74
+set PROJECT_DIR=C:\Users\Hitss\robo_wf_74
 
 :: Navega para o diretório do projeto
 cd /d "%PROJECT_DIR%"
@@ -48,5 +49,9 @@ if %EXIT_CODE% equ 0 (
 call deactivate
 
 echo [FINALIZADO] Ambiente virtual desativado
+echo [INFO] Execução completa - Código de saída: %EXIT_CODE%
+
+:: Finaliza o script automaticamente
+exit /b %EXIT_CODE%
 echo Pressione qualquer tecla para fechar...
 pause > nul
