@@ -4,7 +4,6 @@ import asyncio
 import pandas as pd
 from datetime import datetime
 from Execucao.executar_ativacao import executar_ativacao_completa
-# from Execucao.novo_cliente import novo_cliente  # DESABILITADO - não usar cadastro de cliente
 from Execucao.services.tratar_alerta import tratar_alerta
 from Execucao.services.espera_gif import espera_elemento_selecionavel, espera_gif_carregamento, remover_overlay_js
 from Execucao.utils.cir import separar_cir_ponta
@@ -12,14 +11,13 @@ from Execucao.utils.pesquisa import preencher_pesquisa
 from Execucao.utils.regional import selecionar_regional
 from Execucao.utils.velocidade import processar_velocidade
 from Config.config import atualizar_observacao, obter_dados
-from Config.excel_reader import obter_dados_excel, atualizar_observacao_excel, atualizar_tempo_execucao_excel, validar_estrutura_excel
 from Config.timeouts import *  # Importa todas as configurações de timeout
 from data.regionais.regionais import obter_regional
 
 
 async def processar_linha(page, linha):
     """
-    Processa uma linha de dados do Excel, realizando as validações e execuções necessárias.
+    Processa uma linha de dados do BANCO DE DADOS MySQL, realizando as validações e execuções necessárias.
     Inclui medição de tempo de execução para cada caso.
     """
     import time
@@ -53,15 +51,29 @@ async def processar_linha(page, linha):
     contato = linha["contato"]
     endereco = linha["endereco"]
     created_at = linha["created_at"]  # Já é um datetime.datetime
-    # Novos campos do Excel
+    # Novos campos do banco de dados
     atividade_remota = linha.get("atividade_remota", "Presencial")
     pcl = linha.get("pcl", "Não")
     pvt = ''
-    telefone = ''
+    telefone = contato if contato else ''  # Usa contato como telefone
     novaobs = ''
+    
+    # Extrai cidade do endereço (formato: "endereço, Cidade: NOME_CIDADE, UF: XX")
+    cidade = ''
+    try:
+        if endereco and "Cidade:" in endereco:
+            import re
+            match = re.search(r'Cidade:\s*([^,]+)', endereco)
+            if match:
+                cidade = match.group(1).strip()
+        if not cidade:
+            cidade = 'Não informado'
+    except Exception as e:
+        logging.warning(f"ID {id}: Erro ao extrair cidade do endereço: {e}")
+        cidade = 'Não informado'
 
     # Log dos novos campos para debug
-    logging.info(f"ID {id}: Atividade Remota: {atividade_remota}, PCL: {pcl}")
+    logging.info(f"ID {id}: Atividade Remota: {atividade_remota}, PCL: {pcl}, Telefone: {telefone}, Cidade: {cidade}")
 
     # Verificação opcional de tempo (somente se created_at existir e não for NaN)
     try:
@@ -80,7 +92,7 @@ async def processar_linha(page, linha):
                     f"ID {id}: A diferença é maior do que 2 dias. Atualizando observações..."
                 )
                 novaobs = "WF já antigo prosseguir para o próximo"
-                atualizar_observacao_excel(id, novaobs)
+                atualizar_observacao(id, novaobs)
                 return
     except Exception as e:
         logging.info(f"ID {id}: Ignorando verificação de tempo - {e}")
@@ -108,7 +120,7 @@ async def processar_linha(page, linha):
         logging.warning(f"ID {id}: Está faltando algum dado essencial")
         if not obs:
             novaobs = "Faltando dado"
-            atualizar_observacao_excel(id, novaobs)
+            atualizar_observacao(id, novaobs)
         return
 
     # Verificar e corrigir tecnologia para "banda larga"
@@ -119,7 +131,7 @@ async def processar_linha(page, linha):
     if servico not in ['INTERNET', 'VIPLINE'] and not any(x in servico.lower(
     ) for x in ['banda larga', 'sdwan terceiro', 'infosat-prime', 'ipsat']):
         novaobs = "Não necessita de WF - Não é Internet, Banda Larga, Sdwan, ou Vipline"
-        atualizar_observacao_excel(id, novaobs)
+        atualizar_observacao(id, novaobs)
         return
 
     if servico == "SDWAN TERCEIRO":
@@ -128,7 +140,7 @@ async def processar_linha(page, linha):
     if cliente == "CREFISA" and servico == "SDWAN TERCEIRO":
         try:
             novaobs = "Não necessita de WF - Feito um único WF"
-            atualizar_observacao_excel(id, novaobs)
+            atualizar_observacao(id, novaobs)
             return
         except Exception:
             logging.exception(
@@ -277,13 +289,13 @@ async def processar_linha(page, linha):
                 logging.error(
                     f"ID {id}: Regional não foi determinada corretamente.")
                 novaobs = "Regional não determinada"
-                atualizar_observacao_excel(id, novaobs)
+                atualizar_observacao(id, novaobs)
                 return
         else:
             logging.error(
                 f"ID {id}: Elemento de seleção de regional não encontrado.")
             novaobs = "Elemento de seleção de regional não encontrado"
-            atualizar_observacao_excel(id, novaobs)
+            atualizar_observacao(id, novaobs)
             return
 
         await espera_gif_carregamento(page)
@@ -291,7 +303,7 @@ async def processar_linha(page, linha):
         if pesquisa_ok == False:
             logging.error(f"ID {id}: Erro durante a execução da pesquisa")
             novaobs = "Erro durante a execução da pesquisa"
-            atualizar_observacao_excel(id, novaobs)
+            atualizar_observacao(id, novaobs)
             return
 
         try:
@@ -312,16 +324,27 @@ async def processar_linha(page, linha):
                 await remover_overlay_js(page)
 
                 # =====================================
-                # CONFIGURAÇÃO: IGNORAR CADASTRO DE CLIENTE
-                # Pulando toda a parte de "Novo Cliente" conforme solicitado
+                # CONFIGURAÇÃO: CADASTRO DE CLIENTE ATIVADO
+                # Processando cadastro de cliente + novo projeto
                 # =====================================
-                print(f"[INFO] ID {id}: Pulando cadastro de cliente - indo direto para Novo Projeto")
-                logging.info(f"ID {id}: Cadastro de cliente DESABILITADO - processando apenas Novo Projeto")
+                print(f"[INFO] ID {id}: Cadastro de cliente ATIVADO - processando cliente + novo projeto")
+                logging.info(f"ID {id}: Cadastro de cliente ATIVADO - executando fluxo completo")
 
-                # 1º Passo: REMOVIDO - Não vai mais clicar em Cliente nem cadastrar
-                # 2º Passo: REMOVIDO - Não vai mais chamar novo_cliente()
+                # 1º Passo: Clicar em Cliente para acessar cadastro
+                cliente_element = await page.query_selector('//a[contains(text(), "Cliente")]')
+                if cliente_element:
+                    await cliente_element.click()
+                    logging.info(f"ID {id}: Click em 'Cliente'")
+                    await espera_gif_carregamento(page)
+                    
+                    # 2º Passo: Executar cadastro de cliente
+                    from Execucao.novo_cliente import novo_cliente
+                    await novo_cliente(page, cliente, cnpj, endereco, contato, cidade, telefone)
+                    logging.info(f"ID {id}: Cadastro de cliente concluído")
+                else:
+                    logging.warning(f"ID {id}: Elemento 'Cliente' não encontrado")
                 
-                # DIRETO PARA NOVO PROJETO:
+                # 3º Passo: Acessar Novo Projeto
                 novo_projeto_botao = await page.query_selector(
                     '//a[contains(text(), "Novo Projeto")]')
 
@@ -457,7 +480,7 @@ async def processar_linha(page, linha):
             logging.warning(f"ID {id}: Erro detectado: {e}")
             await tratar_alerta(page)
             novaobs = "Alerta inesperado detectado"
-            atualizar_observacao_excel(id, novaobs)
+            atualizar_observacao(id, novaobs)
             return
 
         end_time = asyncio.get_event_loop().time()
@@ -468,12 +491,12 @@ async def processar_linha(page, linha):
     except Exception as e:
         logging.warning(f"ID {id}: Alerta inesperado detectado: {e}")
         novaobs = 'Alerta não previsto'
-        atualizar_observacao_excel(id, novaobs)
+        atualizar_observacao(id, novaobs)
         await tratar_alerta(page)
     except Exception:
         logging.exception(f"ID {id}: Erro durante a execução da consulta")
         novaobs = 'Alerta não previsto'
-        atualizar_observacao_excel(id, novaobs)
+        atualizar_observacao(id, novaobs)
     
     finally:
         # =====================================
@@ -485,86 +508,48 @@ async def processar_linha(page, linha):
         print(f"[TEMPO] ID {id}: ✅ Processamento concluído em {tempo_execucao:.2f}s")
         logging.info(f"[TEMPO] ID {id}: Tempo total de execução: {tempo_execucao:.2f} segundos")
         
-        # Salva o tempo de execução no Excel
+        # Salva o tempo de execução no banco de dados
         try:
-            atualizar_tempo_execucao_excel(id, tempo_execucao)
-            logging.info(f"[TEMPO] ID {id}: Tempo de execução salvo no Excel com sucesso")
+            # Aqui você pode implementar uma função para salvar tempo no banco se necessário
+            # atualizar_tempo_execucao_banco(id, tempo_execucao)
+            logging.info(f"[TEMPO] ID {id}: Tempo total de execução: {tempo_execucao:.2f} segundos")
         except Exception as e:
-            logging.error(f"[TEMPO] ID {id}: Erro ao salvar tempo de execução no Excel: {e}")
+            logging.error(f"[TEMPO] ID {id}: Erro ao salvar tempo de execução: {e}")
 
 
 async def fazer_consulta(page):
     """
-    Executa a consulta e processamento dos dados do Excel, interagindo com o sistema via Playwright.
+    Executa a consulta e processamento dos dados do BANCO DE DADOS MySQL, interagindo com o sistema via Playwright.
 
     Parâmetros:
     - page: Page do Playwright já autenticado e pronto para uso.
 
     Retorno:
-    - None. Processa os dados do Excel sem salvar no banco de dados.
+    - None. Processa os dados do banco de dados MySQL.
     """
-    # Verifica se o arquivo Excel existe e tem estrutura correta
-    if not validar_estrutura_excel("cir_wf.xlsx"):
-        logging.error("Arquivo Excel não encontrado ou estrutura inválida. Criando arquivo exemplo...")
-        criar_arquivo_excel_exemplo()
-        return
-
-    # Lê dados do Excel (limitado a 500 casos como configurado no main.py)
-    dados = obter_dados_excel("cir_wf.xlsx", limite=500)
-    logging.info(f"{len(dados)} registros encontrados no Excel para processar.")
-    print(f"[EXCEL] Processando {len(dados)} casos do arquivo cir_wf.xlsx")
+    # Busca dados do banco de dados MySQL
+    from main import MAX_CASOS
+    dados = obter_dados(limite=MAX_CASOS)
+    logging.info(f"{len(dados)} registros encontrados no banco para processar.")
+    print(f"[BANCO] Processando {len(dados)} casos do banco de dados MySQL")
     
     if not dados:
-        logging.warning("Nenhum dado encontrado no arquivo Excel")
+        logging.warning("Nenhum dado encontrado no banco de dados")
+        print("[AVISO] Nenhum registro pendente encontrado no banco de dados")
         return
     
-    # Processa cada linha do Excel
+    # Processa cada linha do banco de dados
     for linha in dados:
         try:
             await processar_linha(page, linha)
         except Exception as e:
             logging.exception(f"Erro ao processar linha ID {linha.get('id')}: {e}")
-            # Em vez de salvar no banco, apenas loga o erro
-            atualizar_observacao_excel(linha.get('id'), "Alerta não previsto")
+            # Salva erro no banco de dados
+            atualizar_observacao(linha.get('id'), "Alerta não previsto")
             continue
 
     await asyncio.sleep(3)
-    logging.info("Consulta do Excel concluída")
+    logging.info("Consulta do banco de dados concluída")
 
-
-def criar_arquivo_excel_exemplo():
-    """
-    Cria um arquivo Excel de exemplo com a estrutura correta.
-    """
-    import pandas as pd
-    
-    dados_exemplo = [
-        {
-            'id': 1,
-            'cir': '2390598',
-            'regional': 'CENTRO OESTE',
-            'cm': 'BSA',
-            'tecnologia': 'ACESSO TERCEIROS',
-            'servico': 'INTERNET',
-            'atividade_remota': 'Presencial',
-            'designacao': 'BSA/IP/30337',
-            'pcl': 'Não',
-            'obs': '',
-            'solid': '1234567',
-            'velocidade': '20000M',
-            'oe': '11015/2025',
-            'modalidade': 'BLD',
-            'razao': 'TELMEX DO BRASIL S/A',
-            'cliente': 'TELMEX BRASIL',
-            'cnpj': '00000000146056',
-            'cc': '000000161450100',
-            'cnl': 'BSA',
-            'contato': '11 959756594',
-            'endereco': 'GRANJA DO TORTO, Número: 0, Bairro: GRANJA DO TORTO, Cidade: BRASILIA, UF: DF'
-        }
-    ]
-    
-    df = pd.DataFrame(dados_exemplo)
-    df.to_excel('cir_wf_exemplo.xlsx', index=False)
-    logging.info("Arquivo de exemplo criado: cir_wf_exemplo.xlsx")
-    print("[INFO] Arquivo de exemplo criado: cir_wf_exemplo.xlsx")
+# Função removida: criar_arquivo_excel_exemplo
+# Sistema agora utiliza dados diretamente do banco de dados MySQL

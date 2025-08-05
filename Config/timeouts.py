@@ -1,33 +1,33 @@
-# Configurações de Timeout - Valores aumentados para maior estabilidade
+# Configurações de Timeout - Otimizadas para HEADLESS MODE
 
-# Timeouts padrão (em milissegundos)
-DEFAULT_TIMEOUT = 30000        # 30 segundos (antes: 15000)
-NAVIGATION_TIMEOUT = 60000     # 60 segundos (antes: 20000)
-ELEMENT_TIMEOUT = 45000        # 45 segundos (antes: 15000)
-LOADING_TIMEOUT = 90000        # 90 segundos (antes: 60000)
-NETWORK_TIMEOUT = 120000       # 120 segundos para carregamento da rede
+# Timeouts padrão (em milissegundos) - AUMENTADOS para headless
+DEFAULT_TIMEOUT = 45000        # 45 segundos (headless precisa de mais tempo)
+NAVIGATION_TIMEOUT = 90000     # 90 segundos (navegação headless é mais lenta)
+ELEMENT_TIMEOUT = 60000        # 60 segundos (elementos demoram mais para aparecer)
+LOADING_TIMEOUT = 120000       # 120 segundos (carregamento completo)
+NETWORK_TIMEOUT = 150000       # 150 segundos para rede (headless pode ser mais lento)
 
-# Timeouts específicos para elementos críticos
-CAPTCHA_TIMEOUT = 30000        # 30 segundos para CAPTCHA
-LOGIN_TIMEOUT = 45000          # 45 segundos para login
-SAVE_TIMEOUT = 60000           # 60 segundos para salvar
-DIALOG_TIMEOUT = 15000         # 15 segundos para diálogos
+# Timeouts específicos para elementos críticos - OTIMIZADOS
+CAPTCHA_TIMEOUT = 45000        # 45 segundos para CAPTCHA (headless precisa de mais tempo)
+LOGIN_TIMEOUT = 60000          # 60 segundos para login
+SAVE_TIMEOUT = 90000           # 90 segundos para salvar (operações críticas)
+DIALOG_TIMEOUT = 20000         # 20 segundos para diálogos
 
-# Timeouts para consultas e navegação
-CONSULTATION_TIMEOUT = 60000   # 60 segundos para consultas
-JQUERY_TIMEOUT = 45000         # 45 segundos para jQuery carregar
-MENU_TIMEOUT = 30000           # 30 segundos para menus
+# Timeouts para consultas e navegação - HEADLESS OPTIMIZED
+CONSULTATION_TIMEOUT = 90000   # 90 segundos para consultas
+JQUERY_TIMEOUT = 60000         # 60 segundos para jQuery carregar
+MENU_TIMEOUT = 45000           # 45 segundos para menus
 
-# Delays entre ações (em segundos)
-SHORT_DELAY = 2                # 2 segundos
-MEDIUM_DELAY = 5               # 5 segundos  
-LONG_DELAY = 10                # 10 segundos
+# Delays entre ações (em segundos) - AUMENTADOS para headless
+SHORT_DELAY = 3                # 3 segundos (mais tempo para estabilizar)
+MEDIUM_DELAY = 6               # 6 segundos (headless precisa de mais pausa)
+LONG_DELAY = 12                # 12 segundos (operações complexas)
 
-# Retry configurations
-MAX_RETRIES = 3                # Máximo de tentativas
-RETRY_DELAY = 5                # Delay entre tentativas (segundos)
+# Retry configurations - MELHORADOS
+MAX_RETRIES = 5                # Máximo de tentativas (mais para headless)
+RETRY_DELAY = 8                # Delay entre tentativas (segundos)
 
-# Timeouts específicos para verificações e ações
+# Timeouts específicos para verificações e ações - HEADLESS
 STATUS_CHECK_TIMEOUT = 20000   # 20s para verificar status de elementos específicos
 BUTTON_TIMEOUT = 15000         # 15s para botões de ação
 FORM_SUBMIT_TIMEOUT = 25000    # 25s para envio de formulários

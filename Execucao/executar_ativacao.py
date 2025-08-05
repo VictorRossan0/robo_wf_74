@@ -22,28 +22,28 @@ async def executar_ativacao_completa(
     logging.info('Início da lógica do preenchimento da ativação - APENAS ATIVAÇÃO')
 
     # =====================================
-    # CONFIGURAÇÃO: APENAS ATIVAÇÃO
-    # Pulando pré-ativação conforme solicitado
+    # CONFIGURAÇÃO: PRÉ-ATIVAÇÃO + ATIVAÇÃO COMPLETA
+    # Executando fluxo completo conforme solicitado
     # =====================================
-    print(f"[CONFIG] Processando APENAS ATIVAÇÃO - pré-ativação DESABILITADA")
+    print(f"[CONFIG] Processando PRÉ-ATIVAÇÃO + ATIVAÇÃO - fluxo completo ATIVADO")
     
-    # Executa APENAS ativação (sem pré-ativação)
-    success_condition, numero_projeto_final = await executar_apenas_ativacao(
+    # Executa PRÉ-ATIVAÇÃO + ATIVAÇÃO (fluxo completo)
+    success_condition, numero_projeto_final = await executar_ativacao_otimizada(
         page, aberturaNovoProjeto, id, cod_cir, ponta, solid, oe, 
         designacao, servico, tecnologia, velocidade, 
         cm, pvt, telefone, novaobs, modalidade, razao, cliente, endereco, uf, cidade, agendamento_asta, proprietario_router, unidade_negocio, atividade_remota, pcl, ots, priorizacao)
 
     if not success_condition:
-        logging.error("Falha na ativação. Cancelando o processo.")
+        logging.error("Falha na pré-ativação/ativação. Cancelando o processo.")
         return False
 
-    # Atualiza a observação no Excel
+    # Atualiza a observação no banco de dados
     novaobs_atualizada = f"Processo finalizado"
-    atualizar_observacao_excel(id, novaobs_atualizada)
+    atualizar_observacao(id, novaobs_atualizada)
 
     # Mensagem de confirmação
     logging.info(f"Processo finalizado com sucesso. Projeto: {numero_projeto_final}")
-    logging.info('Processo de ativação concluído com sucesso.')
+    logging.info('Processo de pré-ativação + ativação concluído com sucesso.')
 
     return True
 
@@ -212,22 +212,27 @@ async def executar_ativacao_otimizada(
 
         # === FLUXO DE STATUS MELHORADO ===
         
-        # CASO 1: Status "Finalizado/Cancelado" - pular para próxima consulta
+        # CASO 1: Status "Finalizado/Cancelado/Falha de Ativação" - pular para próxima consulta
         if 'finalizado' in status_lower:
             novaobs = "Ativação já finalizada. Prosseguindo para próximo caso."
-            atualizar_observacao_excel(id, novaobs)
+            atualizar_observacao(id, novaobs)
             logging.info(f"[SUCESSO] {novaobs}")
             print(f"[SUCESSO] Ativação já está FINALIZADA")
             return False, numero_projeto  # RETORNA FALSE para pular para próximo caso
-
+        
         if 'cancelado' in status_lower:
             novaobs = "Ativação cancelada. Prosseguindo para próximo caso."
-            atualizar_observacao_excel(id, novaobs)
+            atualizar_observacao(id, novaobs)
             logging.info(f"[AVISO] {novaobs}")
             print(f"[AVISO] Ativação está CANCELADA")
             return False, numero_projeto  # RETORNA FALSE para pular para próximo caso
-
-        # CASO 2: Status "Aberto" ou "Em Agendamento" - prosseguir com preenchimento
+        
+        if 'falha de ativação' in status_lower or 'falha' in status_lower:
+            novaobs = "Falha de ativação detectada. Prosseguindo para próximo caso."
+            atualizar_observacao(id, novaobs)
+            logging.info(f"[AVISO] {novaobs}")
+            print(f"[AVISO] Status 'Falha de Ativação' detectado")
+            return False, numero_projeto  # RETORNA FALSE para pular para próximo caso        # CASO 2: Status "Aberto" ou "Em Agendamento" - prosseguir com preenchimento
         if 'aberto' in status_lower or 'agendamento' in status_lower:
             if 'aberto' in status_lower:
                 print(f"[CONFIG] Status 'Aberto' - prosseguir com preenchimento → transformar em 'Em Agendamento'")
@@ -1856,7 +1861,7 @@ async def executar_preenchimentos_ativacao(page, cod_cir, ponta, solid, oe, desi
             numero_projeto_ativacao = "Projeto não identificado"
             status_ativacao = "Status não identificado"
         
-        # Verifica estados finalizados/cancelados na ATIVAÇÃO
+        # Verifica estados finalizados/cancelados/falha na ATIVAÇÃO
         try:
             status_lower = status_ativacao.lower() if isinstance(status_ativacao, str) else ""
             
@@ -1869,6 +1874,11 @@ async def executar_preenchimentos_ativacao(page, cod_cir, ponta, solid, oe, desi
             if 'cancelado' in status_lower:
                 print("[ERRO] Ativação está CANCELADA")
                 return False, numero_projeto_ativacao  # Retorna falha pois foi cancelada
+            
+            # Se a ativação estiver com falha
+            if 'falha de ativação' in status_lower or 'falha' in status_lower:
+                print("[ERRO] Ativação com FALHA DE ATIVAÇÃO")
+                return False, numero_projeto_ativacao  # Retorna falha pois teve falha de ativação
                 
             # Informações de controle para logs
             print(f"[NOTA] Continuando preenchimentos para projeto: {numero_projeto_ativacao}")
