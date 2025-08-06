@@ -134,3 +134,43 @@ def atualizar_observacao(id, novaobs):
     finally:
         cursor.close()
         conexao.close()
+
+
+def atualizar_tempo_execucao(id, tempo_execucao):
+    """
+    Atualiza o tempo de execução de um registro no banco de dados.
+
+    Parâmetros:
+    - id (int): ID do registro a ser atualizado.
+    - tempo_execucao (float): Tempo de execução em segundos.
+
+    Exemplo:
+        atualizar_tempo_execucao(123, 45.67)
+    """
+    if not id:
+        logging.error("ID inválido para atualização do tempo de execução.")
+        return
+
+    if tempo_execucao is None or tempo_execucao < 0:
+        logging.error("Tempo de execução inválido.")
+        return
+
+    conexao, cursor = conectar_bd()
+    if not conexao or not cursor:
+        logging.error("Erro: conexão inválida.")
+        return
+
+    try:
+        query = "UPDATE relatorios74 SET tempo_execucao = %s, data_atualizacao = NOW() WHERE id = %s"
+        valores = (tempo_execucao, id)
+        
+        cursor.execute(query, valores)
+        conexao.commit()
+        logging.info(f"Tempo de execução do ID {id} atualizado para: {tempo_execucao:.2f} segundos")
+    except mysql.connector.Error as erro:
+        logging.error(f"Erro ao atualizar tempo de execução: {erro}")
+    except Exception as erro:
+        logging.exception(f"Erro inesperado ao atualizar tempo de execução: {erro}")
+    finally:
+        cursor.close()
+        conexao.close()

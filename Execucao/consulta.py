@@ -10,7 +10,7 @@ from Execucao.utils.cir import separar_cir_ponta
 from Execucao.utils.pesquisa import preencher_pesquisa
 from Execucao.utils.regional import selecionar_regional
 from Execucao.utils.velocidade import processar_velocidade
-from Config.config import atualizar_observacao, obter_dados
+from Config.config import atualizar_observacao, atualizar_tempo_execucao, obter_dados
 from Config.timeouts import *  # Importa todas as configurações de timeout
 from data.regionais.regionais import obter_regional
 
@@ -510,11 +510,12 @@ async def processar_linha(page, linha):
         
         # Salva o tempo de execução no banco de dados
         try:
-            # Aqui você pode implementar uma função para salvar tempo no banco se necessário
-            # atualizar_tempo_execucao_banco(id, tempo_execucao)
-            logging.info(f"[TEMPO] ID {id}: Tempo total de execução: {tempo_execucao:.2f} segundos")
+            atualizar_tempo_execucao(id, tempo_execucao)
+            logging.info(f"[BANCO] ID {id}: Tempo de execução salvo no banco: {tempo_execucao:.2f} segundos")
+            print(f"[BANCO] ID {id}: 💾 Tempo salvo no MySQL: {tempo_execucao:.2f}s")
         except Exception as e:
-            logging.error(f"[TEMPO] ID {id}: Erro ao salvar tempo de execução: {e}")
+            logging.error(f"[ERRO] ID {id}: Erro ao salvar tempo de execução no banco: {e}")
+            print(f"[ERRO] ID {id}: ❌ Falha ao salvar tempo no MySQL: {e}")
 
 
 async def fazer_consulta(page):
