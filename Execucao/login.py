@@ -36,13 +36,11 @@ async def preencher_captcha_e_enviar(page, login, senha):
             logging.error("[ERRO] ERRO DE CAPTCHA DETECTADO! Finalizando execução...")
         
         try:
-            # Verifica se o diálogo ainda está ativo antes de aceitar
-            if not dialog.is_closed():  
-                await dialog.accept()
-                logging.info("Alerta aceito com sucesso")
-            else:
-                logging.warning("Alerta já foi fechado - ignorando")
+            # Tenta aceitar o diálogo
+            await dialog.accept()
+            logging.info("Alerta aceito com sucesso")
         except Exception as e:
+            # Se falhar, é porque já foi processado - ignora silenciosamente
             logging.warning(f"Erro ao aceitar alerta (já pode ter sido processado): {e}")
         
         return captcha_error_detected

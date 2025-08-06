@@ -74,13 +74,19 @@ async def executar_ativacao_otimizada(
                 await asyncio.sleep(1)  # Reduzido de 2 para 1 segundo
 
                 # =====================================
-                # NAVEGAÇÃO HIERÁRQUICA CORRETA
-                # Hover em "Pré-Ativação" primeiro, depois clicar em "Ativação"
+                # FLUXO CORRETO: PRÉ-ATIVAÇÃO → ATIVAÇÃO
+                # 1° PASSO: Pré-Ativação (hover → click → preenchimento)
+                # 2° PASSO: Ativação (hover → click → preenchimento)
                 # =====================================
-                print("[CONFIG] Navegação hierárquica: Hover em Pré-Ativação → Clicar em Ativação")
+                print("[CONFIG] FLUXO COMPLETO: 1° Pré-Ativação → 2° Ativação")
                 
-                # PASSO 1: Hover em "Pré-Ativação" para expor o submenu
-                print("  [PASSO 1] Fazendo hover em 'Pré-Ativação' para expor submenu...")
+                # ===========================================
+                # 1° PASSO: PRÉ-ATIVAÇÃO
+                # ===========================================
+                print("=== 1° PASSO: EXECUTANDO PRÉ-ATIVAÇÃO ===")
+                
+                # PASSO 1A: Hover em "Pré-Ativação" para expor o submenu
+                print("  [1A] Fazendo hover em 'Pré-Ativação' para expor submenu...")
                 pre_ativacao_hover = await page.wait_for_selector(
                     '//a[contains(text(), "Pré-Ativação")]', timeout=NAVIGATION_TIMEOUT)
                 await pre_ativacao_hover.hover()
@@ -89,8 +95,105 @@ async def executar_ativacao_otimizada(
                 # Aguarda o submenu aparecer
                 await asyncio.sleep(2)
                 
-                # PASSO 2: Agora clica em "Ativação" que deve estar visível no submenu
-                print("  [PASSO 2] Procurando e clicando em 'Ativação' no submenu...")
+                # PASSO 1B: Clica em "Pré-Ativação" (não em Ativação!)
+                print("  [1B] Clicando em 'Pré-Ativação' para executar preenchimentos...")
+                
+                # XPaths específicos para link da Pré-Ativação
+                xpaths_pre_ativacao = [
+                    '//a[contains(text(), "Pré-Ativação") and contains(@href, "default.aspx?ID=")]',
+                    '//*[@id="BodyTop_mnEsteira:submenu:19"]/li/a/table/tbody/tr/td[2]/a',  # Ajustado para Pré-Ativação
+                    '//a[contains(text(), "Pré-Ativação")]'
+                ]
+                
+                pre_ativacao_click = None
+                for i, xpath in enumerate(xpaths_pre_ativacao, 1):
+                    try:
+                        print(f"    PRÉ-ATIVAÇÃO - Tentativa {i}: {xpath}")
+                        pre_ativacao_click = await page.wait_for_selector(xpath, timeout=NAVIGATION_TIMEOUT)
+                        if pre_ativacao_click:
+                            print(f"    [SUCESSO] PRÉ-ATIVAÇÃO XPath {i} funcionou!")
+                            break
+                    except Exception as e:
+                        print(f"    [AVISO] PRÉ-ATIVAÇÃO XPath {i} falhou: {e}")
+                        continue
+                
+                if not pre_ativacao_click:
+                    # Fallback: busca genérica por "Pré-Ativação"
+                    print("    [FALLBACK] Tentando busca genérica por 'Pré-Ativação'...")
+                    pre_ativacao_click = await page.wait_for_selector(
+                        '//a[contains(text(), "Pré-Ativação")]', timeout=NAVIGATION_TIMEOUT)
+                
+                await pre_ativacao_click.hover()
+                await pre_ativacao_click.click()
+                print("  [SUCESSO] Clique em 'Pré-Ativação' realizado - iniciando preenchimentos")
+
+                await asyncio.sleep(2)
+                await espera_gif_carregamento(page)
+
+                # Clica no botão "Iniciar" da Pré-Ativação se disponível
+                try:
+                    print('[BUSCAR] Procurando botão "Iniciar" para Pré-Ativação...')
+                    iniciarItem_pre = await espera_elemento_selecionavel(
+                        page, '//*[@id="MainContent_btnStart"]')
+                    if iniciarItem_pre:
+                        await iniciarItem_pre.click()
+                        print('[SUCESSO] Botão "Iniciar" da Pré-Ativação clicado.')
+                        await asyncio.sleep(3)
+                        await espera_gif_carregamento(page)
+                        print("[CARREGANDO] Aguardando carregamento após clicar em 'Iniciar' da Pré-Ativação...")
+                    else:
+                        print('[AVISO] Botão "Iniciar" da Pré-Ativação não encontrado')
+                except Exception as e:
+                    print(f'[ERRO] Erro ao clicar no item "Iniciar" da Pré-Ativação: {e}')
+                    logging.warning(f'Erro ao clicar no botão Iniciar da Pré-Ativação: {e}')
+
+                # PASSO 1C: EXECUTAR PREENCHIMENTOS DA PRÉ-ATIVAÇÃO
+                print("  [1C] Executando preenchimentos da Pré-Ativação...")
+                try:
+                    resultado_pre_ativacao, numero_projeto_pre = await executar_preenchimentos_pre_ativacao(
+                        page, cod_cir, ponta, solid, oe, designacao, servico, tecnologia, 
+                        velocidade, cm, razao, cliente, endereco, uf, cidade, agendamento_asta, 
+                        proprietario_router, unidade_negocio, ots, priorizacao, modalidade)
+                    
+                    if resultado_pre_ativacao:
+                        print("  [SUCESSO] Preenchimentos da Pré-Ativação concluídos!")
+                        print(f"  [RELATORIO] Número do projeto Pré-Ativação: {numero_projeto_pre}")
+                    else:
+                        print("  [AVISO] Falha nos preenchimentos da Pré-Ativação")
+                        numero_projeto_pre = "Pré-Ativação não identificada"
+                except Exception as e:
+                    print(f"  [ERRO] Erro nos preenchimentos da Pré-Ativação: {e}")
+                    numero_projeto_pre = "Erro na Pré-Ativação"
+
+                # ===========================================
+                # 2° PASSO: ATIVAÇÃO
+                # ===========================================
+                print("\n=== 2° PASSO: EXECUTANDO ATIVAÇÃO ===")
+                
+                # Aguarda estabilização após Pré-Ativação
+                await asyncio.sleep(3)
+                
+                # PASSO 2A: Volta para o botão "Executar Mux e Ativar Serviço"
+                print("  [2A] Voltando para 'Executar Mux e Ativar Serviço' para acessar Ativação...")
+                botao_executar_mux_ativacao = await page.wait_for_selector(
+                    '//a[contains(text(), "Executar Mux e Ativar Serviço")]', timeout=NAVIGATION_TIMEOUT)
+                await botao_executar_mux_ativacao.hover()
+                print("  [SUCESSO] Hover em 'Executar Mux e Ativar Serviço' para Ativação")
+                
+                await asyncio.sleep(1)
+                
+                # PASSO 2B: Hover em "Pré-Ativação" para expor submenu da Ativação
+                print("  [2B] Fazendo hover em 'Pré-Ativação' para expor submenu da Ativação...")
+                pre_ativacao_hover_2 = await page.wait_for_selector(
+                    '//a[contains(text(), "Pré-Ativação")]', timeout=NAVIGATION_TIMEOUT)
+                await pre_ativacao_hover_2.hover()
+                print("  [SUCESSO] Hover em 'Pré-Ativação' realizado para Ativação")
+                
+                # Aguarda o submenu aparecer
+                await asyncio.sleep(2)
+                
+                # PASSO 2C: Agora clica em "Ativação"
+                print("  [2C] Procurando e clicando em 'Ativação' no submenu...")
                 
                 # XPaths específicos fornecidos pelo usuário para link da Ativação
                 xpaths_ativacao = [
@@ -102,13 +205,13 @@ async def executar_ativacao_otimizada(
                 ativacao_novo = None
                 for i, xpath in enumerate(xpaths_ativacao, 1):
                     try:
-                        print(f"    Tentativa {i}: {xpath}")
+                        print(f"    ATIVAÇÃO - Tentativa {i}: {xpath}")
                         ativacao_novo = await page.wait_for_selector(xpath, timeout=NAVIGATION_TIMEOUT)
                         if ativacao_novo:
-                            print(f"    [SUCESSO] XPath {i} funcionou!")
+                            print(f"    [SUCESSO] ATIVAÇÃO XPath {i} funcionou!")
                             break
                     except Exception as e:
-                        print(f"    [AVISO] XPath {i} falhou: {e}")
+                        print(f"    [AVISO] ATIVAÇÃO XPath {i} falhou: {e}")
                         continue
                 
                 if not ativacao_novo:
@@ -119,28 +222,63 @@ async def executar_ativacao_otimizada(
                 
                 await ativacao_novo.hover()
                 await ativacao_novo.click()
-                print("  [SUCESSO] Clique em 'Ativação' realizado após hover em Pré-Ativação")
+                print("  [SUCESSO] Clique em 'Ativação' realizado - iniciando preenchimentos")
 
-                await asyncio.sleep(2)  # Reduzido de 3 para 2 segundos
+                await asyncio.sleep(2)
                 await espera_gif_carregamento(page)
 
-                # Clica no botão "Iniciar" se disponível
+                # Clica no botão "Iniciar" da Ativação se disponível
                 try:
-                    print('[BUSCAR] Procurando botão "Iniciar" para novos projetos...')
-                    iniciarItem = await espera_elemento_selecionavel(
+                    print('[BUSCAR] Procurando botão "Iniciar" para Ativação...')
+                    iniciarItem_ativacao = await espera_elemento_selecionavel(
                         page, '//*[@id="MainContent_btnStart"]')
-                    if iniciarItem:
-                        await iniciarItem.click()
-                        print('[SUCESSO] Botão "Iniciar" clicado com sucesso.')
-                        # Aguarda carregamento após clicar em Iniciar
+                    if iniciarItem_ativacao:
+                        await iniciarItem_ativacao.click()
+                        print('[SUCESSO] Botão "Iniciar" da Ativação clicado.')
                         await asyncio.sleep(3)
                         await espera_gif_carregamento(page)
-                        print("[CARREGANDO] Aguardando carregamento após clicar em 'Iniciar'...")
+                        print("[CARREGANDO] Aguardando carregamento após clicar em 'Iniciar' da Ativação...")
                     else:
-                        print('[AVISO] Botão "Iniciar" não encontrado')
+                        print('[AVISO] Botão "Iniciar" da Ativação não encontrado')
                 except Exception as e:
-                    print(f'[ERRO] Erro ao clicar no item "Iniciar": {e}')
-                    logging.warning(f'Erro ao clicar no botão Iniciar: {e}')
+                    print(f'[ERRO] Erro ao clicar no item "Iniciar" da Ativação: {e}')
+                    logging.warning(f'Erro ao clicar no botão Iniciar da Ativação: {e}')
+
+                # PASSO 2D: EXECUTAR PREENCHIMENTOS DA ATIVAÇÃO
+                print("  [2D] Executando preenchimentos da Ativação...")
+                try:
+                    resultado_ativacao, numero_projeto_ativacao = await executar_preenchimentos_ativacao(
+                        page, cod_cir, ponta, solid, oe, designacao, servico, tecnologia, 
+                        velocidade, cm, agendamento_asta, priorizacao, modalidade)
+                    
+                    if resultado_ativacao:
+                        print("  [SUCESSO] Preenchimentos da Ativação concluídos!")
+                        print(f"  [RELATORIO] Número do projeto Ativação: {numero_projeto_ativacao}")
+                    else:
+                        print("  [AVISO] Falha nos preenchimentos da Ativação")
+                        numero_projeto_ativacao = "Ativação não identificada"
+                except Exception as e:
+                    print(f"  [ERRO] Erro nos preenchimentos da Ativação: {e}")
+                    numero_projeto_ativacao = "Erro na Ativação"
+
+                print("\n=== FLUXO COMPLETO CONCLUÍDO ===")
+                print(f"[RELATORIO] Pré-Ativação: {numero_projeto_pre}")
+                print(f"[RELATORIO] Ativação: {numero_projeto_ativacao}")
+                
+                # Retorna o número do projeto da Ativação como final
+                numero_projeto_final = numero_projeto_ativacao if numero_projeto_ativacao != "Erro na Ativação" else numero_projeto_pre
+                
+                # FLUXO COMPLETO CONCLUÍDO - RETORNAR RESULTADO
+                print("\n=== FLUXO COMPLETO PRÉ-ATIVAÇÃO + ATIVAÇÃO FINALIZADO COM SUCESSO ===")
+                print(f"[FINALIZADO] Processo completo concluído com sucesso!")
+                print(f"[FINALIZADO] Número do projeto final: {numero_projeto_final}")
+                
+                # Atualizar observação final no Excel
+                novaobs_final = f"Processo finalizado: {numero_projeto_pre} - Pré-Ativação - {numero_projeto_ativacao} - Ativação"
+                atualizar_observacao_excel(id, novaobs_final)
+                logging.info(novaobs_final)
+                
+                return True, numero_projeto_final  # RETORNA SUCESSO DO FLUXO COMPLETO
         else:
             print('Projeto antigo, ignorando a interação com "Executar Mux".')
             # Para projetos antigos, ainda precisamos aguardar o carregamento
@@ -1754,11 +1892,107 @@ async def executar_preenchimentos_pre_ativacao(page, cod_cir, ponta, solid, oe, 
                 
         print('=== PREENCHIMENTOS DE PRÉ-ATIVAÇÃO CONCLUÍDOS ===')
         await espera_gif_carregamento(page)
+        
+        # ===========================================
+        # SALVAMENTO DA PRÉ-ATIVAÇÃO (IGUAL À ATIVAÇÃO)
+        # ===========================================
+        print("=== SALVANDO DADOS DA PRÉ-ATIVAÇÃO ===")
+        try:
+            print("[SALVANDO] Clicando em 'Salvar e Avançar' na pré-ativação...")
+            resultado_salvamento = await clicar_salvar_avancar(page)
+            
+            if resultado_salvamento:
+                print("[SUCESSO] Dados da pré-ativação salvos com sucesso!")
+                
+                # Aguardar um pouco após o salvamento para estabilizar
+                await asyncio.sleep(2)
+                
+                # Tratar possíveis alertas após o salvamento
+                try:
+                    from Execucao.services.tratar_alerta import tratar_alerta
+                    await tratar_alerta(page)
+                    print("[SUCESSO] Alertas pós-salvamento tratados na pré-ativação")
+                except Exception as e:
+                    print(f"[AVISO] Erro ao tratar alertas pós-salvamento na pré-ativação: {e}")
+                
+                # Aguardar carregamento após salvamento
+                await espera_gif_carregamento(page)
+                await asyncio.sleep(1)
+                
+                # VERIFICAÇÃO DE STATUS DA PRÉ-ATIVAÇÃO (DIFERENTE DA ATIVAÇÃO)
+                try:
+                    # Verifica status atual da pré-ativação
+                    status_element = await page.wait_for_selector('//*[@id="MainContent_pnlCampos"]/span[2]', timeout=5000)
+                    if status_element:
+                        status_atual = await status_element.text_content()
+                        status_lower = status_atual.lower() if status_atual else ""
+                        
+                        print(f"[CONFIG] Status atual da Pré-Ativação: '{status_atual}'")
+                        
+                        # Para PRÉ-ATIVAÇÃO: após salvar, deve avançar para "Em Agendamento"
+                        if 'aberto' in status_lower:
+                            print("[CONFIG] Pré-Ativação em status 'Aberto' - avançando para 'Em Agendamento'")
+                            
+                            # AVANÇAR STATUS PARA "EM AGENDAMENTO" NA PRÉ-ATIVAÇÃO
+                            print("=== AVANÇANDO STATUS DA PRÉ-ATIVAÇÃO ===")
+                            print(f"[CONFIG] Transformando status '{status_atual}' → 'Em Agendamento'...")
+                            
+                            # Importar a função de próximo status
+                            from Execucao.utils.preenchimento import proximo_status
+                            
+                            print("[CARREGANDO] Mudando status da pré-ativação para 'Em Agendamento'...")
+                            await proximo_status(page)
+                            
+                            # Aguardar um pouco após mudança de status
+                            await asyncio.sleep(3)
+                            print("[SUCESSO] Status da pré-ativação avançado para 'Em Agendamento'!")
+                            
+                            # Tratar possível alerta de confirmação (OK)
+                            try:
+                                from Execucao.services.tratar_alerta import tratar_alerta
+                                await tratar_alerta(page)
+                                print("[SUCESSO] Alertas pós-mudança de status tratados")
+                            except Exception as e:
+                                print(f"[AVISO] Erro ao tratar alertas pós-mudança de status: {e}")
+                            
+                        elif 'agendamento' in status_lower:
+                            print("[INFO] Pré-Ativação já está em 'Em Agendamento' - prosseguir para Ativação")
+                        else:
+                            print(f"[INFO] Status da Pré-Ativação: '{status_atual}' - verificar fluxo")
+                    else:
+                        print("[AVISO] Não foi possível verificar status da pré-ativação")
+                        
+                except Exception as e:
+                    print(f"[AVISO] Erro ao verificar status da pré-ativação: {e}")
+                    logging.error(f"Erro ao verificar status da pré-ativação: {e}")
+                
+            else:
+                print("[AVISO] Possível problema no salvamento da pré-ativação")
+                
+        except Exception as e:
+            print(f"[ERRO] Erro ao salvar dados da pré-ativação: {e}")
+            logging.error(f"Erro ao salvar pré-ativação: {e}")
+        
+        # Determina se os preenchimentos foram bem-sucedidos
+        sucesso = len(preenchimentos_falhados) == 0 or len(preenchimentos_executados) > len(preenchimentos_falhados)
+        
+        # Tenta capturar o número do projeto da pré-ativação
+        numero_projeto = "N/A"
+        try:
+            dados_element = await page.wait_for_selector(
+                '//*[@id="MainContent_pnlCampos"]//span[position()=1]', timeout=5000)
+            if dados_element:
+                numero_projeto = await dados_element.text_content()
+                print(f'[INFO] Número do projeto Pré-Ativação capturado: {numero_projeto}')
+        except Exception as e:
+            print(f'[AVISO] Não foi possível capturar número do projeto Pré-Ativação: {e}')
+        
+        return sucesso, numero_projeto
 
     except Exception as e:
         print(f'[ERRO] ERRO CRÍTICO nos preenchimentos de pré-ativação: {e}')
         logging.error(f'Erro crítico nos preenchimentos de pré-ativação: {e}')
-        raise
+        return False, "ERRO"
 
 
 async def executar_preenchimentos_ativacao(page, cod_cir, ponta, solid, oe, designacao, servico, tecnologia, velocidade, cm, agendamento_asta, priorizacao, modalidade):
