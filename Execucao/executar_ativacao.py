@@ -14,6 +14,98 @@ from Execucao.utils.preenchimento import (
     preencher_cm, preencher_agendamento_asta, preencher_proprietario,
     preencher_unidade_negocio, clicar_salvar_avancar, proximo_status)
 
+def segura_lower(texto):
+    """Função utilitária para converter texto para lowercase de forma segura"""
+    return texto.lower() if texto else ""
+
+async def verificar_status_finalizados(page, id):
+    """
+    Verifica se o status está em um estado finalizado e retorna True se deve pular o caso.
+    Retorna (deve_pular, numero_projeto, status)
+    """
+    try:
+        # Buscar status do projeto
+        status_element = await page.wait_for_selector('//*[@id="MainContent_pnlCampos"]/span[2]', timeout=10000)
+        if not status_element:
+            return False, None, None
+            
+        validacaoStatus = await status_element.text_content()
+        status_lower = segura_lower(validacaoStatus)
+        
+        # Buscar número do projeto
+        dados_element = await page.wait_for_selector('//*[@id="MainContent_pnlCampos"]/span[1]', timeout=10000)
+        numero_projeto = await dados_element.text_content() if dados_element else "Não identificado"
+        
+        print(f"[STATUS] Verificando status: {validacaoStatus}")
+        print(f"[PROJETO] Número do projeto: {numero_projeto}")
+        
+        # Verificação de status finalizados
+        if 'finalizado' in status_lower:
+            novaobs = "Ativação já finalizada. Prosseguindo para próximo caso."
+            atualizar_observacao(id, novaobs)
+            logging.info(f"[SUCESSO] {novaobs}")
+            print(f"[SUCESSO] Ativação já está FINALIZADA")
+            return True, numero_projeto, validacaoStatus
+        
+        if 'cancelado' in status_lower:
+            novaobs = "Ativação cancelada. Prosseguindo para próximo caso."
+            atualizar_observacao(id, novaobs)
+            logging.info(f"[AVISO] {novaobs}")
+            print(f"[AVISO] Ativação está CANCELADA")
+            return True, numero_projeto, validacaoStatus
+        
+        if 'agendado' in status_lower:
+            novaobs = "Ativação agendada. Prosseguindo para próximo caso."
+            atualizar_observacao(id, novaobs)
+            logging.info(f"[AVISO] {novaobs}")
+            print(f"[AVISO] Ativação está AGENDADA")
+            return True, numero_projeto, validacaoStatus
+        
+        if 'falha na execução' in status_lower or 'falha' in status_lower:
+            novaobs = "Falha na execução detectada. Prosseguindo para próximo caso."
+            atualizar_observacao(id, novaobs)
+            logging.info(f"[AVISO] {novaobs}")
+            print(f"[AVISO] Ativação com FALHA")
+            return True, numero_projeto, validacaoStatus
+        
+        if 'em análise' in status_lower:
+            novaobs = "Em Análise na execução detectada. Prosseguindo para próximo caso."
+            atualizar_observacao(id, novaobs)
+            logging.info(f"[AVISO] {novaobs}")
+            print(f"[AVISO] Ativação EM ANÁLISE")
+            return True, numero_projeto, validacaoStatus
+        
+        if 'pronto pra execução' in status_lower:
+            novaobs = "Pronto para execução detectada. Prosseguindo para próximo caso."
+            atualizar_observacao(id, novaobs)
+            logging.info(f"[AVISO] {novaobs}")
+            print(f"[AVISO] Ativação PRONTO PRA EXECUÇÃO")
+            return True, numero_projeto, validacaoStatus
+        
+        if 'falha de ativação' in status_lower:
+            novaobs = "Falha de ativação detectada. Prosseguindo para próximo caso."
+            atualizar_observacao(id, novaobs)
+            logging.info(f"[AVISO] {novaobs}")
+            print(f"[AVISO] Status 'Falha de Ativação' detectado")
+            return True, numero_projeto, validacaoStatus
+        
+        # Status permitidos para continuar processamento
+        if 'aberto' in status_lower or 'agendamento' in status_lower:
+            if 'aberto' in status_lower:
+                print(f"[CONFIG] Status 'Aberto' - prosseguir com preenchimento → transformar em 'Em Agendamento'")
+            else:
+                print(f"[CONFIG] Status 'Em Agendamento' - preencher apenas uma vez e salvar")
+            return False, numero_projeto, validacaoStatus
+        
+        # Status desconhecido - continuar processamento mas com aviso
+        print(f"[AVISO] Status desconhecido: '{validacaoStatus}' - continuando processamento")
+        return False, numero_projeto, validacaoStatus
+        
+    except Exception as e:
+        print(f"[ERRO] Erro ao verificar status: {e}")
+        logging.error(f"Erro ao verificar status finalizados: {e}")
+        return False, None, None
+
 async def executar_ativacao_completa(
         page, aberturaNovoProjeto, id, cod_cir, ponta, solid, oe, 
         designacao, servico, tecnologia, velocidade, 
@@ -385,8 +477,29 @@ async def executar_ativacao_otimizada(
             print(f"[AVISO] Ativação está CANCELADA")
             return False, numero_projeto  # RETORNA FALSE para pular para próximo caso
         
+        if 'agendado' in status_lower:
+            novaobs = "Ativação agendada. Prosseguindo para próximo caso."
+            atualizar_observacao(id, novaobs)
+            logging.info(f"[AVISO] {novaobs}")
+            print(f"[AVISO] Ativação está AGENDADA")
+            return False, numero_projeto  # RETORNA FALSE para pular para próximo caso
+        
         if 'falha na execução' in status_lower or 'falha' in status_lower:
             novaobs = "Falha na execução detectada. Prosseguindo para próximo caso."
+            atualizar_observacao(id, novaobs)
+            logging.info(f"[AVISO] {novaobs}")
+            print(f"[AVISO] Ativação está CANCELADA")
+            return False, numero_projeto  # RETORNA FALSE para pular para próximo caso
+        
+        if 'em análise' in status_lower:
+            novaobs = "Em Análise na execução detectada. Prosseguindo para próximo caso."
+            atualizar_observacao(id, novaobs)
+            logging.info(f"[AVISO] {novaobs}")
+            print(f"[AVISO] Ativação está CANCELADA")
+            return False, numero_projeto  # RETORNA FALSE para pular para próximo caso
+        
+        if 'pronto pra execução' in status_lower:
+            novaobs = "Pronto para execução detectada. Prosseguindo para próximo caso."
             atualizar_observacao(id, novaobs)
             logging.info(f"[AVISO] {novaobs}")
             print(f"[AVISO] Ativação está CANCELADA")
@@ -398,6 +511,7 @@ async def executar_ativacao_otimizada(
             logging.info(f"[AVISO] {novaobs}")
             print(f"[AVISO] Status 'Falha de Ativação' detectado")
             return False, numero_projeto  # RETORNA FALSE para pular para próximo caso        # CASO 2: Status "Aberto" ou "Em Agendamento" - prosseguir com preenchimento
+        
         if 'aberto' in status_lower or 'agendamento' in status_lower:
             if 'aberto' in status_lower:
                 print(f"[CONFIG] Status 'Aberto' - prosseguir com preenchimento → transformar em 'Em Agendamento'")
@@ -536,6 +650,21 @@ async def executar_apenas_ativacao(
 
     try:
         # =====================================
+        # VERIFICAÇÃO INICIAL DE STATUS FINALIZADOS
+        # =====================================
+        print("[VERIFICACAO] Checando se ativação já está finalizada...")
+        
+        # Se não for novo projeto, verificar status primeiro
+        if not aberturaNovoProjeto:
+            try:
+                deve_pular, numero_projeto_status, status = await verificar_status_finalizados(page, id)
+                if deve_pular:
+                    print(f"[PULANDO] Status '{status}' detectado - pulando para próximo caso")
+                    return False, numero_projeto_status
+            except Exception as e:
+                print(f"[AVISO] Erro na verificação inicial de status: {e}")
+        
+        # =====================================
         # CONFIGURAÇÃO: PULAR PRÉ-ATIVAÇÃO
         # Ir DIRETO para ativação
         # =====================================
@@ -631,6 +760,18 @@ async def executar_apenas_ativacao(
         # Capturar informações da ativação
         await asyncio.sleep(2)
         
+        # =====================================
+        # VERIFICAÇÃO DE STATUS APÓS NAVEGAÇÃO
+        # =====================================
+        print("[VERIFICACAO] Checando status após navegação para ativação...")
+        try:
+            deve_pular, numero_projeto_status, status = await verificar_status_finalizados(page, id)
+            if deve_pular:
+                print(f"[PULANDO] Status '{status}' detectado após navegação - pulando para próximo caso")
+                return False, numero_projeto_status
+        except Exception as e:
+            print(f"[AVISO] Erro na verificação de status após navegação: {e}")
+        
         # EXECUTAR PREENCHIMENTOS DIRETO NA ATIVAÇÃO
         print("=== EXECUTANDO PREENCHIMENTOS DIRETO NA ATIVAÇÃO ===")
         resultado_ativacao, numero_projeto_ativacao = await executar_preenchimentos_ativacao(
@@ -641,22 +782,20 @@ async def executar_apenas_ativacao(
             print("[ERRO] Falha nos preenchimentos da ativação")
             return False, numero_projeto_ativacao
 
-        # VERIFICAÇÃO ADICIONAL: Se a ativação já estava finalizada, não tentar salvar/avançar
+        # =====================================
+        # VERIFICAÇÃO FINAL DE STATUS
+        # =====================================
+        print("[VERIFICACAO] Verificação final de status após preenchimentos...")
         try:
-            # Verifica o status atual da ativação
-            status_element = await page.wait_for_selector('//*[@id="MainContent_pnlCampos"]/span[2]', timeout=5000)
-            if status_element:
-                status_atual = await status_element.text_content()
-                status_lower = status_atual.lower() if status_atual else ""
-                
-                if 'finalizado' in status_lower:
-                    print("[SUCESSO] Ativação já está FINALIZADA - pulando salvamento e avanço de status")
-                    novaobs_final = f"Ativação já finalizada: {numero_projeto_ativacao}"
-                    print(f"[SUCESSO] {novaobs_final}")
-                    return True, numero_projeto_ativacao  # Retorna sucesso sem tentar salvar
-                    
+            deve_pular, numero_projeto_final, status_final = await verificar_status_finalizados(page, id)
+            if deve_pular and 'finalizado' in segura_lower(status_final):
+                print(f"[SUCESSO] Ativação finalizada com sucesso: {status_final}")
+                return True, numero_projeto_final  # Retorna sucesso para status finalizado
+            elif deve_pular:
+                print(f"[PULANDO] Status '{status_final}' detectado após preenchimentos - pulando para próximo caso")
+                return False, numero_projeto_final
         except Exception as e:
-            print(f"[AVISO] Não foi possível verificar status final: {e}")
+            print(f"[AVISO] Erro na verificação final de status: {e}")
 
         print("[SUCESSO] Preenchimentos da ativação concluídos com sucesso")
 
@@ -1775,68 +1914,22 @@ async def executar_preenchimentos_pre_ativacao(page, cod_cir, ponta, solid, oe, 
         
         # ==============================================
         # VERIFICAÇÃO DE STATUS DA PRÉ-ATIVAÇÃO
-        # Verifica se já está finalizada/cancelada antes de preencher
+        # Usar função padronizada para verificar status finalizados
         # ==============================================
+        print("[VERIFICACAO] Verificando status da Pré-Ativação com função padronizada...")
         try:
-            print("[VERIFICAÇÃO] Verificando status da Pré-Ativação antes de preencher...")
-            
-            # Aguarda um pouco para página estabilizar
-            await asyncio.sleep(2)
-            
-            # Múltiplas estratégias para encontrar o status
-            status_element = None
-            status_selectors = [
-                '//*[@id="MainContent_pnlCampos"]/span[2]',
-                '#MainContent_pnlCampos span:nth-child(2)',
-                '//span[contains(@id, "MainContent_pnlCampos")]//span[2]',
-                '//*[@id="MainContent_pnlCampos"]//span[position()=2]'
-            ]
-            
-            for selector in status_selectors:
-                try:
-                    status_element = await page.wait_for_selector(selector, timeout=10000)
-                    if status_element:
-                        break
-                except:
-                    continue
-            
-            if status_element:
-                status_pre_ativacao = await status_element.text_content()
-                status_lower = status_pre_ativacao.lower() if status_pre_ativacao else ""
-                print(f"[STATUS] Status da Pré-Ativação: '{status_pre_ativacao}'")
-                
-                # Captura número do projeto para retorno
-                numero_projeto = "Pré-Ativação não identificada"
-                try:
-                    dados_element = await page.wait_for_selector('//*[@id="MainContent_pnlCampos"]/span[1]', timeout=5000)
-                    if dados_element:
-                        numero_projeto = await dados_element.text_content()
-                except:
-                    pass
-                
-                # VERIFICAÇÕES DE STATUS PARA PRÉ-ATIVAÇÃO
-                if 'finalizado' in status_lower:
-                    print("[SUCESSO] Pré-Ativação já está FINALIZADA - pulando preenchimentos")
-                    return True, f"Pré-Ativação já finalizada: {numero_projeto}"
-                
-                if 'cancelado' in status_lower:
-                    print("[AVISO] Pré-Ativação está CANCELADA - pulando caso")
-                    return False, f"Pré-Ativação cancelada: {numero_projeto}"
-                
-                if 'falha na execução' in status_lower or 'falha' in status_lower:
-                    print("[AVISO] Falha na execução da Pré-Ativação detectada - pulando caso")
-                    return False, f"Falha na Pré-Ativação: {numero_projeto}"
-                
-                if 'falha de pré-ativação' in status_lower:
-                    print("[AVISO] Falha de pré-ativação detectada - pulando caso")
-                    return False, f"Falha de pré-ativação: {numero_projeto}"
-                
-                print(f"[CONFIG] Status '{status_pre_ativacao}' permite preenchimento - continuando...")
-            else:
-                print("[AVISO] Não foi possível verificar status da Pré-Ativação - continuando...")
-                
+            deve_pular, numero_projeto, status = await verificar_status_finalizados(page, None)
+            if deve_pular:
+                print(f"[PRE-ATIVACAO] Status '{status}' detectado - pré-ativação já processada")
+                return False, numero_projeto
+            print(f"[PRE-ATIVACAO] Status '{status}' permite continuar processamento")
         except Exception as e:
-            print(f"[AVISO] Erro ao verificar status da Pré-Ativação: {e} - continuando...")
+            print(f"[AVISO] Erro na verificação de status da pré-ativação: {e}")
+            # Continua o processamento mesmo se houver erro na verificação
+        
+        # ==============================================
+        # EXECUÇÃO DOS PREENCHIMENTOS
+        # ==============================================
         
         # Lista de preenchimentos para tracking de progresso
         preenchimentos_executados = []
@@ -2105,210 +2198,38 @@ async def executar_preenchimentos_ativacao(page, cod_cir, ponta, solid, oe, desi
         
         # ==============================================
         # VERIFICAÇÃO DE STATUS DA ATIVAÇÃO
-        # Verifica se já está finalizada/cancelada antes de preencher
+        # Usar função padronizada para verificar status finalizados
         # ==============================================
+        print("[VERIFICACAO] Verificando status da Ativação com função padronizada...")
         try:
-            print("[VERIFICAÇÃO] Verificando status da Ativação antes de preencher...")
-            
-            # Aguarda um pouco para página estabilizar
-            await asyncio.sleep(2)
-            
-            # Múltiplas estratégias para encontrar o status
-            status_element = None
-            status_selectors = [
-                '//*[@id="MainContent_pnlCampos"]/span[2]',
-                '#MainContent_pnlCampos span:nth-child(2)',
-                '//span[contains(@id, "MainContent_pnlCampos")]//span[2]',
-                '//*[@id="MainContent_pnlCampos"]//span[position()=2]'
-            ]
-            
-            for selector in status_selectors:
-                try:
-                    status_element = await page.wait_for_selector(selector, timeout=10000)
-                    if status_element:
-                        break
-                except:
-                    continue
-            
-            if status_element:
-                status_ativacao = await status_element.text_content()
-                status_lower = status_ativacao.lower() if status_ativacao else ""
-                print(f"[STATUS] Status da Ativação: '{status_ativacao}'")
-                
-                # Captura número do projeto para retorno
-                numero_projeto = "Ativação não identificada"
-                try:
-                    dados_element = await page.wait_for_selector('//*[@id="MainContent_pnlCampos"]/span[1]', timeout=5000)
-                    if dados_element:
-                        numero_projeto = await dados_element.text_content()
-                except:
-                    pass
-                
-                # VERIFICAÇÕES DE STATUS PARA ATIVAÇÃO
-                if 'finalizado' in status_lower:
-                    print("[SUCESSO] Ativação já está FINALIZADA - pulando preenchimentos")
-                    return True, f"Ativação já finalizada: {numero_projeto}"
-                
-                if 'cancelado' in status_lower:
-                    print("[AVISO] Ativação está CANCELADA - pulando caso")
-                    return False, f"Ativação cancelada: {numero_projeto}"
-                
-                if 'falha na execução' in status_lower or 'falha' in status_lower:
-                    print("[AVISO] Falha na execução da Ativação detectada - pulando caso")
-                    return False, f"Falha na Ativação: {numero_projeto}"
-                
-                if 'falha de ativação' in status_lower:
-                    print("[AVISO] Falha de ativação detectada - pulando caso")
-                    return False, f"Falha de ativação: {numero_projeto}"
-                
-                print(f"[CONFIG] Status '{status_ativacao}' permite preenchimento - continuando...")
-            else:
-                print("[AVISO] Não foi possível verificar status da Ativação - continuando...")
-                
+            deve_pular, numero_projeto, status = await verificar_status_finalizados(page, None)
+            if deve_pular:
+                print(f"[ATIVACAO] Status '{status}' detectado - ativação já processada")
+                return False, numero_projeto
+            print(f"[ATIVACAO] Status '{status}' permite continuar processamento")
         except Exception as e:
-            print(f"[AVISO] Erro ao verificar status da Ativação: {e} - continuando...")
+            print(f"[AVISO] Erro na verificação de status da ativação: {e}")
+            # Continua o processamento mesmo se houver erro na verificação
         
-        # Captura informações do projeto na ATIVAÇÃO (similar à pré-ativação)
+        # Captura informações do projeto na ATIVAÇÃO
         try:
             print("=== CAPTURANDO INFORMAÇÕES DO PROJETO NA ATIVAÇÃO ===")
-            
-            # Aguarda mais tempo e tenta múltiplas estratégias para capturar as informações
-            numero_projeto_ativacao = "Projeto não identificado"
-            status_ativacao = "Status não identificado"
             
             # Aguarda carregamento mais robusto
             await asyncio.sleep(2)
             
-            # Estratégia 1: Seletores originais
-            seletores_projeto = [
-                '//*[@id="MainContent_pnlCampos"]/span[1]',
-                '//*[@id="MainContent_pnlCampos"]//span[1]',
-                '//span[contains(@id, "MainContent_pnlCampos")]//span[1]',
-                '#MainContent_pnlCampos span:first-child',
-                '/html/body/form/div[3]/div[5]/div[2]/table/tbody/tr[2]/td/div/div/span[1]'
-            ]
-            
-            seletores_status = [
-                '//*[@id="MainContent_pnlCampos"]/span[2]',
-                '//*[@id="MainContent_pnlCampos"]//span[2]',
-                '//span[contains(@id, "MainContent_pnlCampos")]//span[2]',
-                '#MainContent_pnlCampos span:nth-child(2)',
-                '/html/body/form/div[3]/div[5]/div[2]/table/tbody/tr[2]/td/div/div/span[2]'
-            ]
-            
-            # Tenta capturar o número do projeto
-            for seletor in seletores_projeto:
-                try:
-                    dados_element = await page.wait_for_selector(seletor, timeout=5000)
-                    if dados_element:
-                        numero_projeto_ativacao = await dados_element.text_content()
-                        if numero_projeto_ativacao and numero_projeto_ativacao.strip():
-                            print(f"[RELATORIO] Dados do Projeto na Ativação capturados: {numero_projeto_ativacao}")
-                            break
-                except Exception as e:
-                    print(f"  [AVISO] Seletor de projeto falhou: {seletor[:50]}... - {e}")
-                    continue
-            
-            # Tenta capturar o status
-            for seletor in seletores_status:
-                try:
-                    status_element = await page.wait_for_selector(seletor, timeout=5000)
-                    if status_element:
-                        status_ativacao = await status_element.text_content()
-                        if status_ativacao and status_ativacao.strip():
-                            print(f"[DADOS] Status do Projeto na Ativação capturado: {status_ativacao}")
-                            break
-                except Exception as e:
-                    print(f"  [AVISO] Seletor de status falhou: {seletor[:50]}... - {e}")
-                    continue
-            
-            # Se ainda não conseguiu capturar, tenta estratégias alternativas
-            if numero_projeto_ativacao == "Projeto não identificado":
-                try:
-                    # Busca por qualquer span que contenha números (possível número de projeto)
-                    spans_numericos = await page.query_selector_all('//span[contains(text(), "-") and string-length(text()) > 5]')
-                    for span in spans_numericos:
-                        texto = await span.text_content()
-                        if texto and any(char.isdigit() for char in texto):
-                            numero_projeto_ativacao = texto
-                            print(f"[RELATORIO] Projeto alternativo encontrado: {numero_projeto_ativacao}")
-                            break
-                except Exception as e:
-                    print(f"  [AVISO] Busca alternativa de projeto falhou: {e}")
-            
-            # Log das informações capturadas
-            if numero_projeto_ativacao != "Projeto não identificado":
-                print(f"[SUCESSO] Número do projeto na ativação: {numero_projeto_ativacao}")
-            else:
-                print("[AVISO] Não foi possível capturar o número do projeto na ativação")
-                
-            if status_ativacao != "Status não identificado":
-                print(f"[SUCESSO] Status na ativação: {status_ativacao}")
-            else:
-                print("[AVISO] Não foi possível capturar o status na ativação")
-                
-        except Exception as e:
-            print(f"[AVISO] Erro geral ao capturar informações do projeto na ativação: {e}")
+            # Capturar número do projeto
             numero_projeto_ativacao = "Projeto não identificado"
-            status_ativacao = "Status não identificado"
-        
-        # Verifica estados finalizados/cancelados/falha na ATIVAÇÃO
-        try:
-            status_lower = status_ativacao.lower() if isinstance(status_ativacao, str) else ""
-            
-            # Se a ativação estiver finalizada
-            if 'finalizado' in status_lower:
-                print("[SUCESSO] Ativação já está FINALIZADA")
-                return True, numero_projeto_ativacao  # Retorna sucesso pois já está finalizada
-            
-            # Se a ativação estiver cancelada
-            if 'cancelado' in status_lower:
-                print("[ERRO] Ativação está CANCELADA")
-                return False, numero_projeto_ativacao  # Retorna falha pois foi cancelada
-            
-            # Se a ativação estiver com falha
-            if 'falha de ativação' in status_lower or 'falha' in status_lower:
-                print("[ERRO] Ativação com FALHA DE ATIVAÇÃO")
-                return False, numero_projeto_ativacao  # Retorna falha pois teve falha de ativação
-                
-            # Informações de controle para logs
-            print(f"[NOTA] Continuando preenchimentos para projeto: {numero_projeto_ativacao}")
-            print(f"[NOTA] Status atual: {status_ativacao}")
-            
+            try:
+                dados_element = await page.wait_for_selector('//*[@id="MainContent_pnlCampos"]/span[1]', timeout=5000)
+                if dados_element:
+                    numero_projeto_ativacao = await dados_element.text_content()
+                    print(f"[PROJETO] Número capturado: {numero_projeto_ativacao}")
+            except Exception as e:
+                print(f"[AVISO] Erro ao capturar número do projeto: {e}")
         except Exception as e:
-            print(f"[AVISO]  Erro ao verificar status da ativação: {e}")
-        
-        
-        # Localiza a última ativação se necessário
-        try:
-            print("Procurando última ativação na lista...")
-            lista_ativacao = await page.query_selector_all(
-                'div[3]/div[4]/div/table/tbody/tr/td[1]/div[1]/ul/li/ul/li[2]/ul/li/a/table/tbody/tr/td[2]/a'
-            )
-            if lista_ativacao and len(lista_ativacao) > 0:
-                await lista_ativacao[-1].click()
-                print(f"OK Última ativação clicada (encontradas {len(lista_ativacao)} ativações)")
-                await espera_gif_carregamento(page)
-            else:
-                print("[INFO]  Nenhuma ativação específica encontrada na lista, continuando...")
-        except Exception as e:
-            print(f"[AVISO]  Aviso: Não foi possível clicar na última ativação: {e}")
-
-        # Inicia o item da ativação, se possível
-        try:
-            print("Procurando botão 'Iniciar' da ativação...")
-            iniciar_btn = await page.wait_for_selector('//*[@id="MainContent_btnStart"]', state='visible', timeout=8000)
-            if iniciar_btn:
-                await iniciar_btn.click()
-                print("OK Botão 'Iniciar' da ativação clicado com sucesso")
-                await espera_gif_carregamento(page)
-            else:
-                print("[INFO]  Botão 'Iniciar' não encontrado")
-        except Exception:
-            print("[INFO]  Botão 'Iniciar' da ativação não encontrado ou não necessário")
-
-        # Aguarda um pouco mais para estabilizar
-        await asyncio.sleep(2)
+            print(f"[ERRO] Erro ao capturar informações do projeto: {e}")
+            numero_projeto_ativacao = "Projeto não identificado"
 
         # Preenchimentos finais específicos da ativação
         print("=== REALIZANDO PREENCHIMENTOS ESPECÍFICOS DA ATIVAÇÃO ===")
@@ -2355,7 +2276,6 @@ async def executar_preenchimentos_ativacao(page, cod_cir, ponta, solid, oe, desi
         print(f"[ERRO] Falhas: {falhas}")
         print(f"[DADOS] Taxa de sucesso: {(sucessos/(sucessos+falhas)*100):.1f}%")
         print(f"[RELATORIO] Projeto na Ativação: {numero_projeto_ativacao}")
-        print(f"[DADOS] Status Final: {status_ativacao}")
 
         # CRUCIAL: SALVAR OS PREENCHIMENTOS DA ATIVAÇÃO
         if sucessos > falhas:
