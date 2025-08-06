@@ -159,11 +159,23 @@ async def executar_ativacao_otimizada(
                         print("  [SUCESSO] Preenchimentos da Pré-Ativação concluídos!")
                         print(f"  [RELATORIO] Número do projeto Pré-Ativação: {numero_projeto_pre}")
                     else:
-                        print("  [AVISO] Falha nos preenchimentos da Pré-Ativação")
-                        numero_projeto_pre = "Pré-Ativação não identificada"
+                        print("  [AVISO] Pré-Ativação não processada ou já finalizada")
+                        numero_projeto_pre = numero_projeto_pre or "Pré-Ativação não identificada"
+                        
+                        # Se a pré-ativação falhou por estar cancelada ou com falha, interrompe o fluxo
+                        if "cancelada" in numero_projeto_pre.lower() or "falha" in numero_projeto_pre.lower():
+                            print(f"  [INTERRUPÇÃO] {numero_projeto_pre} - Interrompendo fluxo completo")
+                            atualizar_observacao_excel(id, numero_projeto_pre)
+                            return False, numero_projeto_pre
+                        
+                        # Se já está finalizada, pode continuar para ativação
+                        if "finalizada" in numero_projeto_pre.lower():
+                            print("  [INFO] Pré-Ativação já finalizada - continuando para Ativação")
                 except Exception as e:
                     print(f"  [ERRO] Erro nos preenchimentos da Pré-Ativação: {e}")
                     numero_projeto_pre = "Erro na Pré-Ativação"
+                    atualizar_observacao_excel(id, f"Erro na Pré-Ativação: {e}")
+                    return False, numero_projeto_pre
 
                 # ===========================================
                 # 2° PASSO: ATIVAÇÃO
@@ -255,8 +267,16 @@ async def executar_ativacao_otimizada(
                         print("  [SUCESSO] Preenchimentos da Ativação concluídos!")
                         print(f"  [RELATORIO] Número do projeto Ativação: {numero_projeto_ativacao}")
                     else:
-                        print("  [AVISO] Falha nos preenchimentos da Ativação")
-                        numero_projeto_ativacao = "Ativação não identificada"
+                        print("  [AVISO] Ativação não processada ou já finalizada")
+                        numero_projeto_ativacao = numero_projeto_ativacao or "Ativação não identificada"
+                        
+                        # Se a ativação falhou por estar cancelada ou com falha, registra mas continua fluxo
+                        if "cancelada" in numero_projeto_ativacao.lower() or "falha" in numero_projeto_ativacao.lower():
+                            print(f"  [AVISO] {numero_projeto_ativacao}")
+                        
+                        # Se já está finalizada, é um sucesso
+                        if "finalizada" in numero_projeto_ativacao.lower():
+                            print("  [INFO] Ativação já finalizada - fluxo completo bem-sucedido")
                 except Exception as e:
                     print(f"  [ERRO] Erro nos preenchimentos da Ativação: {e}")
                     numero_projeto_ativacao = "Erro na Ativação"
@@ -360,6 +380,13 @@ async def executar_ativacao_otimizada(
         
         if 'cancelado' in status_lower:
             novaobs = "Ativação cancelada. Prosseguindo para próximo caso."
+            atualizar_observacao(id, novaobs)
+            logging.info(f"[AVISO] {novaobs}")
+            print(f"[AVISO] Ativação está CANCELADA")
+            return False, numero_projeto  # RETORNA FALSE para pular para próximo caso
+        
+        if 'falha na execução' in status_lower or 'falha' in status_lower:
+            novaobs = "Falha na execução detectada. Prosseguindo para próximo caso."
             atualizar_observacao(id, novaobs)
             logging.info(f"[AVISO] {novaobs}")
             print(f"[AVISO] Ativação está CANCELADA")
@@ -1746,6 +1773,71 @@ async def executar_preenchimentos_pre_ativacao(page, cod_cir, ponta, solid, oe, 
     try:
         print('=== INICIANDO PREENCHIMENTOS DE PRÉ-ATIVAÇÃO ===')
         
+        # ==============================================
+        # VERIFICAÇÃO DE STATUS DA PRÉ-ATIVAÇÃO
+        # Verifica se já está finalizada/cancelada antes de preencher
+        # ==============================================
+        try:
+            print("[VERIFICAÇÃO] Verificando status da Pré-Ativação antes de preencher...")
+            
+            # Aguarda um pouco para página estabilizar
+            await asyncio.sleep(2)
+            
+            # Múltiplas estratégias para encontrar o status
+            status_element = None
+            status_selectors = [
+                '//*[@id="MainContent_pnlCampos"]/span[2]',
+                '#MainContent_pnlCampos span:nth-child(2)',
+                '//span[contains(@id, "MainContent_pnlCampos")]//span[2]',
+                '//*[@id="MainContent_pnlCampos"]//span[position()=2]'
+            ]
+            
+            for selector in status_selectors:
+                try:
+                    status_element = await page.wait_for_selector(selector, timeout=10000)
+                    if status_element:
+                        break
+                except:
+                    continue
+            
+            if status_element:
+                status_pre_ativacao = await status_element.text_content()
+                status_lower = status_pre_ativacao.lower() if status_pre_ativacao else ""
+                print(f"[STATUS] Status da Pré-Ativação: '{status_pre_ativacao}'")
+                
+                # Captura número do projeto para retorno
+                numero_projeto = "Pré-Ativação não identificada"
+                try:
+                    dados_element = await page.wait_for_selector('//*[@id="MainContent_pnlCampos"]/span[1]', timeout=5000)
+                    if dados_element:
+                        numero_projeto = await dados_element.text_content()
+                except:
+                    pass
+                
+                # VERIFICAÇÕES DE STATUS PARA PRÉ-ATIVAÇÃO
+                if 'finalizado' in status_lower:
+                    print("[SUCESSO] Pré-Ativação já está FINALIZADA - pulando preenchimentos")
+                    return True, f"Pré-Ativação já finalizada: {numero_projeto}"
+                
+                if 'cancelado' in status_lower:
+                    print("[AVISO] Pré-Ativação está CANCELADA - pulando caso")
+                    return False, f"Pré-Ativação cancelada: {numero_projeto}"
+                
+                if 'falha na execução' in status_lower or 'falha' in status_lower:
+                    print("[AVISO] Falha na execução da Pré-Ativação detectada - pulando caso")
+                    return False, f"Falha na Pré-Ativação: {numero_projeto}"
+                
+                if 'falha de pré-ativação' in status_lower:
+                    print("[AVISO] Falha de pré-ativação detectada - pulando caso")
+                    return False, f"Falha de pré-ativação: {numero_projeto}"
+                
+                print(f"[CONFIG] Status '{status_pre_ativacao}' permite preenchimento - continuando...")
+            else:
+                print("[AVISO] Não foi possível verificar status da Pré-Ativação - continuando...")
+                
+        except Exception as e:
+            print(f"[AVISO] Erro ao verificar status da Pré-Ativação: {e} - continuando...")
+        
         # Lista de preenchimentos para tracking de progresso
         preenchimentos_executados = []
         preenchimentos_falhados = []
@@ -2010,6 +2102,71 @@ async def executar_preenchimentos_ativacao(page, cod_cir, ponta, solid, oe, desi
             print("OK Página da ativação carregada com sucesso")
         except Exception:
             print("[AVISO]  Aviso: Página da ativação pode não ter carregado corretamente")
+        
+        # ==============================================
+        # VERIFICAÇÃO DE STATUS DA ATIVAÇÃO
+        # Verifica se já está finalizada/cancelada antes de preencher
+        # ==============================================
+        try:
+            print("[VERIFICAÇÃO] Verificando status da Ativação antes de preencher...")
+            
+            # Aguarda um pouco para página estabilizar
+            await asyncio.sleep(2)
+            
+            # Múltiplas estratégias para encontrar o status
+            status_element = None
+            status_selectors = [
+                '//*[@id="MainContent_pnlCampos"]/span[2]',
+                '#MainContent_pnlCampos span:nth-child(2)',
+                '//span[contains(@id, "MainContent_pnlCampos")]//span[2]',
+                '//*[@id="MainContent_pnlCampos"]//span[position()=2]'
+            ]
+            
+            for selector in status_selectors:
+                try:
+                    status_element = await page.wait_for_selector(selector, timeout=10000)
+                    if status_element:
+                        break
+                except:
+                    continue
+            
+            if status_element:
+                status_ativacao = await status_element.text_content()
+                status_lower = status_ativacao.lower() if status_ativacao else ""
+                print(f"[STATUS] Status da Ativação: '{status_ativacao}'")
+                
+                # Captura número do projeto para retorno
+                numero_projeto = "Ativação não identificada"
+                try:
+                    dados_element = await page.wait_for_selector('//*[@id="MainContent_pnlCampos"]/span[1]', timeout=5000)
+                    if dados_element:
+                        numero_projeto = await dados_element.text_content()
+                except:
+                    pass
+                
+                # VERIFICAÇÕES DE STATUS PARA ATIVAÇÃO
+                if 'finalizado' in status_lower:
+                    print("[SUCESSO] Ativação já está FINALIZADA - pulando preenchimentos")
+                    return True, f"Ativação já finalizada: {numero_projeto}"
+                
+                if 'cancelado' in status_lower:
+                    print("[AVISO] Ativação está CANCELADA - pulando caso")
+                    return False, f"Ativação cancelada: {numero_projeto}"
+                
+                if 'falha na execução' in status_lower or 'falha' in status_lower:
+                    print("[AVISO] Falha na execução da Ativação detectada - pulando caso")
+                    return False, f"Falha na Ativação: {numero_projeto}"
+                
+                if 'falha de ativação' in status_lower:
+                    print("[AVISO] Falha de ativação detectada - pulando caso")
+                    return False, f"Falha de ativação: {numero_projeto}"
+                
+                print(f"[CONFIG] Status '{status_ativacao}' permite preenchimento - continuando...")
+            else:
+                print("[AVISO] Não foi possível verificar status da Ativação - continuando...")
+                
+        except Exception as e:
+            print(f"[AVISO] Erro ao verificar status da Ativação: {e} - continuando...")
         
         # Captura informações do projeto na ATIVAÇÃO (similar à pré-ativação)
         try:
