@@ -1994,11 +1994,11 @@ async def executar_preenchimentos_pre_ativacao(page, cod_cir, ponta, solid, oe, 
             print('[BUSCAR] Verificando botão "Cancelar Replicar Item"...')
             btnCancelarReplicarItem = await espera_elemento_selecionavel(
                 page, '//*[@id="MainContent_btnCancelarReplicarItem"]')
-            if await btnCancelarReplicarItem.is_visible() and await btnCancelarReplicarItem.is_enabled():
+            if btnCancelarReplicarItem and await btnCancelarReplicarItem.is_visible() and await btnCancelarReplicarItem.is_enabled():
                 await btnCancelarReplicarItem.click()
                 print("[SUCESSO] Clique no botão 'Cancelar Replicar Item' realizado.")
             else:
-                print("[AVISO] Botão 'Cancelar Replicar Item' não visível ou não habilitado")
+                print("[INFO] Botão 'Cancelar Replicar Item' não disponível na página atual")
         except Exception as e:
             print(f"[INFO] Botão 'Cancelar Replicar Item' não encontrado ou não disponível: {e}")
             # Não é crítico, então apenas logamos como info
@@ -2039,11 +2039,11 @@ async def executar_preenchimentos_pre_ativacao(page, cod_cir, ponta, solid, oe, 
             print('[BUSCAR] Segunda verificação do botão "Cancelar Replicar Item"...')
             btnCancelarReplicarItem = await espera_elemento_selecionavel(
                 page, '//*[@id="MainContent_btnCancelarReplicarItem"]')
-            if await btnCancelarReplicarItem.is_visible() and await btnCancelarReplicarItem.is_enabled():
+            if btnCancelarReplicarItem and await btnCancelarReplicarItem.is_visible() and await btnCancelarReplicarItem.is_enabled():
                 await btnCancelarReplicarItem.click()
                 print("[SUCESSO] Segundo clique no botão 'Cancelar Replicar Item' realizado.")
             else:
-                print("[AVISO] Segundo botão 'Cancelar Replicar Item' não visível ou não habilitado")
+                print("[INFO] Segundo botão 'Cancelar Replicar Item' não disponível na página atual")
         except Exception as e:
             print(f"[INFO] Segundo botão 'Cancelar Replicar Item' não necessário: {e}")
             # Não é crítico, então apenas logamos como info
