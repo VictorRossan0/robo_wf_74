@@ -1198,35 +1198,16 @@ async def proximo_status(page):
         # Aguardar e tratar popup de alerta obrigatório após clicar OK
         if sucesso_ok:
             print("[CARREGANDO] Aguardando popup de alerta após clicar OK...")
-            alerta_tratado = False
             
-            # Aguardar o alerta aparecer (pode demorar um pouco)
-            for tentativa in range(3):
-                try:
-                    await asyncio.sleep(1)  # Aguarda um pouco antes de verificar
-                    print(f"� Tentativa {tentativa + 1} de tratar alerta...")
-                    
-                    # Verificar se há um dialog/alert ativo
-                    page.on("dialog", lambda dialog: dialog.accept())
-                    
-                    # Aguardar possível alerta JavaScript
-                    await asyncio.sleep(2)
-                    
-                    # Tratar alertas via função específica
-                    await tratar_alerta(page)
-                    print("[SUCESSO] Popup de alerta tratado com sucesso")
-                    alerta_tratado = True
-                    break
-                    
-                except Exception as e:
-                    print(f"[AVISO] Tentativa {tentativa + 1} de tratar alerta falhou: {e}")
-                    continue
+            # Usar apenas o sistema centralizado de alertas (SEM handlers duplicados)
+            try:
+                await tratar_alerta(page)
+                print("[SUCESSO] Sistema de popup executado")
+            except Exception as e:
+                print(f"[AVISO] Erro no sistema de popup: {e}")
             
-            if not alerta_tratado:
-                print("[AVISO] Não foi possível tratar o popup de alerta, continuando...")
-            
-            # Aguardar carregamento da página após o alerta
-            print("[CARREGANDO] Aguardando carregamento completo da página após popup...")
+            # Aguardar carregamento da página após o popup
+            print("[CARREGANDO] Aguardando carregamento da página...")
             
             # CRUCIAL: Aguardar o gif de carregamento desaparecer
             try:

@@ -12,7 +12,6 @@ class DialogHandlerCentralizado:
     
     def __init__(self):
         self.dialog_ativo = False
-        self.dialog_lock = asyncio.Lock()
         self.ultimo_dialog = None
         self.handlers_configurados = set()
     
@@ -24,47 +23,51 @@ class DialogHandlerCentralizado:
         
         # Remove handlers anteriores se existirem
         try:
-            await page.remove_listener('dialog', self._handle_dialog)
+            page.remove_listener('dialog', self._handle_dialog)
         except:
             pass
         
-        # Configura o handler único
-        await page.add_listener('dialog', self._handle_dialog)
+        # Configura o handler único (SEM await - page.on é síncrono)
+        page.on('dialog', self._handle_dialog)
         self.handlers_configurados.add(page)
         logging.info("✅ Handler único configurado com sucesso")
     
-    async def _handle_dialog(self, dialog):
-        """Handler único para todos os diálogos"""
-        async with self.dialog_lock:
-            if self.dialog_ativo:
-                logging.warning(f"⚠️ Diálogo já está sendo processado, ignorando: {dialog.message}")
-                return
+    def _handle_dialog(self, dialog):
+        """Handler único para todos os diálogos (SÍNCRONO para compatibilidade com Playwright)"""
+        if self.dialog_ativo:
+            logging.warning(f"⚠️ Diálogo já está sendo processado, ignorando: {dialog.message}")
+            return
+        
+        self.dialog_ativo = True
+        self.ultimo_dialog = {
+            'message': dialog.message,
+            'type': dialog.type,
+            'timestamp': datetime.now()
+        }
+        
+        try:
+            logging.info(f"📱 Dialog detectado: {dialog.type} - {dialog.message}")
             
-            self.dialog_ativo = True
-            self.ultimo_dialog = {
-                'message': dialog.message,
-                'type': dialog.type,
-                'timestamp': datetime.now()
-            }
+            # Aceita o diálogo automaticamente (versão síncrona)
+            asyncio.create_task(dialog.accept())
+            logging.info("✅ Dialog sendo aceito...")
             
+        except Exception as e:
+            logging.error(f"❌ Erro ao aceitar dialog: {e}")
             try:
-                logging.info(f"📱 Dialog detectado: {dialog.type} - {dialog.message}")
-                
-                # Aceita o diálogo automaticamente
-                await dialog.accept()
-                logging.info("✅ Dialog aceito com sucesso")
-                
-            except Exception as e:
-                logging.error(f"❌ Erro ao aceitar dialog: {e}")
-                try:
-                    await dialog.dismiss()
-                    logging.info("⚠️ Dialog dispensado como fallback")
-                except:
-                    logging.error("❌ Falha total no tratamento do dialog")
-            
-            finally:
-                self.dialog_ativo = False
-                await asyncio.sleep(0.5)  # Pausa para estabilização
+                asyncio.create_task(dialog.dismiss())
+                logging.info("⚠️ Dialog sendo dispensado como fallback")
+            except:
+                logging.error("❌ Falha total no tratamento do dialog")
+        
+        finally:
+            # Resetar flag após um pequeno delay
+            asyncio.create_task(self._reset_flag_after_delay())
+    
+    async def _reset_flag_after_delay(self):
+        """Reseta a flag após um pequeno delay para estabilização"""
+        await asyncio.sleep(0.5)
+        self.dialog_ativo = False
     
     async def aguardar_sem_dialogs(self, timeout_segundos=5):
         """Aguarda até não haver diálogos ativos"""
@@ -78,7 +81,7 @@ class DialogHandlerCentralizado:
     async def limpar_handlers(self, page):
         """Remove handlers da página"""
         try:
-            await page.remove_listener('dialog', self._handle_dialog)
+            page.remove_listener('dialog', self._handle_dialog)
             self.handlers_configurados.discard(page)
             logging.info("🧹 Handlers removidos da página")
         except Exception as e:

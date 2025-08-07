@@ -433,10 +433,18 @@ async def executar_ativacao_otimizada(
             print("[CARREGANDO] Última tentativa - aguardando estabilização da página...")
             await page.wait_for_load_state('networkidle', timeout=NETWORK_TIMEOUT)
             await asyncio.sleep(2)
-            status_element = await page.wait_for_selector('//*[@id="MainContent_pnlCampos"]/span[2]', timeout=STATUS_CHECK_TIMEOUT)
+            try:
+                status_element = await page.wait_for_selector('//*[@id="MainContent_pnlCampos"]/span[2]', timeout=STATUS_CHECK_TIMEOUT)
+            except Exception as e:
+                print(f"[AVISO] Última tentativa também falhou: {e}")
+                status_element = None
         
-        validacaoStatus = await status_element.text_content()
-        print(f"[SUCESSO] Status do projeto: {validacaoStatus}")
+        if status_element:
+            validacaoStatus = await status_element.text_content()
+            print(f"[SUCESSO] Status do projeto: {validacaoStatus}")
+        else:
+            print("[AVISO] Não foi possível encontrar elemento de status - assumindo projeto sem status específico")
+            validacaoStatus = "Sem status identificado"
 
         # Múltiplas estratégias para encontrar os dados do projeto
         dados_element = None
