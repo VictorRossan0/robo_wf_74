@@ -1,78 +1,29 @@
+# REMOVIDO - SISTEMA ANTIGO SUBSTITUÍDO PELO DIALOG HANDLER CENTRALIZADO
+# Este arquivo foi atualizado para usar o novo sistema centralizado
+
 import asyncio
 import logging
-import time
-
-# Sistema de controle global ULTRA-ROBUSTO
-_handler_ativo = False
-_dialog_handlers = {}  # Rastreia handlers por página
-_lock = asyncio.Lock()  # Previne race conditions
+from .dialog_handler_centralizado import configurar_dialog_handler, aguardar_dialogs_finalizados
 
 async def tratar_alerta(page):
     """
-    Sistema ULTRA-ROBUSTO que ELIMINA completamente erros de double-handling.
-    Usa locks async e controle de estado por página.
+    FUNÇÃO ATUALIZADA - Usa o novo sistema centralizado de dialog handling
+    Evita conflitos entre múltiplos handlers
     """
-    global _handler_ativo, _dialog_handlers, _lock
-    
-    page_id = id(page)  # ID único da página
-    
-    async with _lock:  # Bloqueia acesso concorrente
-        try:
-            # Verificar se já existe handler para esta página
-            if page_id in _dialog_handlers:
-                print("[CONFIG] Handler já configurado para esta página")
-                await asyncio.sleep(1)  # Aguarda processar alertas pendentes
-                return
-            
-            # Configurar handler ÚNICO por página
-            print("[CONFIG] Configurando handler único...")
-            
-            # Remover todos os listeners existentes primeiro
-            try:
-                page.remove_all_listeners("dialog")
-            except:
-                pass
-            
-            # Controle de estado do diálogo
-            dialog_being_handled = {'value': False}
-            
-            async def handle_dialog_once(dialog):
-                """Handler que só aceita diálogos uma vez"""
-                if dialog_being_handled['value']:
-                    return  # Já está sendo tratado
-                
-                dialog_being_handled['value'] = True
-                try:
-                    alert_text = dialog.message
-                    print(f"[ALERTA] ALERTA: {alert_text}")
-                    logging.info(f"Alerta detectado: {alert_text}")
-                    
-                    # Tentar aceitar apenas uma vez
-                    await dialog.accept()
-                    print("[SUCESSO] Alerta aceito com sucesso")
-                    logging.info("Alerta aceito")
-                    
-                except Exception as e:
-                    if "already handled" in str(e):
-                        print("[INFO] Diálogo já processado (ignorado)")
-                    else:
-                        print(f"[AVISO] Erro ao processar diálogo: {e}")
-                finally:
-                    dialog_being_handled['value'] = False
-            
-            # Registrar handler único
-            page.on("dialog", handle_dialog_once)
-            _dialog_handlers[page_id] = True
-            _handler_ativo = True
-            
-            print("[SUCESSO] Handler único registrado com sucesso")
-            
-        except Exception as e:
-            print(f"[ERRO] Erro ao configurar handler: {e}")
-            logging.error(f"Erro no handler: {e}")
-    
-    # Aguardar fora do lock
-    await asyncio.sleep(2)  # Tempo para processar alertas
+    try:
+        # Configura o handler centralizado único
+        await configurar_dialog_handler(page)
+        
+        # Aguarda um pouco para possíveis diálogos aparecerem
+        await asyncio.sleep(0.5)
+        
+        # Aguarda que qualquer diálogo ativo seja finalizado
+        await aguardar_dialogs_finalizados(page, timeout=3)
+        
+        logging.info("✅ Sistema de alerta centralizado ativo")
+        
+    except Exception as e:
+        logging.error(f"❌ Erro no sistema de alerta centralizado: {e}")
 
 def limpar_handlers_alertas(page):
     """
