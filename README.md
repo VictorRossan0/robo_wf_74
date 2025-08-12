@@ -117,6 +117,14 @@ robo_wf_74/
 │   └── 📁 base_numeros_letras/ # Dataset treinado
 ├── 📁 Config/             # Configurações
 ├── 📁 Database/           # Modelos de IA
+├── 📁 test/               # 🧪 Testes e scripts auxiliares
+│   ├── teste_*.py         # Testes específicos
+│   ├── testar_*.py        # Scripts de validação
+│   ├── monitor_*.py       # Monitoramento de erros
+│   └── verificar_*.py     # Scripts de verificação
+├── 📁 doc/                # 📚 Documentação técnica
+│   ├── *.md               # Guias e relatórios
+│   └── documentacao_*.py  # Scripts de documentação
 ├── requirements.txt       # Dependências otimizadas
 └── main.py               # Arquivo principal
 ```
@@ -177,10 +185,27 @@ playwright install chromium
 - Verificar modelo treinado em `Database/`
 - Imagens de treino em `IA/base_numeros_letras/`
 
-## 📈 Monitoramento
+## 📈 Monitoramento e Testes
 
+### 🧪 Executar Testes
+```bash
+cd test
+python executar_testes.py          # Todos os testes
+python teste_headless.py           # Teste headless específico
+python monitor_erros.py monitor    # Monitor em tempo real
+```
+
+### 📚 Consultar Documentação
+```bash
+cd doc
+# Veja README.md para índice completo
+# Todos os guias e relatórios estão organizados aqui
+```
+
+### 📊 Estatísticas Atuais
 - **Taxa de Sucesso**: >95% (18/18 campos por processo)
 - **Casos/Hora**: ~120 casos (headless)
+- **Taxa de Erro**: 2.87% (considerada boa para automação web)
 - **Uptime**: 99.9% (tratamento robusto de erros)
 
 ## 🔄 Atualizações Recentes

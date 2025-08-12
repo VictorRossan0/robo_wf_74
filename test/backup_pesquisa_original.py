@@ -1,0 +1,44 @@
+import time
+import logging
+import asyncio
+from Execucao.services.espera_gif import espera_elemento_selecionavel, espera_gif_carregamento
+
+async def preencher_pesquisa_backup(page, cod_cir):
+    """VERSÃO DE BACKUP DA FUNÇÃO ORIGINAL - NÃO MODIFICAR"""
+    elemento_pesquisar = await espera_elemento_selecionavel(
+        page, '//*[@id="MainContent_ddlCampoPesquisa_0"]')
+    if elemento_pesquisar is None:
+        logging.error("Erro ao esperar elemento selecionável (//*[@id=\"MainContent_ddlCampoPesquisa_0\"])")
+        return False
+
+    await elemento_pesquisar.click()
+    logging.info("Click em 'Pesquisar Por'")
+
+    await elemento_pesquisar.select_option(value='576_String_Cod. CIR 1')
+    logging.info("Selecionando a Cod. CIR 1")
+
+    await espera_gif_carregamento(page)
+
+    elemento_input = await espera_elemento_selecionavel(
+        page, '//*[@id="MainContent_txtValor_0"]')
+    if elemento_input is None:
+        logging.error("Erro ao esperar elemento selecionável (//*[@id=\"MainContent_txtValor_0\"])")
+        return False
+
+    await elemento_input.click()
+    logging.info("Click em 'Input'")
+
+    await elemento_input.fill("")  # Limpar campo
+    await elemento_input.fill(str(cod_cir))
+
+    pesquisar = await espera_elemento_selecionavel(
+        page, '//*[@id="MainContent_btnPesquisarBS"]')
+    if pesquisar is None:
+        logging.error("Erro ao esperar elemento selecionável (//*[@id=\"MainContent_btnPesquisarBS\"])")
+        return False
+
+    await pesquisar.click()
+    logging.info("Click em 'Pesquisar'")
+
+    await espera_gif_carregamento(page)
+    return True
