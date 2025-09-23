@@ -87,9 +87,9 @@ async def processar_linha(page, linha):
 
             diferenca_dias = (data_atual - data).days  # Agora ambos são date
 
-            if diferenca_dias >= 1:
+            if diferenca_dias >= 2:
                 logging.info(
-                    f"ID {id}: A diferença é maior do que 1 dia. Atualizando observações..."
+                    f"ID {id}: A diferença é maior do que 2 dias. Atualizando observações..."
                 )
                 novaobs = "WF já antigo prosseguir para o próximo"
                 atualizar_observacao(id, novaobs)
