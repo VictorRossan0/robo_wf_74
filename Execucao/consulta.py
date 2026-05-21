@@ -11,7 +11,7 @@ from Execucao.utils.pesquisa import preencher_pesquisa
 from Execucao.utils.regional import selecionar_regional
 from Execucao.utils.velocidade import processar_velocidade
 from Config.config import atualizar_observacao, atualizar_tempo_execucao, obter_dados
-from Config.timeouts import *  # Importa todas as configurações de timeout
+from Config.timeouts_otimizados import *  # Usar timeouts otimizados para melhor performance
 from data.regionais.regionais import obter_regional
 
 
@@ -155,17 +155,21 @@ async def processar_linha(page, linha):
     try:
         start_time = asyncio.get_event_loop().time()
 
-        # Aguardar carregamento completo da página antes de qualquer interação
+        # Aguardar carregamento otimizado
         await page.wait_for_load_state('networkidle', timeout=NETWORK_TIMEOUT)
-        await asyncio.sleep(MEDIUM_DELAY)
+        await asyncio.sleep(SHORT_DELAY)  # Já otimizado: 200ms
 
         # Remover possíveis overlays JavaScript
         await remover_overlay_js(page)
 
-        # Aguardar jQuery carregar (comum em sistemas antigos)
-        await page.wait_for_function("typeof jQuery !== 'undefined'",
-                                     timeout=JQUERY_TIMEOUT)
-        await asyncio.sleep(SHORT_DELAY)
+        # Aguardar jQuery de forma mais eficiente
+        try:
+            await page.wait_for_function("typeof jQuery !== 'undefined'",
+                                         timeout=JQUERY_TIMEOUT)
+        except:
+            # Se jQuery não carregar, continuar (muitas páginas funcionam sem)
+            pass
+        await asyncio.sleep(SHORT_DELAY)  # 200ms em vez de delay maior
 
         # Aguardar controles ASP.NET e jQuery serem inicializados
         try:

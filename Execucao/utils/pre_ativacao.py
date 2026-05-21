@@ -52,12 +52,12 @@ async def abrir_pre_ativacao(page, aberturaNovoProjeto, cursor, conexao, id, cir
                     logging.info("Botão 'Executar Mux' novo encontrado.")
                     await botao_executar_mux_novo.hover()
                     logging.info("Mouse movido sobre o botão 'Executar Mux e Ativar Serviço'.")
-                    await asyncio.sleep(2)
+                    await asyncio.sleep(0.5)  # Otimizado: era 2s
                     pre_ativacao_novo = await page.wait_for_selector('//a[contains(text(), "Pré-Ativação")]', timeout=20000)
                     await pre_ativacao_novo.hover()
                     await pre_ativacao_novo.click()
                     logging.info("Mouse movido e clicado sobre o botão 'Pré-Ativação'.")
-                    await asyncio.sleep(3)
+                    await asyncio.sleep(1)  # Otimizado: era 3s
                     await espera_gif_carregamento(page)
                     try:
                         iniciarItem = await espera_elemento_selecionavel(page, '//*[@id="MainContent_btnStart"]')

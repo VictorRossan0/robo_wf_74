@@ -1,7 +1,12 @@
 import os
+# Definir variáveis de ambiente antes de qualquer import que carregue Keras/TensorFlow
+# Evita logs informativos do TensorFlow e desativa oneDNN opcionalmente
+os.environ.setdefault('TF_CPP_MIN_LOG_LEVEL', '2')  # 0=ALL, 1=INFO, 2=WARNING, 3=ERROR
+os.environ.setdefault('TF_ENABLE_ONEDNN_OPTS', '0')  # desativa otimizações oneDNN (se necessário)
 import asyncio
 import logging
 import Config.config  # Importa configuração de logging UTF-8
+from Config.timeouts_otimizados import *  # Usar timeouts otimizados
 from Execucao.limpeza import limpar_diretorio, limpar_todos_pycache
 from Execucao.login import preencher_captcha_e_enviar
 from Execucao.consulta import fazer_consulta
@@ -16,12 +21,12 @@ load_dotenv()
 HEADLESS = True  # ATIVADO: Execução sem interface gráfica (funciona mesmo com tela bloqueada)
 WINDOW_WIDTH = 1920
 WINDOW_HEIGHT = 1080
-# CONFIGURAÇÃO DE CASOS PARA TESTE HEADLESS:
+# CONFIGURAÇÃO DE CASOS PARA PRODUÇÃO:
 # 3 casos = ~1-2 minutos (teste rápido)
 # 5 casos = ~3-4 minutos (teste headless recomendado)
 # 10 casos = ~5-8 minutos (teste mais abrangente)
 # 50 casos = ~25 minutos (produção)
-MAX_CASOS = 500   # PRODUÇÃO: Processamento de alta capacidade com 500 casos por execução
+MAX_CASOS = 500   # PRODUÇÃO: Processamento otimizado com 500 casos por execução
 
 async def executar_playwright():
     browser = None

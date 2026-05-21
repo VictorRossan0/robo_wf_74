@@ -6,13 +6,28 @@ from imutils import paths
 from keras.models import load_model
 from helpers import resize_to_fit
 
-def quebrar_captcha():
-    # Load the rotulo_para_numero object from the "rotulos_modelo.dat" file
-    with open('Database/rotulos_modelo.dat', 'rb') as arquivo_pickle:
-        rotulo_para_numero = pickle.load(arquivo_pickle)
+class ModeloCache:
+    """Cache singleton para o modelo de IA - evita recarregamento desnecessário"""
+    _modelo = None
+    _rotulo_para_numero = None
+    
+    @classmethod
+    def get_modelo(cls):
+        if cls._modelo is None:
+            cls._modelo = load_model("Database/modelo_treinado.hdf5")
+        return cls._modelo
+    
+    @classmethod
+    def get_rotulos(cls):
+        if cls._rotulo_para_numero is None:
+            with open('Database/rotulos_modelo.dat', 'rb') as arquivo_pickle:
+                cls._rotulo_para_numero = pickle.load(arquivo_pickle)
+        return cls._rotulo_para_numero
 
-    # Load the trained model
-    modelo = load_model("Database/modelo_treinado.hdf5")
+def quebrar_captcha():
+    # Usar cache para evitar recarregamento
+    rotulo_para_numero = ModeloCache.get_rotulos()
+    modelo = ModeloCache.get_modelo()
 
     # List all the files in the "Images" folder
     arquivos = list(paths.list_files("Images"))

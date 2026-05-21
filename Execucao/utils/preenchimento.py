@@ -932,8 +932,8 @@ async def proximo_status(page):
     try:
         print("[CARREGANDO] Iniciando processo para avançar status...")
         
-        # Aguarda mais tempo para a página estabilizar após salvar
-        await asyncio.sleep(3)
+        # Aguarda tempo otimizado para a página estabilizar após salvar
+        await asyncio.sleep(1)  # Otimizado: era 3s
         
         # Debug: Verifica estrutura da página
         print("[BUSCAR] Verificando estrutura da página...")
@@ -961,7 +961,7 @@ async def proximo_status(page):
             print(f"[AVISO] Erro no debug inicial: {debug_e}")
         
         # Aguarda um pouco mais para garantir que todos os elementos estejam carregados
-        await asyncio.sleep(2)
+        await asyncio.sleep(1)    # Otimizado: era 2s
         
         # Múltiplas estratégias para encontrar o botão 'Em Agendamento'
         sucesso_agendamento = False
@@ -1110,7 +1110,7 @@ async def proximo_status(page):
             
             # Última tentativa: aguarda mais e tenta novamente
             print("[CARREGANDO] Última tentativa: aguardando mais 5 segundos...")
-            await asyncio.sleep(5)
+            await asyncio.sleep(2)  # Otimizado: era 5s
             
             try:
                 # Tenta com seletor mais genérico

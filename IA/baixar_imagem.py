@@ -67,7 +67,8 @@ driver = webdriver.Edge()
 
 driver.get('https://secure.embratel.com.br/wfep/NovoLogin.aspx')
 print("Navegador aberto")
-time.sleep(10)
+# Aguarda tempo otimizado para download (reduzido de 10s para 2s)
+time.sleep(2)
 
 # Encontrar o elemento da tag img
 elemento_img = driver.find_element(By.XPATH, '//img[contains(@src, "CaptchaImage.aspx")]')

@@ -1,7 +1,7 @@
 import logging
 import asyncio
 import os
-from Config.timeouts import *
+from Config.timeouts_otimizados import *  # Usar timeouts otimizados
 from Models.resolver_captcha import quebrar_captcha
 from Models.baixar_imagem import baixar_imagem
 
